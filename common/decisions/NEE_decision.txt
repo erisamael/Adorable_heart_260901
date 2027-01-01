@@ -8,28 +8,43 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_disaster_icon
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
-			has_country_flag = CAN_NEE_integration_started
-			NEE = { exists = no }
+			hidden_trigger = {
+				has_country_flag = CAN_NEE_agreement_reached
+				has_country_flag = CAN_NEE_integration_started
+			}
+			NEE = { exists = yes }
 		}
-		days_mission_timeout = 540
+		activation = { always = no }
+		days_mission_timeout = 270
 		is_good = no
 		selectable_mission = no
-		fire_only_once = yes
-		timeout_effect = {
-			CAN = {
-				log = "[GetDateText]: Mission Failed - NEE Independence"
+		fire_only_once = no
+		cancel_trigger = {
+			OR = {
+				NEE = { exists = no }
+				NOT = { has_country_flag = CAN_NEE_integration_started }
+			}
+		}
+		cancel_effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = CAN_NEE_integration_completed }
+					NOT = { has_country_flag = CAN_NEE_old_flow_reset }
+				}
+				clr_country_flag = CAN_NEE_crisis_mission_started
 				clr_country_flag = CAN_NEE_integration_started
+				set_country_flag = CAN_NEE_integration_failed
+				remove_mission = CAN_NEE_british_interference
 			}
-			NEE = {
-				country_event = { id = nee_unification.2 } 
-				add_stability = 0.10
-			}
+		}
+		timeout_effect = {
+			log = "[GetDateText]: Mission Failed - NEE Independence"
+			country_event = { id = nee_unification.2 }
 		}
 	}
 	# -------------------------------------------------------------------------
@@ -39,26 +54,33 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_spy_intel
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
 			always = no
 		}
+		activation = { always = no }
+		cancel_trigger = {
+			OR = {
+				NEE = { exists = no }
+				NOT = { has_country_flag = CAN_NEE_integration_started }
+			}
+		}
+		cancel_effect = { clr_country_flag = CAN_NEE_british_interference_started }
 		days_mission_timeout = 30
 		is_good = no
 		selectable_mission = no
 		fire_only_once = no 
 		timeout_effect = {
-			add_to_variable = { var = eng_nee_influence value = 10 }
+			clr_country_flag = CAN_NEE_british_interference_started
+			add_to_variable = { var = eng_nee_influence value = 5 }
 			log = "[GetDateText]: British/NEE interference succeeded. Influence lost."
-			CAN = { 
-				country_event = { 
-					id = can_nee_internal.998 
-					days = 30 
-					random_days = 15
-				}
+			country_event = { 
+				id = can_nee_internal.998 
+				days = 30 
+				random_days = 15
 			}
 		}
 	}
@@ -70,17 +92,17 @@ CAN_NEE_unification_compltetion_cat = {
 		allowed = { tag = CAN }
 		# Only appears when the interference mission is active
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
-			is_decision_active = CAN_NEE_british_interference
+			has_country_flag = CAN_NEE_british_interference_started
 		}
 		available = {
-			is_decision_active = CAN_NEE_british_interference
+			hidden_trigger = { has_country_flag = CAN_NEE_british_interference_started }
 		}
-		cost = 50
+		cost = 15
 		fire_only_once = no
 		ai_will_do = {
-			factor = 10
+			factor = 100
 			modifier = {
 				factor = 0
 				has_political_power < 50
@@ -89,16 +111,15 @@ CAN_NEE_unification_compltetion_cat = {
 		complete_effect = {
 			custom_effect_tooltip = CAN_NEE_gain_influence_small_tt
 			hidden_effect = {
-				add_to_variable = { var = can_nee_influence value = 2 }
+				add_to_variable = { var = can_nee_influence value = 3 }
 			}
 			log = "[GetDateText]: Interference countered by agent action."
 			remove_mission = CAN_NEE_british_interference
-			CAN = { 
-				country_event = { 
-					id = can_nee_internal.998 
-					days = 60
-					random_days = 30
-				} 
+			clr_country_flag = CAN_NEE_british_interference_started
+			country_event = { 
+				id = can_nee_internal.998 
+				days = 60
+				random_days = 30
 			}
 		
 		}
@@ -110,29 +131,70 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_form_nation
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
+			NOT = { has_country_flag = CAN_NEE_integration_failed }
+			NOT = { has_country_flag = CAN_NEE_integration_completed }
 			NEE = { exists = yes }
+			NOT = { NEE = { has_country_flag = NEE_integration_refused } }
 		}
 		available = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
-			has_country_flag = CAN_NEE_integration_started
+			hidden_trigger = {
+				has_country_flag = CAN_NEE_integration_started
+				NOT = { NEE = { has_country_flag = NEE_integration_refused } }
+			}
 			NEE = { exists = yes }
-			check_variable = { var = can_nee_influence value = eng_nee_influence compare = greater_than }
 			check_variable = { var = can_nee_influence value = 50 compare = greater_than }
+			check_variable = { var = can_nee_influence value = eng_nee_influence compare = greater_than }
 		}
-		cost = 100
+		cost = 75
 		fire_only_once = yes
 		ai_will_do = { factor = 100 }
 		complete_effect = {
-			custom_effect_tooltip = CAN_NEE_gain_influence_medium_tt
-			CAN = {
-				annex_country = { target = NEE transfer_troops = yes }
-				log = "[GetDateText]: Mission Success - NEE Annexed"
-				clr_country_flag = CAN_NEE_integration_started
-				remove_mission = CAN_NEE_british_interference
-				remove_mission = CAN_NEE_independence_crisis
+			custom_effect_tooltip = CAN_NEE_integrate_newengland_tt
+			log = "[GetDateText]: CAN NEE final unification decision executed; annexing NEE."
+			set_country_flag = CAN_NEE_acquired
+			set_country_flag = CAN_NEE_acquired_negotiated
+			if = {
+				limit = { is_subject = yes }
+				set_country_flag = CAN_NEE_route_dominion
 			}
+			else = {
+				set_country_flag = CAN_NEE_route_independent
+			}
+			set_country_flag = CAN_NEE_integration_completed
+			annex_country = { target = NEE transfer_troops = yes }
+			log = "[GetDateText]: Mission Success - NEE Annexed"
+			clr_country_flag = CAN_NEE_integration_started
+			set_variable = { var = can_nee_influence value = 0 }
+			set_variable = { var = eng_nee_influence value = 0 }
+			add_political_power = 100
+			clr_country_flag = CAN_NEE_crisis_mission_started
+			clr_country_flag = CAN_NEE_british_interference_started
+			remove_mission = CAN_NEE_british_interference
+			remove_mission = CAN_NEE_independence_crisis
+			every_state = {
+				limit = {
+					OR = {
+						state = 331
+						state = 357
+						state = 464
+						state = 465
+						state = 468
+						state = 796
+						state = 930
+						state = 931
+						state = 932
+						state = 933
+						state = 934
+						state = 935
+					}
+					is_owned_by = CAN
+				}
+				add_core_of = CAN
+			}
+			news_event = { id = CAN_news.1 days = 1 }
+			country_event = { id = nee_unification.1 }
 		}
 	}
 	# -------------------------------------------------------------------------
@@ -143,27 +205,26 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_nationalism
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
-			always = no
+			hidden_trigger = { has_country_flag = CAN_NEE_integration_started }
+			NEE = { exists = yes }
 		}
 		targets = { NEE }
 		target_trigger = { FROM = { tag = NEE } }
-		cost = 15
-		days_remove = 60
-		days_re_enable = 15
+		cost = 8
+		days_remove = 30
+		days_re_enable = 0
 		fire_only_once = no 
-		ai_will_do = { factor = 1 }
-		complete_effect = {
-			hidden_effect = {
-				add_to_variable = { var = can_nee_influence value = 3 }
-			}
-		
-		}
+		ai_will_do = { factor = 100 }
 		remove_effect = {
+			custom_effect_tooltip = CAN_NEE_gain_influence_medium_tt
+			hidden_effect = {
+				add_to_variable = { var = can_nee_influence value = 4 }
+			}
 			NEE = {
 				add_popularity = {
 					ideology = democratic
@@ -177,40 +238,45 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_construction
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
-			always = no
+			hidden_trigger = { has_country_flag = CAN_NEE_integration_started }
+			NEE = { exists = yes }
 		}
 		targets = { NEE }
 		target_trigger = { FROM = { tag = NEE } }
-		cost = 50
-		days_remove = 90
+		cost = 30
+		days_remove = 60
 		fire_only_once = yes
+		ai_will_do = { factor = 100 }
 		modifier = { civilian_factory_use = 2 }
-		complete_effect = {
+		remove_effect = {
 			custom_effect_tooltip = CAN_NEE_gain_influence_huge_tt
 			hidden_effect = {
-				add_to_variable = { var = can_nee_influence value = 15 }
+				add_to_variable = { var = can_nee_influence value = 12 }
 			}
-		
-		}
-		remove_effect = {
-			932 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { 932 = { is_controlled_by = NEE } }
+				932 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
-			468 = {
-				add_building_construction = { 
-					type = infrastructure
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { 468 = { is_controlled_by = NEE } }
+				468 = {
+					add_building_construction = { 
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -220,35 +286,46 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_railway_gun
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
-			always = no
+			hidden_trigger = { has_country_flag = CAN_NEE_integration_started }
+			NEE = { exists = yes }
 		}
 		targets = { NEE }
 		target_trigger = { FROM = { tag = NEE } }
-		cost = 25
+		cost = 15
 		days_remove = 45
 		fire_only_once = yes
-		complete_effect = {
+		ai_will_do = { factor = 80 }
+		remove_effect = {
 			custom_effect_tooltip = CAN_NEE_gain_influence_large_tt
 			hidden_effect = {
-				add_to_variable = { var = can_nee_influence value = 10 }
+				add_to_variable = { var = can_nee_influence value = 8 }
 			}
-		
-		}
-		remove_effect = {
-			build_railway = {
-				level = 3
-				start_province = 3778 
-				target_province = 6732 
+			if = {
+				limit = {
+					739 = { is_controlled_by = CAN }
+					932 = { is_controlled_by = NEE }
+				}
+				build_railway = {
+					level = 3
+					start_province = 3778 
+					target_province = 6732 
+				}
 			}
-			build_railway = {
-				level = 2
-				start_province = 7361
-				target_province = 6732 
+			if = {
+				limit = {
+					464 = { is_controlled_by = NEE }
+					932 = { is_controlled_by = NEE }
+				}
+				build_railway = {
+					level = 2
+					start_province = 7361
+					target_province = 6732 
+				}
 			}
 		}
 	}
@@ -257,30 +334,32 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_research
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
-			has_country_flag = CAN_NEE_integration_started
+			hidden_trigger = {
+				has_country_flag = CAN_NEE_agreement_reached
+				has_country_flag = CAN_NEE_integration_started
+			}
 			NEE = { exists = yes }
 			NOT = { has_dynamic_modifier = CAN_nee_education_bonus }
 		}
-		cost = 30
-		days_remove = 60
+		cost = 20
+		days_remove = 45
 		fire_only_once = yes
+		ai_will_do = { factor = 100 }
 		modifier = { political_power_gain = -0.1 }
-		complete_effect = {
+		remove_effect = {
 			custom_effect_tooltip = CAN_NEE_gain_influence_large_tt
 			hidden_effect = {
-				add_to_variable = { var = can_nee_influence value = 10 }
+				add_to_variable = { var = can_nee_influence value = 8 }
 			}
 			add_dynamic_modifier = {
 				modifier = CAN_nee_education_bonus
 				days = 730
 			}
-		
 		}
 	}
 	# One-time: Currency (+12, Econ Bonus)
@@ -288,29 +367,31 @@ CAN_NEE_unification_compltetion_cat = {
 		icon = generic_trade
 		allowed = { tag = CAN }
 		visible = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
+			has_country_flag = CAN_NEE_agreement_reached
 			has_country_flag = CAN_NEE_integration_started
 			NEE = { exists = yes }
 		}
 		available = {
-			CAN = { has_completed_focus = CAN_The_Halifax_talks }
-			has_country_flag = CAN_NEE_integration_started
+			hidden_trigger = {
+				has_country_flag = CAN_NEE_agreement_reached
+				has_country_flag = CAN_NEE_integration_started
+			}
 			NEE = { exists = yes }
 			NOT = { has_dynamic_modifier = CAN_nee_economic_bonus }
 		}
-		cost = 50
-		days_remove = 60
+		cost = 30
+		days_remove = 45
 		fire_only_once = yes
-		complete_effect = {
+		ai_will_do = { factor = 100 }
+		remove_effect = {
 			custom_effect_tooltip = CAN_NEE_gain_influence_large_tt
 			hidden_effect = {
-				add_to_variable = { var = can_nee_influence value = 12 }
+				add_to_variable = { var = can_nee_influence value = 8 }
 			}
 			add_dynamic_modifier = {
 				modifier = CAN_nee_economic_bonus
 				days = 730
 			}
-		
 		}
 	}
 }

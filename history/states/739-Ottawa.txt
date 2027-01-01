@@ -14,6 +14,7 @@ state = {
 			infrastructure = 3
 			arms_factory = 1
 			industrial_complex = 1
+			landmark_peace_tower = { level = 1 }
 		}
 		victory_points = { 3778 15 }  ##渥太华
 	}

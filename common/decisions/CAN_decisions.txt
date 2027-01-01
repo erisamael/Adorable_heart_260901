@@ -1132,9 +1132,10 @@ CAN_independent_war_cat = {
 
 		is_good = no
 
-		timeout_effect = {
-			country_event = lar_spain.2
-		}
+		# TODO: 内战系统完成后接入实际开战效果
+		# timeout_effect = {
+		# 	country_event = lar_spain.2
+		# }
 	}
 }
 
@@ -1211,7 +1212,7 @@ CAN_land_reform_decisions = {
 		}
 
 		complete_effect = {
-			pp = -20
+			add_political_power = -20
 			FROM = {
 				add_dynamic_modifier = {
 					modifier = CAN_land_reform_population_growth
@@ -1229,7 +1230,7 @@ CAN_land_reform_decisions = {
 			}
 			modifier = {
 				factor = 0
-				pp < 50 # AI saves PP
+				has_political_power < 50 # AI saves PP
 			}
 		}
 	}

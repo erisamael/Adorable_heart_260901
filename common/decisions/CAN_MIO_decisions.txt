@@ -1,0 +1,358 @@
+CAN_MIO = {
+	CAN_massey_prairie_foundry = {
+		icon = generic_construction
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_massey_harris_foundry_ready
+			NOT = { has_country_flag = CAN_prairie_foundry_established }
+		}
+		available = {
+			has_political_power > 74
+		}
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = ROOT
+				is_core_of = ROOT
+			}
+		}
+		cost = 75
+		fire_only_once = yes
+		complete_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			mio:IMP_massey_harris_organisation = { add_mio_funds = 100 }
+			set_country_flag = CAN_prairie_foundry_established
+		}
+		ai_will_do = { factor = 50 }
+	}
+	CAN_halifax_lifeline = {
+		icon = generic_naval
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_halifax_lifeline_ready
+			has_war = yes
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_dynamic_modifier = {
+				modifier = CAN_halifax_lifeline_modifier
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+	CAN_davie_funds_diffusion = {
+		icon = generic_industry
+		allowed = { original_tag = CAN }
+		visible = { always = yes }
+		available = {
+			has_political_power > 24
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			CAN_davie_distribute_funds = yes
+		}
+		ai_will_do = { factor = 50 }
+	}
+	CAN_gm_detroit_north = {
+		icon = generic_construction
+		allowed = { original_tag = CAN }
+		visible = { always = yes }
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			add_dynamic_modifier = {
+				modifier = CAN_detroit_north_modifier
+				days = 365
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+	CAN_cp_national_dream = {
+		icon = generic_construction
+		allowed = { original_tag = CAN }
+		visible = { always = yes }
+		available = {
+			has_political_power > 49
+		}
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = ROOT
+				is_core_of = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+	CAN_ci_shell_crisis = {
+		icon = generic_military
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_shell_crisis_ready
+			has_war = yes
+		}
+		available = {
+			has_political_power > 29
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_dynamic_modifier = {
+				modifier = CAN_shell_crisis_modifier
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+	CAN_springfield_medals = {
+		icon = generic_military
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_springfield_medals_unlocked
+		}
+		available = {
+			has_country_flag = CAN_NEE_acquired
+		}
+		custom_cost_trigger = {
+			mio:CAN_springfield_armory_organization = {
+				NOT = { check_variable = { funds < 300 } }
+			}
+		}
+		custom_cost_text = CAN_springfield_medal_cost_tt
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 90
+		complete_effect = {
+			mio:CAN_springfield_armory_organization = { add_mio_funds = -300 }
+			CAN_Springfield_Hand_Out_Medals = yes
+		}
+		ai_will_do = { factor = 30 }
+	}
+	CAN_spirit_suit_psionic_test = {
+		icon = generic_military
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_spirit_suit_test_ready
+			has_completed_focus = CAN_magicial_industry
+		}
+		available = {
+			has_political_power > 49
+		}
+		custom_cost_trigger = {
+			mio:CAN_spirit_suit_works = {
+				NOT = { check_variable = { funds < 100 } }
+			}
+		}
+		custom_cost_text = CAN_spirit_suit_test_cost_tt
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 365
+		complete_effect = {
+			mio:CAN_spirit_suit_works = { add_mio_funds = -100 }
+			add_dynamic_modifier = {
+				modifier = CAN_spirit_suit_test_modifier
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 30 }
+	}
+	CAN_receive_us_armor_industry = {
+		icon = generic_construction
+		allowed = { original_tag = CAN }
+		visible = {
+			393 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			has_political_power > 99
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			mio:IMP_montreal_locomotive_works_organisation = { add_mio_size = 1 add_mio_funds = 100 }
+			mio:IMP_canadian_car_organisation = { add_mio_funds = 100 }
+			set_country_flag = CAN_us_armor_industry_received
+		}
+		ai_will_do = { factor = 20 }
+	}
+	CAN_receive_us_air_industry = {
+		icon = generic_air
+		allowed = { original_tag = CAN }
+		visible = {
+			OR = {
+				361 = { is_owned_and_controlled_by = ROOT }
+				358 = { is_owned_and_controlled_by = ROOT }
+				798 = { is_owned_and_controlled_by = ROOT }
+			}
+		}
+		available = {
+			has_political_power > 99
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			mio:IMP_avro_canada_organisation = { add_mio_size = 1 add_mio_funds = 100 }
+			mio:IMP_de_havilland_canada_organisation = { add_mio_funds = 100 }
+			set_country_flag = CAN_us_air_industry_received
+		}
+		ai_will_do = { factor = 20 }
+	}
+	CAN_receive_us_naval_industry = {
+		icon = generic_naval
+		allowed = { original_tag = CAN }
+		visible = {
+			OR = {
+				797 = { is_owned_and_controlled_by = ROOT }
+				371 = { is_owned_and_controlled_by = ROOT }
+			}
+		}
+		available = {
+			has_political_power > 99
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			mio:IMP_davie_shipbuilding_organisation = { add_mio_size = 1 add_mio_funds = 100 }
+			mio:IMP_halifax_shipyard_organisation = { add_mio_funds = 100 }
+			set_country_flag = CAN_us_naval_industry_received
+		}
+		ai_will_do = { factor = 20 }
+	}
+	CAN_massey_industrial_expansion = {
+		icon = generic_construction
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_prairie_foundry_established
+			NOT = { has_country_flag = CAN_prairie_industry_expanded }
+		}
+		available = {
+			has_political_power > 99
+		}
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = ROOT
+				is_core_of = ROOT
+			}
+		}
+		cost = 100
+		fire_only_once = yes
+		complete_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			mio:IMP_massey_harris_organisation = { add_mio_funds = 100 }
+			set_country_flag = CAN_prairie_industry_expanded
+		}
+		ai_will_do = { factor = 40 }
+	}
+	CAN_montreal_refit_program = {
+		icon = generic_industry
+		allowed = { original_tag = CAN }
+		visible = { always = yes }
+		available = {
+			has_political_power > 29
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_dynamic_modifier = {
+				modifier = CAN_montreal_refit_modifier
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 40 }
+	}
+	CAN_dominion_total_mobilization = {
+		icon = generic_military
+		allowed = { original_tag = CAN }
+		visible = { has_war = yes }
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			add_dynamic_modifier = {
+				modifier = CAN_dominion_mobilization_modifier
+				days = 180
+			}
+		}
+		ai_will_do = { factor = 40 }
+	}
+	CAN_bell_distribute_funding = {
+		icon = generic_research
+		allowed = { original_tag = CAN }
+		visible = {
+			has_country_flag = CAN_bell_funding_unlocked
+		}
+		available = {
+			has_political_power > 49
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 180
+		complete_effect = {
+			custom_effect_tooltip = CAN_bell_funding_tt
+			if = {
+				limit = { has_country_flag = CAN_bell_funding_enhanced }
+				every_military_industrial_organization = {
+					limit = {
+						NOT = { is_military_industrial_organization = CAN_bell_montreal_lab }
+					}
+					add_mio_funds = 40
+				}
+			}
+			else = {
+				every_military_industrial_organization = {
+					limit = {
+						NOT = { is_military_industrial_organization = CAN_bell_montreal_lab }
+					}
+					add_mio_funds = 25
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+}

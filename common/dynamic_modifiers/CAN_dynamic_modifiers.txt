@@ -1,16 +1,64 @@
 CAN_land_reform_population_growth = {
-	icon = GFX_modifiers_population_growth
+	icon = GFX_modifiers_generic_industry
 	monthly_population = 1  # Significant boost
 	recruitable_population_factor = 0.05
 }
 
 CAN_nee_education_bonus = {
-    icon = GFX_modifiers_research_speed
+    icon = GFX_modifiers_generic_industry
      research_speed_factor = 0.05
 }
 
 CAN_nee_economic_bonus = {
-    icon = GFX_modifiers_consumer_goods
+    icon = GFX_modifiers_generic_industry
     consumer_goods_factor = -0.05
 }
 
+CAN_NEE_reconstruction_burden = {
+	icon = GFX_modifiers_generic_construction
+	production_speed_buildings_factor = -0.10
+}
+
+CAN_NEE_reconstruction_loan_modifier = {
+	icon = GFX_modifiers_generic_construction
+	production_speed_buildings_factor = 0.10
+	consumer_goods_factor = 0.05
+}
+
+
+CAN_halifax_lifeline_modifier = {
+	icon = GFX_modifiers_generic_military_industry
+	convoy_escort_efficiency = 0.1
+	naval_damage_factor = 0.05
+}
+
+CAN_detroit_north_modifier = {
+	icon = GFX_modifiers_generic_construction
+	production_speed_arms_factory_factor = 0.05
+	consumer_goods_factor = 0.02
+}
+
+CAN_shell_crisis_modifier = {
+	icon = GFX_modifiers_generic_construction
+	industrial_capacity_factory = 0.03
+	consumer_goods_factor = 0.03
+}
+
+CAN_spirit_suit_test_modifier = {
+	icon = GFX_modifiers_generic_military_industry
+	modifier_army_sub_unit_magic_assault_attack_factor = 0.05
+	modifier_army_sub_unit_magic_assault_defence_factor = 0.05
+	modifier_army_sub_unit_magic_assault_speed_factor = 0.05
+}
+
+CAN_montreal_refit_modifier = {
+	icon = GFX_modifiers_generic_military_industry
+	production_speed_arms_factory_factor = 0.05
+	consumer_goods_factor = 0.01
+}
+
+CAN_dominion_mobilization_modifier = {
+	icon = GFX_modifiers_generic_military_industry
+	production_speed_arms_factory_factor = 0.05
+	consumer_goods_factor = 0.03
+}

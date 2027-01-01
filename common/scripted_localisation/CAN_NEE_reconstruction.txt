@@ -1,0 +1,7 @@
+defined_text = {
+	name = CAN_NEE_reconstruction_progress_text
+	text = {
+		trigger = { always = yes }
+		localization_key = CAN_NEE_reconstruction_progress_text_loc
+	}
+}

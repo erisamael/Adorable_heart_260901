@@ -1,0 +1,16 @@
+CAN_is_nee_state = {
+	OR = {
+		state = 331
+		state = 357
+		state = 464
+		state = 465
+		state = 468
+		state = 796
+		state = 930
+		state = 931
+		state = 932
+		state = 933
+		state = 934
+		state = 935
+	}
+}

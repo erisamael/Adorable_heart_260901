@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>晴空国策树 · 布局预演 v0.1</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161c26; --line:#2b3543; --ink:#dbe4ee; --dim:#8b98a8;
+    --A:#e0b64a; --B:#4fb3d1; --C:#d16a8a; --D:#e08a3c; --E:#8fbf5a; --F:#7f8fd6; --G:#c98fd6; --S:#c96a5a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+  #bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);
+    background:#111721;position:sticky;top:0;z-index:9;flex-wrap:wrap}
+  #bar b{font-size:14px;margin-right:10px}
+  button{background:#1d2632;color:var(--ink);border:1px solid var(--line);border-radius:4px;
+    padding:4px 9px;cursor:pointer;font-size:12px}
+  button:hover{background:#27323f}
+  button.on{background:#31405a;border-color:#4b6b96}
+  #wrap{display:flex;height:calc(100% - 45px)}
+  #stage{flex:1;overflow:hidden;position:relative;cursor:grab;background:
+    radial-gradient(1200px 600px at 30% 10%,#141c27 0%,#0d1117 70%)}
+  #side{width:340px;border-left:1px solid var(--line);background:var(--panel);padding:14px;overflow:auto}
+  #side h3{margin:0 0 4px;font-size:15px;word-break:break-all}
+  #side .lane{font-size:11px;color:var(--dim);margin-bottom:10px}
+  #side .row{margin:7px 0;padding:7px 9px;background:#1d2531;border-left:3px solid var(--line);border-radius:3px}
+  #side .row span{color:var(--dim);display:block;font-size:11px}
+  #side .tip{font-size:11px;color:var(--dim);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  svg{display:block}
+  .node rect{stroke-width:1.5;rx:5}
+  .node .id{font-size:9.5px;fill:#c3cedb;letter-spacing:.2px}
+  .node .lb{font-size:12.5px;font-weight:600;fill:#fff}
+  .node .cd{font-size:10px;fill:#a9b7c6}
+  .node.locked{opacity:.42}
+  .node.dim{opacity:.16}
+  .edge.hot{stroke:#e0b64a;stroke-width:2.6}
+  .node.act rect{stroke-dasharray:none}
+  .edge{fill:none;stroke:#5a6a7d;stroke-width:1.6}
+  .edge.bonus{stroke:var(--A);stroke-width:1.5;stroke-dasharray:1 5;opacity:.75}
+  .edge.excl{stroke:#e05252;stroke-width:1.5;stroke-dasharray:7 5;opacity:.9}
+  .band{fill:#ffffff;opacity:.018}
+  .bandline{stroke:#33404f;stroke-width:1;stroke-dasharray:4 6}
+  .bandtag{fill:#7f8ea0;font-size:12px}
+  .lanetag{font-size:12px;font-weight:700}
+  .legend{font-size:11px;fill:var(--dim)}
+  .spine{fill:none;stroke:#4fb3d1;stroke-width:2.5;stroke-dasharray:12 8;opacity:.45}
+  .node{cursor:pointer}
+  .node:hover rect{stroke-width:3}
+  #side .mech{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;font-size:11.5px;color:#a9b7c6}
+  #side .mech b{color:#e0b64a}
+  #side .mech div{margin:7px 0;padding-left:8px;border-left:2px solid #2b3543}
+  #side .mech i{color:#8b98a8;font-style:normal;font-size:10.5px}
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>晴空国策树 · 预演</b>
+  <button data-view="all">全景（结构缩略）</button>
+  <button data-view="0">序幕</button>
+  <button data-view="1">一幕</button>
+  <button data-view="2">二幕</button>
+  <button data-view="3">三幕</button>
+  <button data-view="4">四幕</button>
+  <button data-view="all">全部</button>
+  <button data-lane="A">国本</button>
+  <button data-lane="B">新英格兰</button>
+  <button data-lane="C">民生</button>
+  <button data-lane="D">工业</button>
+  <button data-lane="E">陆军</button>
+  <button data-lane="F">海空军</button>
+  <button data-lane="G">外交/终局</button>
+  <button data-lane="R">独立与战争</button>
+  <button data-lane="S">侧枝/危机</button>
+  <button id="togAll">显示全部节点</button>
+  <button id="btnRef">对照基准（数量与厚度）</button>
+  <button id="zin">+</button><button id="zout">−</button><span id="zlab" style="color:#8b98a8"></span>
+  <span style="color:#8b98a8;margin-left:6px">拖拽平移 · 滚轮缩放 · 点击节点看详情</span>
+</div>
+<div id="wrap">
+  <div id="stage"><svg id="svg"></svg><svg id="svg2" style="display:none"></svg></div>
+  <div id="side"><h3>选一个国策框</h3><div class="lane">左侧画布就是 1936 起局的整块纵向时间带：横向是主题车道，纵向是四幕。</div></div>
+</div>
+<script>
+const LANES = {
+  A:{name:'国本',      c:'#e0b64a'}, B:{name:'新英格兰', c:'#4fb3d1'},
+  C:{name:'民生',      c:'#d16a8a'}, D:{name:'工业',      c:'#e08a3c'},
+  E:{name:'陆军',      c:'#8fbf5a'}, F:{name:'海空军',    c:'#7f8fd6'},
+  G:{name:'外交/终局', c:'#c98fd6'}, R:{name:'独立与战争', c:'#e05252'}, S:{name:'危机与侧枝', c:'#c96a5a'}
+};
+// c=列 r=行 d=天数 kind: root|act|route|gate|plain|final  excl=互斥组  bonus=减时说明 targets=作用节点
+/*DATA-START*/
+const F = [
+  {n:'CAN_A1_01',t:'哈利法克斯会议',a:'A',x:0,y:0,c:66,r:0,d:35,cost:5,depth:0,band:0,kind:'root',rel:'CAN_A1_01',ox:0,oy:0,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑩ ｜ flag CAN_halifax_held ｜ 全树唯一起点·其余四车道根 B/C/D/E 全部 prerequisite 指向它·F 与 G 不设开局根从二幕开线'},
+  {n:'CAN_A1_02',t:'摄政体制的合法性',a:'A',x:-3,y:1,c:63,r:1,d:35,cost:5,depth:1,band:1,kind:'plain',req:'CAN_A1_01',reqs:['CAN_A1_01'],rel:'CAN_A1_01',ox:-3,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 合法性阶梯 I'},
+  {n:'CAN_A1_03',t:'议会控制权',a:'A',x:3,y:1,c:69,r:1,d:35,cost:5,depth:1,band:1,kind:'plain',req:'CAN_A1_01',reqs:['CAN_A1_01'],rel:'CAN_A1_01',ox:3,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑨ ｜ flag CAN_parliament ｜ 无级升级·CAN_legitimacy_dm 各项数值指向变量'},
+  {n:'CAN_A1_04',t:'公务员体系重整',a:'A',x:-5,y:2,c:61,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_A1_02',reqs:['CAN_A1_02'],rel:'CAN_A1_02',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑧ ｜ 按控制州数缩放稳定度（italy.txt:21162 范式）'},
+  {n:'CAN_A1_05',t:'财政紧急法案',a:'A',x:-3,y:2,c:63,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_A1_02',reqs:['CAN_A1_02'],rel:'CAN_A1_02',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 债务阶梯 I'},
+  {n:'CAN_A1_06',t:'广播与舆论',a:'A',x:-1,y:2,c:65,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_A1_02',reqs:['CAN_A1_02'],rel:'CAN_A1_02',ox:2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④ ｜ 计数型·宣传点数达阈值给额外奖励'},
+  {n:'CAN_A1_07',t:'王冠的象征',a:'A',x:2,y:2,c:68,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_A1_03',reqs:['CAN_A1_03'],rel:'CAN_A1_03',ox:-1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 合法性阶梯 II（swap_ideas else_if 从高到低排）'},
+  {n:'CAN_A1_08',t:'谈判授权',a:'A',x:4,y:2,c:70,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_A1_03',reqs:['CAN_A1_03'],rel:'CAN_A1_03',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ① ｜ flag CAN_mandate ｜ reduce_focus_completion_cost 给 A2_03/A2_04 各减 14 天'},
+  {n:'CAN_A2_07',t:'少数族群保障',a:'A',x:-5,y:3,c:61,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_A1_04',reqs:['CAN_A1_04'],rel:'CAN_A1_04',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④ ｜ 族群支线计数 +1（满 3 在四幕给额外奖励）'},
+  {n:'CAN_A2_09',t:'卫生体系奠基',a:'A',x:-3,y:3,c:63,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_A1_05',reqs:['CAN_A1_05'],rel:'CAN_A1_05',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 民生阶梯 I'},
+  {n:'CAN_A2_08',t:'教育统一纲领',a:'A',x:-1,y:3,c:65,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_A1_06',reqs:['CAN_A1_06'],rel:'CAN_A1_06',ox:0,oy:1,filter:'FOCUS_FILTER_RESEARCH',note:'筛选 RESEARCH ｜ reward ⑧ ｜ 按研究槽数量缩放研究速度'},
+  {n:'CAN_A2_01',t:'第一阶段收官',a:'A',x:3,y:3,c:69,r:3,d:0,cost:0,depth:3,band:1,kind:'act',req:'CAN_A1_07',reqs:['CAN_A1_07','CAN_A1_08'],rel:'CAN_A1_08',ox:-1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑩ ｜ flag CAN_act2_open ｜ 幕转闸门·0 费必须落 flag'},
+  {n:'CAN_A2_05',t:'宪章草案',a:'A',x:-5,y:4,c:61,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_A2_07',reqs:['CAN_A2_07'],rel:'CAN_A2_07',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 宪章阶梯 I'},
+  {n:'CAN_A2_10',t:'公共工程署',a:'A',x:-3,y:4,c:63,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_A2_09',reqs:['CAN_A2_09'],rel:'CAN_A2_09',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥ ｜ 特殊项目·requested_factories 换进度'},
+  {n:'CAN_A2_11',t:'战时动员预案',a:'A',x:-1,y:4,c:65,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_A2_09',reqs:['CAN_A2_09'],rel:'CAN_A2_09',ox:2,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③ ｜ timed_idea 365 天'},
+  {n:'CAN_A2_06',t:'司法独立法案',a:'A',x:1,y:4,c:67,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_A2_08',reqs:['CAN_A2_08'],rel:'CAN_A2_08',ox:2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 宪章阶梯 I（司法口）'},
+  {n:'CAN_A2_02',t:'独立议题上桌',a:'A',x:3,y:4,c:69,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_A2_01',reqs:['CAN_A2_01'],rel:'CAN_A2_01',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑩ ｜ allow_branch 门控 B/C 两条路线'},
+  {n:'CAN_A2_12',t:'国家认同塑造',a:'A',x:-3,y:5,c:63,r:5,d:84,cost:12,depth:5,band:2,kind:'final',req:'CAN_A2_05',reqs:['CAN_A2_05','CAN_A2_06','CAN_A2_11'],rel:'CAN_A2_11',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦⑨ ｜ flag CAN_identity ｜ 车道收尾 capstone·跨车道汇聚点'},
+  {n:'CAN_A2_03',t:'协商路线',a:'A',x:2,y:5,c:68,r:5,d:42,cost:6,depth:5,band:2,kind:'route',req:'CAN_A2_02',reqs:['CAN_A2_02'],rel:'CAN_A2_02',ox:-1,oy:1,excl:'CAN_A2_04',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ① ｜ flag CAN_route_B ｜ B 线入口·与 A2_04 互斥'},
+  {n:'CAN_A2_04',t:'自主路线',a:'A',x:4,y:5,c:70,r:5,d:42,cost:6,depth:5,band:2,kind:'route',req:'CAN_A2_02',reqs:['CAN_A2_02'],rel:'CAN_A2_02',ox:1,oy:1,excl:'CAN_A2_03',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ① ｜ flag CAN_route_C ｜ C 线入口·与 A2_03 互斥'},
+  {n:'CAN_A3_02',t:'代表权法案',a:'A',x:1,y:6,c:67,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_A2_03',reqs:['CAN_A2_03'],rel:'CAN_A2_03',ox:-1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 整合阶梯 II（B 线侧）'},
+  {n:'CAN_A3_03',t:'自治领地位确认',a:'A',x:5,y:6,c:71,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_A2_04',reqs:['CAN_A2_04'],rel:'CAN_A2_04',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 整合阶梯 II（C 线侧）'},
+  {n:'CAN_A3_01',t:'世界舞台',a:'A',x:3,y:6,c:69,r:6,d:0,cost:0,depth:6,band:2,kind:'act',req:'CAN_A2_12',reqs:['CAN_A2_12'],rel:'CAN_A2_12',ox:6,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑩ ｜ flag CAN_act3_open ｜ 幕转闸门（原 CAN_ACT3_WORLD 占位）·两条路线都能到'},
+  {n:'CAN_A3_04',t:'联邦重建谈判',a:'A',x:0,y:7,c:66,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_A3_02',reqs:['CAN_A3_02'],rel:'CAN_A3_02',ox:-1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑧ ｜ 按 CAN_nee_rebuild_done 计数缩放'},
+  {n:'CAN_A3_05',t:'战争内阁',a:'A',x:2,y:7,c:68,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_A3_01',reqs:['CAN_A3_01'],rel:'CAN_A3_01',ox:-1,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③ ｜ timed_idea·战时增益'},
+  {n:'CAN_A3_06',t:'情报与安全局',a:'A',x:4,y:7,c:70,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_A3_01',reqs:['CAN_A3_01'],rel:'CAN_A3_01',ox:1,oy:1,filter:'FOCUS_FILTER_SPY',note:'筛选 SPY ｜ reward ⑤ ｜ inlay_window 目标面板'},
+  {n:'CAN_A3_07',t:'战时经济管制',a:'A',x:6,y:7,c:72,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_A3_03',reqs:['CAN_A3_03'],rel:'CAN_A3_03',ox:1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨ ｜ 无级升级·管制强度随变量增长'},
+  {n:'CAN_A3_08',t:'抵抗运动支援',a:'A',x:3,y:8,c:69,r:8,d:49,cost:7,depth:8,band:3,kind:'plain',req:'CAN_A3_05',reqs:['CAN_A3_05','CAN_A3_06'],rel:'CAN_A3_06',ox:-1,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ④ ｜ 计数型·支援次数阈值'},
+  {n:'CAN_A3_09',t:'宪法终案',a:'A',x:1,y:8,c:67,r:8,d:91,cost:13,depth:8,band:3,kind:'final',req:'CAN_A3_04',reqs:['CAN_A3_04','CAN_A3_07'],rel:'CAN_A3_04',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦⑧ ｜ flag CAN_constitution ｜ capstone·三档终局精神'},
+  {n:'CAN_A4_01',t:'终局之门',a:'A',x:2,y:9,c:68,r:9,d:0,cost:0,depth:9,band:3,kind:'act',req:'CAN_A3_08',reqs:['CAN_A3_08','CAN_A3_09'],rel:'CAN_A3_09',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑩ ｜ flag CAN_act4_open ｜ 幕转闸门'},
+  {n:'CAN_A4_02',t:'新国家宣言',a:'A',x:0,y:9,c:66,r:9,d:56,cost:8,depth:9,band:3,kind:'plain',req:'CAN_A3_09',reqs:['CAN_A3_09'],rel:'CAN_A3_09',ox:-1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 终局阶梯 I'},
+  {n:'CAN_A4_03',t:'战后秩序设计',a:'A',x:2,y:10,c:68,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_A4_01',reqs:['CAN_A4_01'],rel:'CAN_A4_01',ox:0,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ⑧ ｜ 按盟友数缩放政治点数（clamp_variable 封顶）'},
+  {n:'CAN_A4_04',t:'纪念与和解',a:'A',x:0,y:10,c:66,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_A4_02',reqs:['CAN_A4_02'],rel:'CAN_A4_02',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④ ｜ 族群计数满 3 触发额外奖励'},
+  {n:'CAN_A4_05',t:'晴空永续',a:'A',x:1,y:11,c:67,r:11,d:105,cost:15,depth:11,band:4,kind:'final',req:'CAN_A4_03',reqs:['CAN_A4_03','CAN_A4_04'],rel:'CAN_A4_03',ox:-1,oy:1,excl:'CAN_B4_06',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦⑨ ｜ flag CAN_enduring ｜ 终局 capstone·与 B/C 线 capstone 互斥'},
+  {n:'CAN_D1_01',t:'工业动员基础',a:'D',x:12,y:1,c:78,r:1,d:35,cost:5,depth:1,band:1,kind:'root',req:'CAN_A1_01',reqs:['CAN_A1_01'],rel:'CAN_A1_01',ox:12,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑩ ｜ flag CAN_industry_start ｜ D 车道根·allow_branch 门控'},
+  {n:'CAN_D1_02',t:'铁路电气化一期',a:'D',x:6,y:2,c:72,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:-6,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥ ｜ 特殊项目·add_project_progress_ratio'},
+  {n:'CAN_D1_03',t:'资源管理局',a:'D',x:8,y:2,c:74,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:-4,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧ ｜ 按资源产量缩放'},
+  {n:'CAN_D1_04',t:'军需委员会',a:'D',x:10,y:2,c:76,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:-2,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 军需阶梯 I'},
+  {n:'CAN_D1_05',t:'煤液化试点',a:'D',x:12,y:2,c:78,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥ ｜ 贝尔实验室口·项目型'},
+  {n:'CAN_D1_06',t:'电网扩建',a:'D',x:14,y:2,c:80,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:2,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 电力阶梯 I'},
+  {n:'CAN_D1_07',t:'标准化生产规程',a:'D',x:16,y:2,c:82,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:4,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨ ｜ 无级升级·MIO 效率变量'},
+  {n:'CAN_D1_08',t:'贝尔实验室电子研究所',a:'D',x:18,y:2,c:84,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_D1_01',reqs:['CAN_D1_01'],rel:'CAN_D1_01',ox:6,oy:1,filter:'FOCUS_FILTER_RESEARCH',note:'筛选 RESEARCH ｜ reward ⑨ ｜ flag CAN_bell_open ｜ CAN_bell_labs_dm 各项数值指向变量'},
+  {n:'CAN_D2_01',t:'铁路电气化二期',a:'D',x:6,y:3,c:72,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_D1_02',reqs:['CAN_D1_02'],rel:'CAN_D1_02',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥ ｜ 项目续投'},
+  {n:'CAN_D2_03',t:'军需扩张',a:'D',x:9,y:3,c:75,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_D1_04',reqs:['CAN_D1_04'],rel:'CAN_D1_04',ox:-1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 军需阶梯 II'},
+  {n:'CAN_D2_02',t:'燃油合成量产',a:'D',x:11,y:3,c:77,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_D1_05',reqs:['CAN_D1_05'],rel:'CAN_D1_05',ox:-1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥⑧ ｜ requested_factories 换提前产出'},
+  {n:'CAN_D2_04',t:'电力并网',a:'D',x:14,y:3,c:80,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_D1_06',reqs:['CAN_D1_06'],rel:'CAN_D1_06',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧ ｜ 按发电州数缩放'},
+  {n:'CAN_D2_05',t:'军工组织经费拨款机制',a:'D',x:17,y:3,c:83,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_D1_08',reqs:['CAN_D1_08'],rel:'CAN_D1_08',ox:-1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨ ｜ flag CAN_mio_fund ｜ 贝尔实验室为其他 MIO 提供经费'},
+  {n:'CAN_D2_06',t:'重型机械国产化',a:'D',x:6,y:4,c:72,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_D2_01',reqs:['CAN_D2_01'],rel:'CAN_D2_01',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦'},
+  {n:'CAN_D2_09',t:'弹药工厂扩建',a:'D',x:9,y:4,c:75,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_D2_03',reqs:['CAN_D2_03'],rel:'CAN_D2_03',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 军需阶梯 III'},
+  {n:'CAN_D2_08',t:'合成橡胶',a:'D',x:11,y:4,c:77,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_D2_02',reqs:['CAN_D2_02'],rel:'CAN_D2_02',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥'},
+  {n:'CAN_D2_10',t:'区域电网互联',a:'D',x:14,y:4,c:80,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_D2_04',reqs:['CAN_D2_04'],rel:'CAN_D2_04',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧'},
+  {n:'CAN_D2_07',t:'电子元件量产',a:'D',x:17,y:4,c:83,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_D2_05',reqs:['CAN_D2_05'],rel:'CAN_D2_05',ox:0,oy:1,filter:'FOCUS_FILTER_RESEARCH',note:'筛选 RESEARCH ｜ reward ⑨'},
+  {n:'CAN_D2_11',t:'工业国有化',a:'D',x:7,y:5,c:73,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_D2_06',reqs:['CAN_D2_06','CAN_D2_09'],rel:'CAN_D2_06',ox:1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦⑧ ｜ 跨车道汇聚点'},
+  {n:'CAN_D2_12',t:'战时生产总动员',a:'D',x:14,y:5,c:80,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_D2_07',reqs:['CAN_D2_07','CAN_D2_08'],rel:'CAN_D2_07',ox:-3,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③ ｜ timed_idea'},
+  {n:'CAN_D2_13',t:'全国电力调度',a:'D',x:16,y:5,c:82,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_D2_10',reqs:['CAN_D2_10'],rel:'CAN_D2_10',ox:2,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨'},
+  {n:'CAN_D3_01',t:'工业奇迹宣言',a:'D',x:11,y:6,c:77,r:6,d:91,cost:13,depth:6,band:2,kind:'final',req:'CAN_D2_11',reqs:['CAN_D2_11','CAN_D2_12'],rel:'CAN_D2_11',ox:4,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦⑧ ｜ flag CAN_ind_miracle ｜ 三幕开门 capstone·按 num_of_factories 三档 swap_ideas'},
+  {n:'CAN_D3_02',t:'军工联合体改革',a:'D',x:15,y:6,c:81,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_D2_12',reqs:['CAN_D2_12'],rel:'CAN_D2_12',ox:1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦'},
+  {n:'CAN_D3_03',t:'电子工业体系',a:'D',x:17,y:6,c:83,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_D2_13',reqs:['CAN_D2_13'],rel:'CAN_D2_13',ox:1,oy:1,filter:'FOCUS_FILTER_RESEARCH',note:'筛选 RESEARCH ｜ reward ⑨'},
+  {n:'CAN_D3_04',t:'战略资源储备',a:'D',x:7,y:6,c:73,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_D2_11',reqs:['CAN_D2_11'],rel:'CAN_D2_11',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧'},
+  {n:'CAN_D3_05',t:'精密制造',a:'D',x:15,y:7,c:81,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_D3_02',reqs:['CAN_D3_02'],rel:'CAN_D3_02',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨'},
+  {n:'CAN_D3_06',t:'雷达与通信量产',a:'D',x:17,y:7,c:83,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_D3_03',reqs:['CAN_D3_03'],rel:'CAN_D3_03',ox:0,oy:1,filter:'FOCUS_FILTER_RESEARCH',note:'筛选 RESEARCH ｜ reward ⑥ ｜ 与 F 车道联动'},
+  {n:'CAN_D3_07',t:'合成燃料扩产',a:'D',x:7,y:7,c:73,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_D3_04',reqs:['CAN_D3_04'],rel:'CAN_D3_04',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑥'},
+  {n:'CAN_D3_08',t:'战时工业委员会',a:'D',x:11,y:7,c:77,r:7,d:140,cost:20,depth:7,band:3,kind:'final',req:'CAN_D3_01',reqs:['CAN_D3_01','CAN_D3_02'],rel:'CAN_D3_01',ox:0,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③ ｜ flag CAN_war_ind_board ｜ 高风险高投入·20 点'},
+  {n:'CAN_D3_09',t:'自动化生产线',a:'D',x:15,y:8,c:81,r:8,d:49,cost:7,depth:8,band:3,kind:'plain',req:'CAN_D3_05',reqs:['CAN_D3_05'],rel:'CAN_D3_05',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨'},
+  {n:'CAN_D3_10',t:'能源自给',a:'D',x:12,y:8,c:78,r:8,d:49,cost:7,depth:8,band:3,kind:'plain',req:'CAN_D3_06',reqs:['CAN_D3_06','CAN_D3_07'],rel:'CAN_D3_07',ox:5,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦'},
+  {n:'CAN_D3_11',t:'工业体系终案',a:'D',x:11,y:8,c:77,r:8,d:91,cost:13,depth:8,band:3,kind:'final',req:'CAN_D3_08',reqs:['CAN_D3_08','CAN_D3_05'],rel:'CAN_D3_08',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦⑧⑨ ｜ flag CAN_ind_final ｜ 三幕 capstone'},
+  {n:'CAN_D4_01',t:'经济奇迹',a:'D',x:11,y:9,c:77,r:9,d:56,cost:8,depth:9,band:3,kind:'plain',req:'CAN_D3_11',reqs:['CAN_D3_11'],rel:'CAN_D3_11',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦⑧'},
+  {n:'CAN_D4_02',t:'军工出口体系',a:'D',x:9,y:9,c:75,r:9,d:56,cost:8,depth:9,band:3,kind:'plain',req:'CAN_D3_10',reqs:['CAN_D3_10'],rel:'CAN_D3_10',ox:-3,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ⑧ ｜ 按贸易伙伴数缩放'},
+  {n:'CAN_D4_03',t:'全球供应链',a:'D',x:9,y:10,c:75,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_D4_02',reqs:['CAN_D4_02'],rel:'CAN_D4_02',ox:0,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ⑧'},
+  {n:'CAN_D4_04',t:'下一代生产线',a:'D',x:11,y:10,c:77,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_D4_01',reqs:['CAN_D4_01'],rel:'CAN_D4_01',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨'},
+  {n:'CAN_D4_05',t:'工业霸权',a:'D',x:10,y:11,c:76,r:11,d:105,cost:15,depth:11,band:4,kind:'final',req:'CAN_D4_03',reqs:['CAN_D4_03','CAN_D4_04'],rel:'CAN_D4_03',ox:1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦⑨ ｜ flag CAN_ind_hegemony ｜ capstone'},
+  {n:'CAN_D4_06',t:'永续工业体系',a:'D',x:10,y:12,c:76,r:12,d:105,cost:15,depth:12,band:4,kind:'final',req:'CAN_D4_05',reqs:['CAN_D4_05'],rel:'CAN_D4_05',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧⑨ ｜ flag CAN_ind_enduring ｜ D 车道终点·深度 12'},
+  {n:'CAN_E1_01',t:'陆军重整起点',a:'E',x:-12,y:1,c:54,r:1,d:35,cost:5,depth:1,band:1,kind:'root',req:'CAN_A1_01',reqs:['CAN_A1_01'],rel:'CAN_A1_01',ox:-12,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑩ ｜ flag CAN_army_start ｜ E 车道根·allow_branch 门控'},
+  {n:'CAN_E1_02',t:'学说检讨委员会',a:'E',x:-16,y:2,c:50,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_E1_01',reqs:['CAN_E1_01'],rel:'CAN_E1_01',ox:-4,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦ ｜ 学说阶梯 I'},
+  {n:'CAN_E1_03',t:'军官团重建',a:'E',x:-14,y:2,c:52,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_E1_01',reqs:['CAN_E1_01'],rel:'CAN_E1_01',ox:-2,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑧ ｜ 按师数量缩放'},
+  {n:'CAN_E1_04',t:'编制标准化',a:'E',x:-12,y:2,c:54,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_E1_01',reqs:['CAN_E1_01'],rel:'CAN_E1_01',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑨ ｜ CAN_army_dm 数值指向变量'},
+  {n:'CAN_E1_05',t:'后勤与补给体系',a:'E',x:-10,y:2,c:56,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_E1_01',reqs:['CAN_E1_01'],rel:'CAN_E1_01',ox:2,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑥'},
+  {n:'CAN_E1_06',t:'民兵与预备役',a:'E',x:-8,y:2,c:58,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_E1_01',reqs:['CAN_E1_01'],rel:'CAN_E1_01',ox:4,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ④ ｜ 计数型·动员批次'},
+  {n:'CAN_E2_01',t:'机动战学说',a:'E',x:-17,y:3,c:49,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_E1_02',reqs:['CAN_E1_02'],rel:'CAN_E1_02',ox:-1,oy:1,excl:'CAN_E2_02',filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦ ｜ flag CAN_doctrine_mobile ｜ 与火力优势学说互斥'},
+  {n:'CAN_E2_02',t:'火力优势学说',a:'E',x:-15,y:3,c:51,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_E1_02',reqs:['CAN_E1_02'],rel:'CAN_E1_02',ox:1,oy:1,excl:'CAN_E2_01',filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦ ｜ flag CAN_doctrine_fire ｜ 与机动战学说互斥'},
+  {n:'CAN_E2_03',t:'装甲兵建设',a:'E',x:-13,y:3,c:53,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_E1_04',reqs:['CAN_E1_04'],rel:'CAN_E1_04',ox:-1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑥'},
+  {n:'CAN_E2_04',t:'野战后勤升级',a:'E',x:-10,y:3,c:56,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_E1_05',reqs:['CAN_E1_05'],rel:'CAN_E1_05',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦'},
+  {n:'CAN_E2_05',t:'装甲师编制',a:'E',x:-18,y:4,c:48,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_E2_01',reqs:['CAN_E2_01'],rel:'CAN_E2_01',ox:-1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦ ｜ 仅机动战路线可走'},
+  {n:'CAN_E2_06',t:'炮兵现代化',a:'E',x:-16,y:4,c:50,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_E2_02',reqs:['CAN_E2_02'],rel:'CAN_E2_02',ox:-1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦ ｜ 仅火力路线可走'},
+  {n:'CAN_E2_07',t:'机械化步兵',a:'E',x:-13,y:4,c:53,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_E2_03',reqs:['CAN_E2_03'],rel:'CAN_E2_03',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑨'},
+  {n:'CAN_E2_08',t:'补给车队',a:'E',x:-10,y:4,c:56,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_E2_04',reqs:['CAN_E2_04'],rel:'CAN_E2_04',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑥'},
+  {n:'CAN_E2_09',t:'国民服役法',a:'E',x:-8,y:4,c:58,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_E2_04',reqs:['CAN_E2_04'],rel:'CAN_E2_04',ox:2,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ④'},
+  {n:'CAN_E2_10',t:'合成化部队',a:'E',x:-17,y:5,c:49,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_E2_05',reqs:['CAN_E2_05','CAN_E2_07'],rel:'CAN_E2_05',ox:1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦⑨ ｜ 两条学说在此合流'},
+  {n:'CAN_E2_11',t:'陆军总参谋部改革',a:'E',x:-9,y:5,c:57,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_E2_08',reqs:['CAN_E2_08','CAN_E2_09'],rel:'CAN_E2_08',ox:1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑧'},
+  {n:'CAN_E3_01',t:'新模范军',a:'E',x:-13,y:6,c:53,r:6,d:91,cost:13,depth:6,band:2,kind:'final',req:'CAN_E2_10',reqs:['CAN_E2_10','CAN_E2_11'],rel:'CAN_E2_10',ox:4,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦⑨ ｜ flag CAN_model_army ｜ 三幕开门 capstone'},
+  {n:'CAN_E3_02',t:'特种作战司令部',a:'E',x:-17,y:6,c:49,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_E2_10',reqs:['CAN_E2_10'],rel:'CAN_E2_10',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ④'},
+  {n:'CAN_E3_03',t:'防空体系',a:'E',x:-9,y:6,c:57,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_E2_11',reqs:['CAN_E2_11'],rel:'CAN_E2_11',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑥'},
+  {n:'CAN_E3_04',t:'空地协同',a:'E',x:-13,y:7,c:53,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_E3_01',reqs:['CAN_E3_01'],rel:'CAN_E3_01',ox:0,oy:1,filter:'FOCUS_FILTER_AIR',note:'筛选 AIR ｜ reward ③ ｜ 与 F 车道联动'},
+  {n:'CAN_E3_05',t:'联合兵种演习',a:'E',x:-15,y:7,c:51,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_E3_01',reqs:['CAN_E3_01'],rel:'CAN_E3_01',ox:-2,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦'},
+  {n:'CAN_E3_06',t:'空降与突击',a:'E',x:-17,y:7,c:49,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_E3_02',reqs:['CAN_E3_02'],rel:'CAN_E3_02',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ④'},
+  {n:'CAN_E3_07',t:'要地防空网',a:'E',x:-9,y:7,c:57,r:7,d:49,cost:7,depth:7,band:3,kind:'plain',req:'CAN_E3_03',reqs:['CAN_E3_03'],rel:'CAN_E3_03',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑥'},
+  {n:'CAN_E3_08',t:'战时陆军扩张',a:'E',x:-14,y:8,c:52,r:8,d:140,cost:20,depth:8,band:3,kind:'final',req:'CAN_E3_04',reqs:['CAN_E3_04','CAN_E3_05'],rel:'CAN_E3_04',ox:-1,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③ ｜ flag CAN_wartime_army ｜ 高风险高投入·20 点'},
+  {n:'CAN_E3_09',t:'装甲精锐师',a:'E',x:-16,y:8,c:50,r:8,d:49,cost:7,depth:8,band:3,kind:'plain',req:'CAN_E3_05',reqs:['CAN_E3_05'],rel:'CAN_E3_05',ox:-1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦'},
+  {n:'CAN_E3_10',t:'全民防卫',a:'E',x:-18,y:8,c:48,r:8,d:49,cost:7,depth:8,band:3,kind:'plain',req:'CAN_E3_06',reqs:['CAN_E3_06','CAN_E3_07'],rel:'CAN_E3_06',ox:-1,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ④'},
+  {n:'CAN_E3_11',t:'陆军终案',a:'E',x:-11,y:8,c:55,r:8,d:91,cost:13,depth:8,band:3,kind:'final',req:'CAN_E3_04',reqs:['CAN_E3_04','CAN_E3_07'],rel:'CAN_E3_04',ox:2,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦⑧ ｜ flag CAN_army_final ｜ 三幕 capstone·按现役师数三档'},
+  {n:'CAN_E4_01',t:'精锐陆军',a:'E',x:-11,y:9,c:55,r:9,d:56,cost:8,depth:9,band:3,kind:'plain',req:'CAN_E3_11',reqs:['CAN_E3_11'],rel:'CAN_E3_11',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦⑨'},
+  {n:'CAN_E4_02',t:'远征军编制',a:'E',x:-18,y:9,c:48,r:9,d:56,cost:8,depth:9,band:3,kind:'plain',req:'CAN_E3_10',reqs:['CAN_E3_10'],rel:'CAN_E3_10',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑧'},
+  {n:'CAN_E4_03',t:'装甲集群',a:'E',x:-11,y:10,c:55,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_E4_01',reqs:['CAN_E4_01'],rel:'CAN_E4_01',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦'},
+  {n:'CAN_E4_04',t:'战区指挥体系',a:'E',x:-18,y:10,c:48,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_E4_02',reqs:['CAN_E4_02'],rel:'CAN_E4_02',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑧'},
+  {n:'CAN_E4_05',t:'无敌之师',a:'E',x:-14,y:11,c:52,r:11,d:105,cost:15,depth:11,band:4,kind:'final',req:'CAN_E4_03',reqs:['CAN_E4_03','CAN_E4_04'],rel:'CAN_E4_03',ox:-3,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ⑦⑨ ｜ flag CAN_army_invincible ｜ E 车道终点 capstone'},
+  {n:'CAN_A1_09',t:'自治领预算申诉',a:'A',x:0,y:2,c:66,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_A1_02',reqs:['CAN_A1_02'],rel:'CAN_A1_02',ox:3,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ⑧⑩ ｜ 对圣杯要预算份额与海军配额·成功给 PP 失败给稳定度惩罚'},
+  {n:'CAN_A1_12',t:'紧急权力法',a:'A',x:4,y:3,c:70,r:3,d:35,cost:5,depth:3,band:1,kind:'plain',req:'CAN_A1_08',reqs:['CAN_A1_08'],rel:'CAN_A1_08',ox:0,oy:1,excl:'CAN_C1_05',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①⑦ ｜ flag CAN_authoritarian ｜ 威权管理·swap_ideas CAN_HMMLR_mid→light·稳定度换 PP 与工业·两条支路都能点'},
+  {n:'CAN_C1_01',t:'面包与工作',a:'C',x:-22,y:1,c:44,r:1,d:35,cost:5,depth:1,band:1,kind:'root',req:'CAN_A1_01',reqs:['CAN_A1_01'],rel:'CAN_A1_01',ox:-22,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑩ ｜ flag CAN_welfare_start ｜ C 车道根·allow_branch = OR{THE_BIG_DEPRESSION_has_come;date > 1936.2.25}'},
+  {n:'CAN_C1_02',t:'银行信用恢复',a:'C',x:-24,y:2,c:42,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_C1_01',reqs:['CAN_C1_01'],rel:'CAN_C1_01',ox:-2,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑦ ｜ 萧条阶梯 CAN_depression_1→2_idea·swap_ideas else_if 从高到低排'},
+  {n:'CAN_C1_03',t:'失业救济法',a:'C',x:-20,y:2,c:46,r:2,d:35,cost:5,depth:2,band:1,kind:'plain',req:'CAN_C1_01',reqs:['CAN_C1_01'],rel:'CAN_C1_01',ox:2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑦ ｜ 萧条阶梯 CAN_depression_2→3_idea·一幕只做到这里·最后一档留给二幕'},
+  {n:'CAN_C1_04',t:'以工代赈公共工程',a:'C',x:-25,y:3,c:41,r:3,d:35,cost:5,depth:3,band:1,kind:'plain',req:'CAN_C1_02',reqs:['CAN_C1_02'],rel:'CAN_C1_02',ox:-1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧⑨ ｜ 基建与就业按工厂数缩放（italy.txt:21162 范式）·与 D 车道联动'},
+  {n:'CAN_C1_05',t:'工会休战协议',a:'C',x:-19,y:3,c:47,r:3,d:35,cost:5,depth:3,band:1,kind:'plain',req:'CAN_C1_03',reqs:['CAN_C1_03'],rel:'CAN_C1_03',ox:1,oy:1,excl:'CAN_A1_12',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④ ｜ flag CAN_labour_peace ｜ 温和路线·与紧急权力法互斥·劳工支持度计数型奖励'},
+  {n:'CAN_Reach_an_agreement',t:'达成协定',a:'B',x:21,y:3,c:87,r:3,d:35,cost:5,depth:3,band:1,kind:'plain',req:'CAN_A1_08',reqs:['CAN_A1_08'],rel:'CAN_A1_08',ox:17,oy:1,excl:'CAN_Breakdown_of_talks',filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ①③ ｜ flag CAN_halifax_agreement ｜ 旧 ID 保留·scripted_effects CAN_NEE_guard_effects.txt 引用它·成功后给 NEE 线各减 21 天'},
+  {n:'CAN_New_governor',t:'新总督',a:'B',x:19,y:4,c:85,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_Reach_an_agreement',reqs:['CAN_Reach_an_agreement'],rel:'CAN_Reach_an_agreement',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①⑦ ｜ flag CAN_new_governor ｜ 旧 ID 保留·哈利法克斯行政首长换人·稳定与合法性双修'},
+  {n:'CAN_New_prime_minister',t:'新首相',a:'B',x:21,y:4,c:87,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_Reach_an_agreement',reqs:['CAN_Reach_an_agreement'],rel:'CAN_Reach_an_agreement',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑦ ｜ flag CAN_new_pm ｜ 旧 ID 保留·新英格兰内部代理人·核心圈解锁地方行政官'},
+  {n:'CAN_Integrate_New_England',t:'整合新英格兰',a:'B',x:23,y:4,c:89,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_Reach_an_agreement',reqs:['CAN_Reach_an_agreement'],rel:'CAN_Reach_an_agreement',ox:2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①③ ｜ flag CAN_NEE_reconstruction_started ｜ 新增 ID·270 天整合计时唯一起点·与 CAN_NEE_reconstruction 决策组同一条变量 CAN_NEE_reconstruction_progress'},
+  {n:'CAN_broke_bad_welcome_new',t:'破旧迎新',a:'B',x:20,y:5,c:86,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_New_governor',reqs:['CAN_New_governor','CAN_New_prime_minister'],rel:'CAN_New_governor',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑧ ｜ 旧 ID 保留·拆掉旧联邦官僚外壳·按控制州数缩放'},
+  {n:'CAN_B2_06',t:'英国方面的干扰',a:'B',x:25,y:5,c:91,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_Integrate_New_England',reqs:['CAN_Integrate_New_England'],rel:'CAN_Integrate_New_England',ox:2,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ④⑩ ｜ flag CAN_eden_interference ｜ 新增 ID·圣杯不放心晴空独吞 NEE·触发货轮与军官团事件链'},
+  {n:'CAN_B2_07',t:'治安移交与反制',a:'B',x:27,y:6,c:93,r:6,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_Integrate_New_England',reqs:['CAN_Integrate_New_England'],rel:'CAN_B2_06',ox:2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①⑧ ｜ flag CAN_police_handover ｜ 新增 ID·把英国干扰转成情报收益·计数型（干扰事件处理次数）'},
+  {n:'CAN_NEE_rebulid',t:'新英格兰重建',a:'B',x:19,y:6,c:85,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_broke_bad_welcome_new',reqs:['CAN_broke_bad_welcome_new'],rel:'CAN_broke_bad_welcome_new',ox:-1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧⑨ ｜ flag CAN_nee_rebuild_phase1 ｜ 旧 ID 保留·四地区两阶段重建的国策入口（南部沿海/北部乡村/纽约边境/大西洋省份）'},
+  {n:'CAN_NEE_local_autonomy',t:'新英格兰自治',a:'B',x:21,y:6,c:87,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_broke_bad_welcome_new',reqs:['CAN_broke_bad_welcome_new'],rel:'CAN_broke_bad_welcome_new',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑦ ｜ flag CAN_nee_autonomy ｜ 旧 ID 保留·代表权与地方议会的制度口子·与共同公民终局联动'},
+  {n:'CAN_powerline_expend',t:'能源线扩展',a:'B',x:23,y:6,c:89,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_broke_bad_welcome_new',reqs:['CAN_broke_bad_welcome_new'],rel:'CAN_broke_bad_welcome_new',ox:3,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑧ ｜ 旧 ID 保留·电网与圣劳伦斯水电·给 D 车道基建节点减时'},
+  {n:'CAN_B2_11',t:'海关与债务接管',a:'B',x:29,y:7,c:95,r:7,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_B2_07',reqs:['CAN_B2_07'],rel:'CAN_B2_07',ox:2,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ① ｜ 新增 ID·接管 NEE 海关抵债·联动 D 车道的资源类节点减时'},
+  {n:'CAN_B2_12',t:'整合危机处理',a:'B',x:28,y:7,c:94,r:7,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_B2_07',reqs:['CAN_B2_07'],rel:'CAN_B2_07',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④⑦ ｜ flag CAN_nee_crisis ｜ 新增 ID·270 天计时的分档结算入口·失败可转决裂（开放 R 车道的二次入口）'},
+  {n:'CAN_B2_13',t:'遣返与财产处置',a:'B',x:26,y:6,c:92,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_B2_06',reqs:['CAN_B2_06'],rel:'CAN_B2_06',ox:1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④ ｜ 新增 ID·效忠派与南迁人口·族群支线计数 +1'},
+  {n:'CAN_B2_14',t:'新英格兰宪兵队',a:'B',x:33,y:7,c:99,r:7,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_B2_07',reqs:['CAN_B2_07'],rel:'CAN_B2_07',ox:6,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ①③ ｜ flag CAN_nee_gendarme ｜ 新增 ID·低烈度治安战·人力与稳定度互换'},
+  {n:'CAN_B2_15',t:'四地区重建委员会',a:'B',x:24,y:6,c:90,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_B2_06',reqs:['CAN_B2_06'],rel:'CAN_B2_06',ox:-1,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ⑨ ｜ 新增 ID·CAN_nee_rebuild_done 计数上限 8·供三幕终局分档'},
+  {n:'CAN_R1_01',t:'暗潮',a:'R',x:-45,y:2,c:21,r:2,d:21,cost:3,depth:2,band:1,kind:'root',req:'CAN_A1_03',reqs:['CAN_A1_03'],rel:'CAN_A1_03',ox:-48,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ③ ｜ flag CAN_crisis_open ｜ R 车道入口·allow_branch = OR{CAN_HMMLR 存在;CAN_halifax_breakdown}·反对派组织度计数'},
+  {n:'CAN_R1_02',t:'议会阻塞',a:'R',x:-47,y:3,c:19,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_R1_01',reqs:['CAN_R1_01'],rel:'CAN_R1_01',ox:-2,oy:1,excl:'CAN_R1_03',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑧ ｜ 政治手段·与总罢工互斥·稳定度换合法性'},
+  {n:'CAN_R1_03',t:'总罢工与街头',a:'R',x:-43,y:3,c:23,r:3,d:42,cost:6,depth:3,band:1,kind:'plain',req:'CAN_R1_01',reqs:['CAN_R1_01'],rel:'CAN_R1_01',ox:2,oy:1,excl:'CAN_R1_02',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑧ ｜ 街头动员·与议会阻塞互斥·战争支持度换工业产出'},
+  {n:'CAN_Breakdown_of_talks',t:'谈判破裂',a:'R',x:-49,y:3,c:17,r:3,d:35,cost:5,depth:3,band:1,kind:'plain',req:'CAN_A1_08',reqs:['CAN_A1_08'],rel:'CAN_A1_08',ox:-53,oy:1,excl:'CAN_Reach_an_agreement',filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ⑦⑩ ｜ flag CAN_halifax_breakdown;CAN_hmmlr ｜ 旧 ID 保留·add_ideas = CAN_HMMLR_heavy_idea（全 mod 此前无人添加）·顺带激活死掉的 CAN_civil_war_time（250 天）'},
+  {n:'CAN_Sakurakoujis_resignation',t:'樱小路的辞呈',a:'R',x:-52,y:4,c:14,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_Breakdown_of_talks',reqs:['CAN_Breakdown_of_talks'],rel:'CAN_Breakdown_of_talks',ox:-3,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑦ ｜ flag CAN_new_cabinet ｜ 旧 ID 保留·内阁更替·核心圈顾问位换人·PP +50 换稳定度'},
+  {n:'CAN_The_revival_of_HMMLR',t:'HMMLR 的复兴',a:'R',x:-50,y:4,c:16,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_Breakdown_of_talks',reqs:['CAN_Breakdown_of_talks'],rel:'CAN_Breakdown_of_talks',ox:-1,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①④ ｜ flag CAN_hmmlr_revival ｜ 旧 ID 保留·解锁国内安全决议组·与 A 车道 CAN_authoritarian 的 swap 链衔接'},
+  {n:'CAN_R2_03',t:'忠诚部队清查',a:'R',x:-47,y:4,c:19,r:4,d:42,cost:6,depth:4,band:2,kind:'plain',req:'CAN_R1_02',reqs:['CAN_R1_02'],rel:'CAN_R1_02',ox:0,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ①③ ｜ flag CAN_purge_done ｜ 新增 ID·给 CAN_civil_war_time 一个"不发内战也能收场"的出口'},
+  {n:'CAN_Prepare_for_independence',t:'为独立的准备',a:'R',x:-54,y:5,c:12,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_Sakurakoujis_resignation',reqs:['CAN_Sakurakoujis_resignation','CAN_The_revival_of_HMMLR'],rel:'CAN_Sakurakoujis_resignation',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑧ ｜ flag CAN_prepared_independence ｜ 旧 ID 保留·征兵法案修正与法制准备·变量 CAN_indep_prep'},
+  {n:'CAN_R2_05',t:'自由基金与地下报刊',a:'R',x:-49,y:5,c:17,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_R2_03',reqs:['CAN_R2_03'],rel:'CAN_R2_03',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ④⑨ ｜ 新增 ID·计数型（宣传网点数）→ 决定三幕起义规模的档位'},
+  {n:'CAN_R2_06',t:'与北美自由派接触',a:'R',x:-48,y:5,c:18,r:5,d:42,cost:6,depth:5,band:2,kind:'plain',req:'CAN_The_revival_of_HMMLR',reqs:['CAN_The_revival_of_HMMLR'],rel:'CAN_The_revival_of_HMMLR',ox:2,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ③⑩ ｜ 新增 ID·USA 合作派 / NFA 共和派 / 远洋商务实派三条渠道'},
+  {n:'CAN_Qingkong_will_be_free',t:'晴空自由运动',a:'R',x:-56,y:6,c:10,r:6,d:49,cost:7,depth:6,band:2,kind:'plain',req:'CAN_Prepare_for_independence',reqs:['CAN_Prepare_for_independence','CAN_R2_05'],rel:'CAN_Prepare_for_independence',ox:-2,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ①⑦ ｜ flag CAN_freedom_movement ｜ 旧 ID 必须保留·树内 8 处 available 与多列解锁条件引用它·战争支持 +10%'},
+  {n:'CAN_R2_08',t:'圣杯的制裁与应对',a:'R',x:-46,y:6,c:20,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_R2_06',reqs:['CAN_R2_06'],rel:'CAN_R2_06',ox:2,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ④⑧ ｜ 新增 ID·制裁下的贸易与原料替换·与 F 车道护航线联动'},
+  {n:'CAN_R2_09',t:'征兵法案修正',a:'R',x:-52,y:6,c:14,r:6,d:42,cost:6,depth:6,band:2,kind:'plain',req:'CAN_Prepare_for_independence',reqs:['CAN_Prepare_for_independence'],rel:'CAN_Prepare_for_independence',ox:2,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ③⑨ ｜ 新增 ID·志愿军/强制服役二选一·给 E 车道减时'},
+  {n:'CAN_path_road',t:'晴空的未来道路',a:'R',x:-58,y:7,c:8,r:7,d:0,cost:0,depth:7,band:3,kind:'act',req:'CAN_Qingkong_will_be_free',reqs:['CAN_Qingkong_will_be_free'],rel:'CAN_Qingkong_will_be_free',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ② ｜ flag CAN_act3_open ｜ 旧 ID 保留·降为三幕幕转（CAN_decisions.txt 五条入侵决议的 visible 引用它）·0 费必带 flag'},
+  {n:'CAN_Route_Negotiate',t:'主权议程',a:'R',x:-60,y:8,c:6,r:8,d:0,cost:0,depth:8,band:3,kind:'act',req:'CAN_path_road',reqs:['CAN_path_road'],rel:'CAN_path_road',ox:-2,oy:1,excl:'CAN_Route_Autonomy',filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ①② ｜ flag CAN_path_negotiation ｜ 路线 B 入口（17.3 B0）·0 费带 flag·核心圈解锁外交平衡派'},
+  {n:'CAN_Route_Autonomy',t:'自主宣言',a:'R',x:-56,y:8,c:10,r:8,d:0,cost:0,depth:8,band:3,kind:'act',req:'CAN_path_road',reqs:['CAN_path_road'],rel:'CAN_path_road',ox:2,oy:1,excl:'CAN_Route_Negotiate',filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ①⑦ ｜ flag CAN_path_autonomy ｜ 路线 C 入口（17.4 C0）·0 费带 flag·核心圈解锁动员派与志愿军派'},
+  {n:'CAN_Sovereignty_Commission',t:'主权事务委员会',a:'R',x:-62,y:9,c:4,r:9,d:49,cost:7,depth:9,band:3,kind:'plain',req:'CAN_Route_Negotiate',reqs:['CAN_Route_Negotiate'],rel:'CAN_Route_Negotiate',ox:-2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ⑧ ｜ 新增 ID（17.3 B1）·谈判准备度变量 CAN_sovereignty_progress·每月小幅 PP'},
+  {n:'CAN_revise_treaty',t:'修订《圣劳伦斯条约》',a:'R',x:-60,y:9,c:6,r:9,d:49,cost:7,depth:9,band:3,kind:'plain',req:'CAN_Route_Negotiate',reqs:['CAN_Route_Negotiate'],rel:'CAN_Route_Negotiate',ox:0,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ②④ ｜ flag CAN_treaty_edit ｜ 旧 ID 保留·swap_ideas CAN_Eden_treaty_idea → CAN_Eden_treaty_edit_idea·ENG 反应事件'},
+  {n:'CAN_Declare_Autonomy',t:'废除旧约',a:'R',x:-58,y:9,c:8,r:9,d:49,cost:7,depth:9,band:3,kind:'plain',req:'CAN_Route_Autonomy',reqs:['CAN_Route_Autonomy'],rel:'CAN_Route_Autonomy',ox:-2,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ①⑦ ｜ flag CAN_treaty_abolished ｜ 重写自 CAN_independent_HG·remove_ideas CAN_Eden_treaty_idea·圣杯敌对与制裁修正'},
+  {n:'CAN_watch_south',t:'看向南方',a:'R',x:-57,y:9,c:9,r:9,d:49,cost:7,depth:9,band:3,kind:'plain',req:'CAN_Route_Negotiate',reqs:['CAN_Route_Negotiate'],rel:'CAN_Route_Negotiate',ox:3,oy:1,excl:'CAN_lib_south',filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③⑨ ｜ flag CAN_south_watch ｜ 旧 ID 保留·改为通用对南政策节点（修掉旧树 Follow+independent 双前置的互斥死结）'},
+  {n:'CAN_lib_south',t:'解放南方',a:'R',x:-54,y:9,c:12,r:9,d:49,cost:7,depth:9,band:3,kind:'plain',req:'CAN_Route_Autonomy',reqs:['CAN_Route_Autonomy'],rel:'CAN_Route_Autonomy',ox:2,oy:1,excl:'CAN_watch_south',filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③⑨ ｜ flag CAN_lib_south_done ｜ 旧 ID 保留·五条入侵决议的 available 之一·高风险高投入'},
+  {n:'CAN_Fiscal_Autonomy',t:'财政自主',a:'R',x:-64,y:10,c:2,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_Sovereignty_Commission',reqs:['CAN_Sovereignty_Commission'],rel:'CAN_Sovereignty_Commission',ox:-2,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ②⑧ ｜ 新增 ID（17.3 B2）·消费品 -3% 与政治成本 -5%·与黑色星期二本地信用网络联动'},
+  {n:'CAN_payment',t:'支付条约金',a:'R',x:-60,y:10,c:6,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_revise_treaty',reqs:['CAN_revise_treaty'],rel:'CAN_revise_treaty',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①④ ｜ flag CAN_payment_done ｜ 旧 ID 保留·add_ideas CAN_payment_idea·补偿方式三选一（现金/资源让渡/债务重组）'},
+  {n:'CAN_QK_Volunteer_Army',t:'晴空志愿军',a:'R',x:-62,y:10,c:4,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_Declare_Autonomy',reqs:['CAN_Declare_Autonomy'],rel:'CAN_Declare_Autonomy',ox:-4,oy:1,filter:'FOCUS_FILTER_ARMY',note:'筛选 ARMY ｜ reward ③⑦ ｜ 旧 ID 保留·志愿军与远征军决议解锁·与 E 车道 CAN_A_new_army_of_Qingkong 衔接'},
+  {n:'CAN_Contact_North_America',t:'接触北美自主力量',a:'R',x:-56,y:10,c:10,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_Declare_Autonomy',reqs:['CAN_Declare_Autonomy'],rel:'CAN_Declare_Autonomy',ox:2,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ④⑨ ｜ 重写自 CAN_Contact_hostile·四方向接触决议组·每方向一个小奖励'},
+  {n:'CAN_HG_Military_Plan',t:'蓝红作战计划',a:'R',x:-53,y:10,c:13,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_watch_south',reqs:['CAN_watch_south'],rel:'CAN_watch_south',ox:4,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③⑧ ｜ 旧 ID 保留·对圣杯体系的作战方案·三幕中期宣战入口（对齐 CAN_decisions 五条入侵决议）'},
+  {n:'CAN_reclaim_USA',t:'宣称旧有领土',a:'R',x:-52,y:10,c:14,r:10,d:56,cost:8,depth:10,band:4,kind:'plain',req:'CAN_lib_south',reqs:['CAN_lib_south'],rel:'CAN_lib_south',ox:2,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ④⑨ ｜ flag CAN_usa_claims ｜ 旧 ID 保留·可选高风险分支·只在 USA 出现对抗派时才 available'},
+  {n:'CAN_Reparation_Arrangement',t:'补偿安排',a:'R',x:-60,y:11,c:6,r:11,d:56,cost:8,depth:11,band:4,kind:'plain',req:'CAN_payment',reqs:['CAN_payment'],rel:'CAN_payment',ox:0,oy:1,filter:'FOCUS_FILTER_INDUSTRY',note:'筛选 INDUSTRY ｜ reward ①② ｜ 新增 ID（17.3 B4）·自治度 +0.2·补偿方式影响 MIO 资金'},
+  {n:'CAN_Anti_Dominion_Front',t:'反支配协调',a:'R',x:-56,y:11,c:10,r:11,d:56,cost:8,depth:11,band:4,kind:'plain',req:'CAN_Contact_North_America',reqs:['CAN_Contact_North_America'],rel:'CAN_Contact_North_America',ox:0,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ③⑨ ｜ 重写自 CAN_Anti_imperialism·阵营雏形·参加国给小额志愿军援助'},
+  {n:'CAN_new_UCA',t:'北美合众邦',a:'R',x:-53,y:11,c:13,r:11,d:56,cost:8,depth:11,band:4,kind:'plain',req:'CAN_HG_Military_Plan',reqs:['CAN_HG_Military_Plan'],rel:'CAN_HG_Military_Plan',ox:0,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑧ ｜ 旧 ID 保留·北美政治安排的三档判定（重建计数型）'},
+  {n:'CAN_Independent_Diplomacy',t:'晴空的独立外交',a:'R',x:-66,y:11,c:0,r:11,d:56,cost:8,depth:11,band:4,kind:'plain',req:'CAN_Fiscal_Autonomy',reqs:['CAN_Fiscal_Autonomy'],rel:'CAN_Fiscal_Autonomy',ox:-2,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ①⑤ ｜ 旧 ID 保留·add_research_slot +1 或外交 idea·解锁邻国轨道双边终局'},
+  {n:'CAN_Negotiate_independence',t:'晴空的协商独立',a:'R',x:-62,y:12,c:4,r:12,d:56,cost:8,depth:12,band:4,kind:'plain',req:'CAN_Fiscal_Autonomy',reqs:['CAN_Fiscal_Autonomy','CAN_Reparation_Arrangement'],rel:'CAN_Reparation_Arrangement',ox:-2,oy:1,filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ①② ｜ flag CAN_independent ｜ 旧 ID 保留·自治度 >0.999 → end_puppet_this·签字仪式事件·NEE 代表权三选一'},
+  {n:'CAN_Continental_Crisis',t:'大陆摊牌',a:'R',x:-58,y:12,c:8,r:12,d:140,cost:20,depth:12,band:4,kind:'final',req:'CAN_QK_Volunteer_Army',reqs:['CAN_QK_Volunteer_Army','CAN_Anti_Dominion_Front'],rel:'CAN_Anti_Dominion_Front',ox:-2,oy:1,filter:'FOCUS_FILTER_WAR',note:'筛选 WAR ｜ reward ③⑦ ｜ flag CAN_continental_crisis ｜ 新增 ID（17.4 C5）·摊牌方式三选一（武装自卫/总罢工式抵抗/外交总攻）·高风险 20 点'},
+  {n:'CAN_North_Balancer',t:'北美平衡者',a:'R',x:-62,y:13,c:4,r:13,d:98,cost:14,depth:13,band:4,kind:'final',req:'CAN_Negotiate_independence',reqs:['CAN_Negotiate_independence'],rel:'CAN_Negotiate_independence',ox:0,oy:1,excl:'CAN_QKF',filter:'FOCUS_FILTER_DIPLOMACY',note:'筛选 DIPLOMACY ｜ reward ②⑦ ｜ flag CAN_north_balancer ｜ 路线 B 终局 capstone·与晴空合众国互斥·独特国家精神与邻国关系修正'},
+  {n:'CAN_QKF',t:'晴空合众国',a:'R',x:-54,y:13,c:12,r:13,d:98,cost:14,depth:13,band:4,kind:'final',req:'CAN_Continental_Crisis',reqs:['CAN_Continental_Crisis','CAN_reclaim_USA'],rel:'CAN_Continental_Crisis',ox:4,oy:1,excl:'CAN_North_Balancer',filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ①⑦ ｜ flag CAN_qkf ｜ 路线 C 终局 capstone·联邦化决议接纳愿意加入的北美社区·add_research_slot +1'},
+  {n:'CAN_Friendship_and_hope',t:'友谊与希望之地',a:'R',x:-60,y:14,c:6,r:14,d:105,cost:15,depth:14,band:4,kind:'root',rel:'CAN_North_Balancer',ox:2,oy:1,filter:'FOCUS_FILTER_POLITICS',note:'筛选 POLITICS ｜ reward ②⑦ ｜ flag CAN_qk_friends ｜ R 车道终点·无 prerequisite 的 OR 收束节点·available = OR{CAN_North_Balancer;CAN_QKF}·沿用 scripted_effect CAN_promote_freedom_home'}
+];
+/*DATA-END*/
+const COL_W=188, ROW_H=106, NW=170, NH=74, MX=110, MY=132;
+const MAXC=Math.max(1,...F.map(f=>f.c))+1, MAXR=Math.max(1,...F.map(f=>f.r))+1, WW=MX*2+MAXC*COL_W, WH=MY+MAXR*ROW_H+120;
+/*ACTS-START*/
+const ACTS=[{n:'[0] 序幕 · 旧秩序的裂缝 d0（→1936-02-21 黑色星期二）',r0:0,r1:0,k:1},{n:'[1] 一幕 · 萧条与自救 d1-3（→北美战争点燃 / 1937-06 兜底）',r0:1,r1:3,k:46},{n:'[2] 二幕 · 北美燃烧，晴空观望 d4-6（→自己决定介入）',r0:4,r1:6,k:56},{n:'[3] 三幕 · 晴空介入北美 d7-9（→NA_has_been_united / 1939-09+）',r0:7,r1:9,k:35},{n:'[4] 四幕 · 世界大战与晴空秩序 d10-13（≥1939-09-01）',r0:10,r1:14,k:25}];
+/*ACTS-END*/
+const svg=document.getElementById('svg'), stage=document.getElementById('stage');
+svg.setAttribute('width',WW); svg.setAttribute('height',WH); svg.setAttribute('viewBox',`0 0 ${WW} ${WH}`);
+const P=n=>({x:MX+n.c*COL_W, y:MY+n.r*ROW_H});
+const byId=Object.fromEntries(F.map(f=>[f.n,f]));
+let g='';
+// act bands
+ACTS.forEach(a=>{const y=MY+a.r0*ROW_H-14,h=(a.r1-a.r0+1)*ROW_H+16;
+  g+=`<rect class="band" x="24" y="${y}" width="${WW-48}" height="${h}"/>`;
+  g+=`<line class="bandline" x1="24" y1="${y}" x2="${WW-24}" y2="${y}"/>`;
+  g+=`<text class="bandtag" x="34" y="${y+16}">${a.n}${a.k?' 〔已落表 '+a.k+'〕':''}</text>`;});
+// lane tags
+const seen={};
+F.forEach(f=>{if(seen[f.a]===undefined){seen[f.a]=f.c;}});
+Object.entries(seen).forEach(([a,c])=>{const L=LANES[a];
+  g+=`<text class="lanetag" x="${MX+c*COL_W}" y="${MY-42}" fill="${L.c}">${L.name}</text>`;
+  g+=`<text class="lanetag" x="${MX+c*COL_W}" y="${MY-28}" fill="#66727f" font-size="10" font-weight="400">lane ${a==='S'?'spine/spillover':a}</text>`;});
+// edges
+F.forEach(f=>{(f.reqs||[]).forEach(pid=>{const a=byId[pid];if(!a)return;const ap=P(a),b=P(f);
+  g+=`<path class="edge" data-s="${pid}" data-t="${f.n}" d="M${ap.x+NW/2},${ap.y+NH} L${ap.x+NW/2},${b.y-18} L${b.x+NW/2},${b.y-18} L${b.x+NW/2},${b.y}"/>`;
+  g+=`<circle cx="${b.x+NW/2}" cy="${b.y-3}" r="3" fill="#5a6a7d"/>`;});});
+// exclusive links
+const groups={};
+F.forEach(f=>{if(f.excl){(groups[f.excl]=groups[f.excl]||[]).push(f);}});
+Object.values(groups).forEach(list=>{for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+  const a=P(list[i]),b=P(list[j]);
+  g+=`<path class="edge excl" d="M${a.x+NW},${a.y+NH/2} L${b.x},${b.y+NH/2}"/>`;
+  g+=`<text x="${(a.x+b.x)/2+NW/2}" y="${a.y+NH/2-7}" fill="#e05252" font-size="10" text-anchor="middle">互斥</text>`;}});
+// bonus curves
+F.forEach(f=>{(f.targets||[]).forEach(t=>{const o=byId[t]; if(!o)return;
+  const a=P(f),b=P(o);
+  g+=`<path class="edge bonus" d="M${a.x},${a.y+NH*0.35} C${a.x-70},${a.y-40} ${b.x-90},${b.y-50} ${b.x},${b.y+NH*0.3}"/>`;
+  g+=`<text x="${b.x-6}" y="${b.y+NH*0.3-6}" fill="#e0b64a" font-size="10" text-anchor="end">降档</text>`;});});
+// nodes
+F.forEach(f=>{const p=P(f),L=LANES[f.a];
+  const final=f.kind==='final';
+  const stroke=final?'#f0c674':L.c;
+  const fill=f.kind==='act'?'#1b2b3a':(f.kind==='route'?'#241c2e':(final?'#2b2416':'#151c26'));
+  g+=`<g class="node ${f.kind==='root'||f.kind==='act'||f.kind==='route'||final?'':'locked'}" data-n="${f.n}" transform="translate(${p.x},${p.y})">
+    <rect width="${NW}" height="${NH}" rx="6" fill="${fill}" stroke="${stroke}"/>
+    ${f.kind==='root'?`<rect width="${NW}" height="3" fill="#e0b64a"/>`:''}
+    ${f.kind==='act'?`<rect width="${NW}" height="3" fill="#4fb3d1"/>`:''}
+    ${final?`<rect width="${NW}" height="3" fill="#f0c674"/>`:''}
+    <text class="lb" x="10" y="24">${f.t}</text>
+    <text class="id" x="10" y="40">${f.n}</text>
+    <text class="cd" x="10" y="56">${f.d===0?'闸门 0 点':Math.round(f.d/7)+' 点 · '+f.d+'天'}${f.bonus?' · ★'+f.bonus:''}${f.note?' · ◆':''}</text>
+    <text class="cd" x="${NW-10}" y="56" text-anchor="end">${['root','act','route','final'].includes(f.kind)?'●':'○'}</text>
+  </g>`;});
+// 幕次脊柱：三个闸门连成一条时间主干
+{const gates=F.filter(f=>f.kind==='act').sort((a,b)=>a.r-b.r).map(f=>f.n).map(n=>byId[n]).filter(Boolean).map(P);
+ let d='';gates.forEach((p,i)=>{const x=p.x+NW/2,y=p.y+NH/2;
+   if(!i)d=`M${x},${y}`;else{const m=(x+gates[i-1].x+NW)/2;d+=` C${m},${gates[i-1].y+NH/2} ${m},${y} ${x},${y}`;}});
+ g+=`<path class="spine" d="${d}"/>`;
+ const s0=gates[0];g+=`<text class="bandtag" x="${s0.x+NW/2+12}" y="${s0.y-12}" fill="#4fb3d1">幕次脊柱 · 0 天闸门串起四幕</text>`;}
+// legend
+g+=`<text class="legend" x="24" y="${WH-70}">顶边：金 = 根 · 蓝 = 0 费幕转/危机闸门（落 flag）· 橙 = 收尾 12-15 点　红虚线 = 互斥　金点线 = 跨车道降档（★ 编号见右侧面板 ①-⑩）</text>`;
+g+=`<text class="legend" x="24" y="${WH-50}">已落表 ${F.length} / 260 个节点（CAN_PREVIEW_SYNC.ps1 从 CAN_FOCUS_260.csv 生成）· 列 = 解析后的 x、行 = 解析后的 y · 五段带 = 深度带（序幕 d0 / 一幕 d1-3 / 二幕 d4-6 / 三幕 d7-9 / 四幕 d10-13），锚点见 23 节</text>`;
+svg.innerHTML=g;
+
+// interaction
+let tx=-60, ty=0, sc=0.62;
+function apply(){svg.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;svg.style.transformOrigin='0 0';
+  const l=document.getElementById('zlab'); if(l){const over=(tx+WW*sc)>stage.clientWidth+4;l.textContent=Math.round(sc*100)+'%'+(over?' · 右侧还有车道，拖拽/点车道按钮':'');}}
+function zoomAt(k,mx,my){const nx=(mx-tx)/sc,ny=(my-ty)/sc;sc=Math.max(.14,Math.min(sc*k,2.4));
+  tx=mx-nx*sc;ty=my-ny*sc;apply();}
+function fit(x0,y0,x1,y1,pad=70,read=false){const w=x1-x0+pad*2,h=y1-y0+pad*2;
+  const sH=stage.clientHeight/h, sW=stage.clientWidth/w;
+  // read=true：窄面板里保证最低可读倍率，超出部分靠平移阅读（和游戏内手感一致）
+  sc=read?Math.min(Math.max(sW,.72),Math.max(sH,.72),1.05):Math.max(.16,Math.min(Math.min(sH,sW),1.15));
+  tx=-(x0-pad)*sc+12;
+  ty=(stage.clientHeight-h*sc)/2-(y0-pad)*sc;apply();}
+function bounds(pred){const s=F.filter(pred).map(P);if(!s.length)return null;
+  return {x0:Math.min(...s.map(p=>p.x)),y0:Math.min(...s.map(p=>p.y)),
+          x1:Math.max(...s.map(p=>p.x))+NW,y1:Math.max(...s.map(p=>p.y))+NH};}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{clearHi();
+  document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const v=b.dataset.view;
+  if(v==='all')return fit(0,0,WW,WH,20);
+  const a=ACTS[+v];const s=bounds(f=>f.r>=a.r0&&f.r<=a.r1);fit(s.x0,s.y0,s.x1,s.y1,70,true);});
+document.querySelectorAll('[data-lane]').forEach(b=>b.onclick=()=>{clearHi();
+  document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('on'));
+  const L=b.dataset.lane;const rel=new Set([L]);
+  const s=bounds(f=>rel.has(f.a));fit(s.x0,s.y0,s.x1,s.y1,70,true);});
+let drag=null;
+stage.onmousedown=e=>{if(refOn)return;drag={x:e.clientX,y:e.clientY,tx,ty};stage.style.cursor='grabbing';};
+window.onmousemove=e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();};
+window.onmouseup=()=>{drag=null;stage.style.cursor='grab';};
+let refZoom=1;
+function refSize(){const Q=document.getElementById('svg2');
+  Q.style.width=(1680*refZoom)+'px'; Q.style.height=(1200*refZoom)+'px';
+  const l=document.getElementById('zlab'); if(l) l.textContent='对照 '+Math.round(refZoom*100)+'%';}
+stage.onwheel=e=>{if(refOn)return;e.preventDefault();const r=stage.getBoundingClientRect();
+  zoomAt(e.deltaY>0?0.9:1.11,e.clientX-r.left,e.clientY-r.top);};
+document.getElementById('zin').onclick=()=>{if(refOn){refZoom=Math.min(refZoom*1.2,2.2);refSize();return;}zoomAt(1.25,stage.clientWidth/2,stage.clientHeight/2);};
+document.getElementById('zout').onclick=()=>{if(refOn){refZoom=Math.max(refZoom/1.2,0.5);refSize();return;}zoomAt(0.8,stage.clientWidth/2,stage.clientHeight/2);};
+let hideAll=false;
+document.getElementById('togAll').onclick=e=>{hideAll=!hideAll;e.target.classList.toggle('on',hideAll);
+  svg.querySelectorAll('.node').forEach(n=>{const f=byId[n.dataset.n];
+    n.classList.toggle('locked',!hideAll&&!(f.kind==='root'||f.kind==='act'||f.kind==='route'||f.kind==='final'));});};
+function chain(id){const out=[],q=[id];let guard=0;while(q.length&&guard++<800){const c=byId[q.pop()];if(!c)continue;(c.reqs||[]).forEach(p=>{if(byId[p]&&out.indexOf(p)<0){out.push(p);q.push(p);}});}return out;}
+function highlight(id){const ch=new Set([id,...chain(id)]);
+  svg.querySelectorAll('.node').forEach(n=>n.classList.toggle('dim',!ch.has(n.dataset.n)));
+  svg.querySelectorAll('.edge[data-t]').forEach(p=>p.classList.toggle('hot',ch.has(p.dataset.t)&&ch.has(p.dataset.s)));}
+function clearHi(){svg.querySelectorAll('.node.dim').forEach(n=>n.classList.remove('dim'));
+  svg.querySelectorAll('.edge.hot').forEach(p=>p.classList.remove('hot'));}
+svg.addEventListener('click',e=>{const g=e.target.closest('.node');if(!g)return clearHi();show(g.dataset.n);highlight(g.dataset.n);});
+const MECH = `<div class="mech">
+<b>把"时间"与"奖励"本身变成玩法 · 十种引擎原生做法</b>
+<div>① <b>真·减时效果</b> <i>reduce_focus_completion_cost</i><br><code>reduce_focus_completion_cost = { focus = { A B C D } cost = 35 }</code> —— <b>cost 单位是天</b>，focus 可以是 id 列表。vanilla 日本两条路线（海军线与民主线各一次）给四个财阀国策各减 35 天，被加速的节点显示小钟图标；澳洲用 <code>cost = 5</code> / <code>cost = -5</code> 做正反向叠加并按票数两档反复调用。本 mod 已用 270 处。</div>
+<div>② <b>静态基线分档</b> <i>cost = @常量</i><br>vanilla germany.txt 顶部写 <code>@inner_circle_time_tier_1 = 20</code>，20 个内圈国策共用（1 点 = 7 天 → 140 天）。与 ① 互补：② 定基线，① 在运行时加减量。</div>
+<div>③ <b>任务型国策</b> <i>timed flag + 定时事件</i><br>completion_reward 里 <code>set_country_flag = { flag = X days = N }</code> 与 <code>country_event = { days = N }</code>，tooltip 用 <code>[?flag:days]</code> 显示真实进度，目标达成后由事件 <code>complete_national_focus</code> 收尾。这就是 EU4 任务树的等价物，而且天然支持"提前完成 = 少等 N 天"。</div>
+<div>④ <b>计数型额外奖励</b> <i>变量阈值</i><br>每条支线完成时 <code>add_to_variable</code>，幕转节点按 <code>check_variable</code> 分三档发放。比"数你点了几张国策"稳定，也可被 dynamic modifier 读取做缩放。</div>
+<div>⑤ <b>窗体型目标面板</b> <i>inlay_window</i><br>common/focus_inlay_windows 已有 4 例（ONM 军队窗 12.6KB、FRA 内圈窗 4.9KB、ROC 窗 12.5KB），按钮花政治点数换阶段解锁，是画面感最接近 EU4 任务面板的做法。</div>
+<div>⑥ <b>项目型提前产出</b> <i>add_project_progress_ratio</i><br>本 mod 已用 35 处；特殊项目支持 requested_factories / progress / efficiency，适合 Bell Labs 与煤液化线：投资源换提前完成，而不是白给奖励。</div>
+<div>⑦ <b>阶梯精神（联动升级）</b> <i>swap_ideas</i><br><code>swap_ideas = { remove_idea = X_tier_1 add_idea = X_tier_2 }</code>，else_if 链要<b>从高到低</b>排（vanilla 注释原话 "Important to put HIGHEST first"）。先例：<code>WTT_warlord_scripted_effects.txt:18</code>，六级援助精神，升级时顺手改掉一个成本变量。</div>
+<div>⑧ <b>指标缩放奖励</b> <i>计数 → multiply → clamp → 发放</i><br>先例 <code>italy.txt:21162</code>：把盟友数数进变量，乘以每档基准，<code>clamp_variable</code> 封顶，最后 <code>add_political_power = 变量</code>。换成工厂数 / 基础设施 / 州数同理，这就是"工业大于多少给额外奖励"。</div>
+<div>⑨ <b>无级升级（数值型）</b> <i>dynamic modifier 数值 = 变量</i><br>先例 <code>SEA_dynamic_modifiers.txt:387</code>：15 项数值全部指向 <code>JAP_industry_*</code> 变量，之后只做 <code>add_to_variable</code>；用 <code>has_dynamic_modifier</code> 区分"首次添加 / 只是数值变了"。同一个国家精神会长大，不用换十级 idea。</div>
+<div>⑩ <b>指标开门</b> <i>available / allow_branch / bypass</i><br><code>available = { num_of_factories &gt; 50 }</code>（siam.txt:6784）卡单点，<code>allow_branch</code>（usa.txt:105 等 6 处）卡整条分支，<code>bypass</code> 让前置可被别的路满足 —— 用这些替掉旧树"靠隐藏 flag 冒根"。</div>
+<i>陷阱：set_temp_variable = { temp_focus_days = N } 只改 tooltip 显示（vanilla 注释原话 "For tooltip purposes"），不是真减时；引擎也没有"国策耗时"类 modifier，减时只能用 ①。另外本 mod 现有国策成本分布为 59 个 0 点 / 75 个 5 点（35 天），总量 549 点 ≈ 3843 天，节奏整体偏快。</i>
+</div>`;
+function show(id){const f=byId[id],L=LANES[f.a];
+  const req=(f.reqs&&f.reqs.length)?`<div class="row"><span>前置国策 prerequisite</span>${f.reqs.join(' ＋ ')}</div>`:'<div class="row" style="border-color:#e0b64a"><span>前置</span>无 · 全局起点（序幕只有 51 天 / 7 点预算）</div>';
+  const ex=f.excl?`<div class="row" style="border-color:#e05252"><span>互斥组 mutual_exclusive</span>${f.excl}</div>`:'';
+  const bo=f.bonus?`<div class="row" style="border-color:#e0b64a"><span>★ 完成奖励：reduce_focus_completion_cost</span>${f.bonus}${f.targets&&f.targets.length?' → '+f.targets.join(' / '):''}</div>`:'';
+  document.getElementById('side').innerHTML=
+    `<h3 style="color:${L.c}">${f.t}</h3><div class="lane">${f.n} · 车道 ${L.name} · x=${f.x} y=${f.y} · 深度 d${f.depth} · ${['序幕','一幕','二幕','三幕','四幕'][f.band]}</div>
+     <div class="row"><span>耗时 cost（1 点 = 7 天）</span>${f.d===0?'0 点 · 闸门/危机入口（必须落 flag）':Math.round(f.d/7)+' 点 = '+f.d+' 天'}</div>
+     ${req}${ex}${bo}
+     ${f.note?`<div class="row" style="border-color:#4fb3d1"><span>设计说明</span>${f.note}</div>`:''}
+      <div class="tip">实装：<code>x=${f.x} y=${f.y}</code>${f.reqs && f.reqs.length ? ' · <code>relative_position = { id = ' + f.rel + ' offset = { x = ' + f.ox + ' y = ' + f.oy + ' } }</code>' : ' · 根节点，无 relative_position'}${f.filter ? ' · <code>search_filters = { ' + f.filter + ' }</code>' : ''}${f.excl ? ' · <code>mutually_exclusive = { focus = ' + f.excl + ' }</code>' : ''}</div>${MECH}`;
+}
+svg.querySelectorAll('.node').forEach(n=>{const f=byId[n.dataset.n];
+  n.classList.toggle('locked',!(f.kind==='root'||f.kind==='act'||f.kind==='route'||f.kind==='final'));});
+fit(0,0,WW,WH,20);
+{const s=bounds(f=>f.band<=1);if(s)fit(s.x0,s.y0,s.x1,s.y1,70,true);}
+document.querySelector('[data-view="1"]').classList.add('on');
+if(F.length)show(F[0].n);
+
+/* ===== 对照基准视图：vanilla 新派树 vs 晴空 ===== */
+/*PROF-START*/
+const PROF={'JAP':[9,26,39,47,51,44,39,21,13,14,13,20,26,12,4,7,16,14,12,9,9,3],
+ 'GER':[8,22,51,65,55,45,52,47,34,26,16,10,5,2],
+ 'CZE':[5,21,41,40,40,46,34,24,16,7,1],
+ 'AST':[9,14,19,20,13,9,5,5],
+ 'CAN 旧':[12,27,35,36,25,13,10,4],
+ 'CAN 已写':[1,5,21,20,21,14,21,13,11,11,12,7,3,2,1]};
+ const PCOL={'JAP':'#8fbf5a','GER':'#b9c2cc','CZE':'#4fb3d1','AST':'#a98fd1','CAN 旧':'#c96a5a','CAN 已写':'#e0b64a'};
+/*PROF-END*/
+/*MROWS-START*/
+const MROWS=[  ['A 国本',1,13,11,8,3,36,[1,13,11,8,3]],
+  ['B 新英格兰',0,1,14,11,5,15,[0,1,14,0,0]],
+  ['C 民生',0,5,13,11,5,5,[0,5,0,0,0]],
+  ['D 工业',0,13,12,9,4,38,[0,13,12,9,4]],
+  ['E 陆军',0,10,10,10,3,33,[0,10,10,10,3]],
+  ['F 海空军',0,0,9,11,7,0,[0,0,0,0,0]],
+  ['G 外交/终局',0,0,7,8,5,0,[0,0,0,0,0]],
+  ['R 独立与战争',0,4,9,8,15,36,[0,4,9,8,15]],
+  ['S 危机与侧枝',0,0,2,2,1,0,[0,0,0,0,0]]];
+/*MROWS-END*/
+/*MROWS-MCB*/const MCOL=MROWS.map(r=>r[0].trim().charAt(0));
+const STATS=[['节点数',448,438,275,173,260],['最大分量占比 %',34,78,59,25,65],['平均 cost',7.1,6.5,7,3.1,7.2],
+ ['0 费节点 %',1,0,0,34,3],['最大深度',21,13,10,7,13],['if 块 / 节点',0.09,1.14,1.18,0.23,1.0],
+ ['变量操作',246,264,201,14,180],['swap_ideas',21,106,72,36,60],['相对布局使用 %',99,99,99,0,100]];
+function buildRef(){
+  const S=document.getElementById('svg2');
+  S.setAttribute('viewBox','0 0 1680 1200');
+  S.setAttribute('width',1680); S.setAttribute('height',1200);
+  const BAND=['序幕','一幕','二幕','三幕','四幕'];
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  const tw=s=>[...s].reduce((a,c)=>a+(c.charCodeAt(0)>127?11.6:6.7),0);
+  let o='';
+  const card=(x,y,w,h,t,hint)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#131a24" stroke="#2b3543"/>`+
+    `<text x="${x+18}" y="${y+29}" fill="#dbe4ee" font-size="15" font-weight="700">${t}</text>`+
+    (hint?`<text x="${x+18}" y="${y+48}" fill="#7f8ea0" font-size="11.5">${hint}</text>`:'');
+  const chip=(x,y,c)=>`<rect x="${x}" y="${y}" width="11" height="11" rx="2.5" fill="${c}"/>`;
+
+  /* ============ ① 配分矩阵 · 车道 × 幕 ============ */
+  { const X=32,Y=88,W=800,H=420;
+    const written=sum(MROWS.map(r=>sum(r[7]||[]))), target=sum(MROWS.map(r=>r[1]+r[2]+r[3]+r[4]+r[5]));
+    o+=card(X,Y,W,H,'① 配分矩阵 · 车道 × 幕',
+      `格内 = 已落表 / 目标 ｜ 色条 = 该格完成度 ｜ 全表 ${target} 格，已写 ${written}（${Math.round(100*written/target)}%）· 空 = 待写`);
+    const labX=X+18, bx0=X+146, cw=96, ch=28, y0=Y+82;
+    BAND.forEach((h,i)=>{o+=`<text x="${bx0+i*cw+(cw-10)/2}" y="${y0-9}" fill="#8b98a8" font-size="11.5" font-weight="700" text-anchor="middle">${h}</text>`;});
+    o+=`<text x="${bx0+5*cw+6}" y="${y0-9}" fill="#8b98a8" font-size="11.5" font-weight="700">小计</text>`;
+    o+=`<text x="${bx0+5*cw+58}" y="${y0-9}" fill="#8b98a8" font-size="11.5" font-weight="700">完成度</text>`;
+    const tt=[0,0,0,0,0];
+    MROWS.forEach((r,ri)=>{
+      const col=LANES[MCOL[ri]].c, done=r[7]||[], y=y0+ri*ch;
+      o+=`<rect x="${labX}" y="${y+4}" width="9" height="${ch-12}" rx="2" fill="${col}"/>`;
+      o+=`<text x="${labX+16}" y="${y+ch/2+4}" fill="${col}" font-size="12" font-weight="700">${r[0]}</text>`;
+      let dt=0,dd=0;
+      for(let i=0;i<5;i++){
+        const t=r[i+1], dn=done[i]||0; tt[i]+=t; dt+=t; dd+=dn;
+        const cx=bx0+i*cw, cwid=cw-10, chei=ch-8;
+        o+=`<rect x="${cx}" y="${y}" width="${cwid}" height="${chei}" rx="4" fill="#1a212c" stroke="#29323e"/>`;
+        if(!t){o+=`<text x="${cx+cwid/2}" y="${y+chei/2+4}" fill="#4d5866" font-size="11" text-anchor="middle">—</text>`;continue;}
+        const f=Math.min(dn/t,1);
+        if(f>0)o+=`<rect x="${cx}" y="${y}" width="${Math.max(5,cwid*f)}" height="${chei}" rx="4" fill="${col}" opacity="0.45"/>`;
+        o+=`<text x="${cx+cwid/2}" y="${y+chei/2+4}" fill="${dn?'#e6edf5':'#6c7787'}" font-size="11.5" font-weight="${dn&&dn>=t?'700':'500'}" text-anchor="middle">${dn}/${t}</text>`;
+      }
+      o+=`<text x="${bx0+5*cw+6}" y="${y+ch/2+4}" fill="${dd?'#dbe4ee':'#6c7787'}" font-size="12" font-weight="700">${dd}/${dt}</text>`;
+      const px=bx0+5*cw+58, pw=74, pc=dt?dd/dt:0;
+      o+=`<rect x="${px}" y="${y+ch/2-3.5}" width="${pw}" height="7" rx="3.5" fill="#1a212c" stroke="#29323e"/>`;
+      if(pc>0)o+=`<rect x="${px}" y="${y+ch/2-3.5}" width="${Math.max(5,pw*pc)}" height="7" rx="3.5" fill="${col}"/>`;
+      o+=`<text x="${px+pw+6}" y="${y+ch/2+4}" fill="#7f8ea0" font-size="10.5">${Math.round(pc*100)}%</text>`;
+    });
+    const ry=y0+9*ch;
+    o+=`<line x1="${labX}" y1="${ry-3}" x2="${X+W-18}" y2="${ry-3}" stroke="#33404f"/>`;
+    o+=`<text x="${labX}" y="${ry+19}" fill="#dbe4ee" font-size="12" font-weight="700">合计 / 目标占比</text>`;
+    BAND.forEach((h,i)=>{o+=`<text x="${bx0+i*cw+(cw-10)/2}" y="${ry+19}" fill="#e0b64a" font-size="11.5" font-weight="700" text-anchor="middle">${sum(MROWS.map(r=>(r[7]||[])[i]||0))}/${tt[i]}<tspan fill="#7f8ea0" font-weight="400"> · ${Math.round(100*tt[i]/260)}%</tspan></text>`;});
+    o+=`<text x="${bx0+5*cw+6}" y="${ry+19}" fill="#e0b64a" font-size="12" font-weight="700">${written}/${target}</text>`;
+    o+=`<text x="${labX}" y="${ry+ch+22}" fill="#7f8ea0" font-size="11.5">幕 = 前置链深度带（序幕 d0 ／ 一幕 d1-3 ／ 二幕 d4-6 ／ 三幕 d7-9 ／ 四幕 d10-13），不是日历锁</text>`;
+    o+=`<text x="${labX}" y="${ry+ch+40}" fill="#7f8ea0" font-size="11.5">待写：F 海空军 27 · G 外交 20 · S 危机 5 · B 三/四幕 16 · C 二~四幕 29</text>`;
+  }
+
+  /* ============ ② 深度剖面 ============ */
+  { const X=848,Y=88,W=800,H=420;
+    o+=card(X,Y,W,H,'② 深度剖面 · 每层节点数',
+      '同一份扫描脚本实测 ｜ 深度 = prerequisite 链长度（不是坐标 y）｜ 虚线 = 新树幕界 d0 / d3 / d6 / d9');
+    function spark(x,y,w,h,vals,col,name,sub,ticks){
+      const mx=Math.max.apply(null,vals.concat([1])), n=vals.length, bw=(w-10)/n, base=y+h+22;
+      let s=`<rect x="${x}" y="${y}" width="${w}" height="${h+38}" rx="7" fill="#10161e" stroke="#252f3c"/>`;
+      s+=`<text x="${x+9}" y="${y+17}" fill="${col}" font-size="12.5" font-weight="700">${name}</text>`;
+      s+=`<text x="${x+w-9}" y="${y+17}" fill="#7f8ea0" font-size="10" text-anchor="end">${sub}</text>`;
+      (ticks||[]).forEach(t=>{const tx=x+5+(t+0.5)*bw;
+        s+=`<line x1="${tx}" y1="${y+23}" x2="${tx}" y2="${base}" stroke="#3a4756" stroke-dasharray="2 3"/>`;});
+      vals.forEach((v,i)=>{const hh=Math.max(2,(h-12)*v/mx), bx=x+5+i*bw;
+        s+=`<rect x="${bx}" y="${base-hh}" width="${Math.max(2,bw-2)}" height="${hh}" rx="1.5" fill="${col}" opacity="${v>=mx*0.65?'0.95':'0.55'}"/>`;
+        if(bw>=15&&v>0)s+=`<text x="${bx+(bw-2)/2}" y="${base-hh-4}" fill="#8b98a8" font-size="9.5" text-anchor="middle">${v}</text>`;});
+      s+=`<line x1="${x+5}" y1="${base}" x2="${x+w-5}" y2="${base}" stroke="#3a4756"/>`;
+      s+=`<text x="${x+5}" y="${base+13}" fill="#5d6a79" font-size="9.5">d0</text>`;
+      s+=`<text x="${x+w-5}" y="${base+13}" fill="#5d6a79" font-size="9.5" text-anchor="end">d${n-1}</text>`;
+      return s;
+    }
+    const cy=Y+66, cw=(W-36-30)/4;
+    ['JAP','GER','CZE','AST'].forEach((k,i)=>{
+      const v=PROF[k]||[];
+      o+=spark(X+18+i*(cw+10),cy,cw,78,v,PCOL[k],k,`${sum(v)} 节点 / ${v.length} 层`);});
+    const by=cy+128, bw=(W-46)/2;
+    const old=PROF['CAN 旧']||[], nw=PROF['CAN 已写']||[];
+    o+=spark(X+18,by,bw,108,old,PCOL['CAN 旧'],'CAN 旧树','173 节点 / 8 层 · 峰值 36');
+    o+=spark(X+28+bw,by,bw,108,nw,PCOL['CAN 已写'],'CAN 新树 · 已写 '+F.length,`${sum(nw)} 节点 / ${nw.length} 层 · 峰值 ${Math.max.apply(null,nw)}`,[0,3,6,9]);
+    const ny=by+158;
+    o+=`<text x="${X+18}" y="${ny}" fill="#8fbf5a" font-size="12" font-weight="700">读法</text>`;
+    o+=`<text x="${X+72}" y="${ny}" fill="#a9b7c6" font-size="11.5">旧树峰值只有 36，第 5 层之后掉光 → 中后期没有层级差，三幕被当过场跳过</text>`;
+    o+=`<text x="${X+18}" y="${ny+20}" fill="#a9b7c6" font-size="11.5">新树已写 15 层 / 峰值 21；写完 260 格后目标峰值 45~55，落在 JAP（51）与 GER（65）之间</text>`;
+    o+=`<text x="${X+18}" y="${ny+40}" fill="#a9b7c6" font-size="11.5">参照：JAP 22 层最厚（448 格），GER 14 层 / 438 格最密，CZE 11 层 / 275 格是本树体量参照</text>`;
+  }
+
+  /* ============ ③ 结构指标热力对照 ============ */
+  { const X=32,Y=524,W=800,H=436;
+    const SER=['JAP','GER','CZE','CAN 旧','晴空目标'], SCOL=['#8fbf5a','#b9c2cc','#4fb3d1','#c96a5a','#e0b64a'];
+    o+=card(X,Y,W,H,'③ 结构指标对照 · 旧树全线垫底','每行按该行最大值归一（亮度 = 相对量级，不是好坏）｜ 红 = 本 mod 旧树，金 = 晴空新树目标');
+    const bx=X+186, cw=(W-186-20)/5, rh=31, y0=Y+88;
+    SER.forEach((s,i)=>{const cx=bx+i*cw+(cw-10)/2;
+      o+=chip(cx-30,y0-21,SCOL[i]);
+      o+=`<text x="${cx+(i===4?6:0)}" y="${y0-11}" fill="${SCOL[i]}" font-size="11.5" font-weight="700" text-anchor="middle">${s}</text>`;});
+    STATS.forEach((s,si)=>{
+      const vals=[s[1],s[2],s[3],s[4],s[5]], mx=Math.max.apply(null,vals)||1, y=y0+si*rh;
+      o+=`<text x="${bx-12}" y="${y+17}" fill="#c3cedb" font-size="11.5" text-anchor="end">${s[0]}</text>`;
+      vals.forEach((v,vi)=>{
+        const cx=bx+vi*cw, wid=cw-10, hei=25, norm=v/mx;
+        o+=`<rect x="${cx}" y="${y}" width="${wid}" height="${hei}" rx="5" fill="${SCOL[vi]}" opacity="${(0.07+0.66*norm).toFixed(3)}" stroke="${vi===4?'#e0b64a':'#232d39'}" stroke-width="${vi===4?1.6:1}"/>`;
+        o+=`<text x="${cx+wid/2}" y="${y+17}" fill="${norm>0.42?'#0f151d':'#c3cedb'}" font-size="12.5" font-weight="700" text-anchor="middle">${v}</text>`;
+        o+=`<rect x="${cx+4}" y="${y+hei-4.5}" width="${Math.max(3,(wid-8)*norm)}" height="2.5" rx="1.25" fill="${norm>0.42?'#0f151d':SCOL[vi]}" opacity="0.7"/>`;});
+      if(si<STATS.length-1)o+=`<line x1="${X+18}" y1="${y+rh-4}" x2="${X+W-18}" y2="${y+rh-4}" stroke="#222c38"/>`;});
+    o+=`<text x="${X+18}" y="${y0+9*rh+14}" fill="#7f8ea0" font-size="11.5">旧树（红）四项垫底：最大分量只 25%、相对布局 0%、每节点 0.23 个 if、变量操作 14 次</text>`;
+    o+=`<text x="${X+18}" y="${y0+9*rh+31}" fill="#7f8ea0" font-size="11.5">新树目标把 if 块提到 1.0、变量操作 180、swap_ideas 60 —— 前后幕的奖励由此互相认识</text>`;
+  }
+
+  /* ============ ④ 幕门最短路径 × 世界时钟 ============ */
+  { const X=848,Y=524,W=800,H=436;
+    o+=card(X,Y,W,H,'④ 幕门最短路径 × 世界时钟','条长 = 只点必点前置时的累计天数（1 点 = 7 天，自 1936-01-01）｜ 虚线 = 三个全局事件 flag');
+    const ax0=X+40, ax1=X+W-40, span=1560, dx=d=>ax0+(ax1-ax0)*Math.min(d,span)/span;
+    const date=d=>{const t=new Date(Date.UTC(1936,0,1));t.setUTCDate(t.getUTCDate()+d);
+      return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0');};
+    const top=Y+82, bot=Y+268;
+    for(let d=0;d<=1500;d+=250)
+      o+=`<text x="${dx(d)}" y="${bot+15}" fill="#5d6a79" font-size="9.5" text-anchor="middle">${date(d)}</text>`;
+    o+=`<line x1="${ax0}" y1="${bot}" x2="${ax1}" y2="${bot}" stroke="#33404f"/>`;
+    const EV=[[51,'大萧条开始 · 1936-02-21','#4fb3d1'],[531,'北美战争点燃 · 1937 年中','#c98fd6'],[1339,'世界大战 · 1939-09-01','#e05252']];
+    EV.forEach(e=>{const ex=dx(e[0]), end=ex>1330;
+      o+=`<line x1="${ex}" y1="${top-14}" x2="${ex}" y2="${bot}" stroke="${e[2]}" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.85"/>`;
+      o+=`<text x="${end?ex-7:ex+7}" y="${top-16}" fill="${e[2]}" font-size="10.5" font-weight="700" text-anchor="${end?'end':'start'}">${e[1]}</text>`;});
+    const GT=[['一幕闸门 CAN_A2_01','第一阶段收官 → CAN_act2_open',20,'#e0b64a'],
+              ['独立线幕转 CAN_path_road','晴空的未来道路 → CAN_act3_open',66,'#e05252'],
+              ['二幕闸门 CAN_A3_01','世界舞台 → CAN_act3_open',73,'#e0b64a'],
+              ['三幕闸门 CAN_A4_01','终局之门 → CAN_act4_open',168,'#b9c2cc']];
+    GT.forEach((g,i)=>{
+      const d=g[2]*7, y=top+8+i*44, w=Math.max(8,dx(d)-ax0);
+      o+=`<text x="${ax0}" y="${y-5}" fill="#c3cedb" font-size="11.5" font-weight="700">${g[0]} <tspan fill="#6c7787" font-weight="400">${g[1]}</tspan></text>`;
+      o+=`<rect x="${ax0}" y="${y}" width="${ax1-ax0}" height="17" rx="5" fill="#1a212c" stroke="#29323e"/>`;
+      o+=`<rect x="${ax0}" y="${y}" width="${w}" height="17" rx="5" fill="${g[3]}" opacity="0.85"/>`;
+      o+=`<text x="${w>300?ax1-8:ax0+w+8}" y="${y+13}" fill="${w>300?'#0f151d':g[3]}" font-size="11.5" font-weight="700" text-anchor="${w>300?'end':'start'}">${g[2]} 点 = ${d} 天 · ${date(d)}</text>`;});
+    const ny=bot+40;
+    o+=`<text x="${X+18}" y="${ny}" fill="#8fbf5a" font-size="12" font-weight="700">对齐结论</text>`;
+    o+=`<text x="${X+72}" y="${ny}" fill="#a9b7c6" font-size="11.5">独立线幕转（462 天 / 1937-04-07）比二幕闸门（511 天）还早 7 周 → 想翻脸就不必等完战争观察期</text>`;
+    o+=`<text x="${X+18}" y="${ny+20}" fill="#a9b7c6" font-size="11.5">三幕闸门 1176 天 = 1939-03-22，比世界大战（1939-09-01）早 163 天 → 四幕内容正好压在大战爆发前后；allow 一律 OR 兜底，永不硬卡</text>`;
+    o+=`<text x="${X+18}" y="${ny+40}" fill="#a9b7c6" font-size="11.5">全树 260 格串行 ≈ 12600 天，世界时钟只走 ~1500 天 → 树靠互斥分叉消费，不是要求点完</text>`;
+  }
+
+  /* ============ ⑤ 十种原生做法的覆盖 ============ */
+  { const X=32,Y=976,W=800,H=196;
+    const PAT=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
+    const PNM=['真·减时','基线分档','任务型','计数型','窗体面板','项目型','阶梯精神','指标缩放','无级升级','指标开门'];
+    const pc=PAT.map(()=>0); let withR=0;
+    F.forEach(f=>{const m=/reward ([\u2460-\u2469]+)/.exec(f.note||''); if(m){withR++;for(const c of m[1]){const i=PAT.indexOf(c);if(i>=0)pc[i]++;}}});
+    const mx=Math.max.apply(null,pc.concat([1]));
+    o+=card(X,Y,W,H,'⑤ 十条奖励做法的覆盖',`${withR}/${F.length} 节点已标（可挂多条，共 ${sum(pc)} 次）｜ 最密 ⑦${pc[6]} ⑧${pc[7]} ⑨${pc[8]} ｜ 最薄 ⑤${pc[4]} ⑩${pc[9]} → 待 F / G / S 补齐`);
+    const bx0=X+24, slot=(W-48)/10, base=Y+H-42, area=Y+86;
+    pc.forEach((v,i)=>{
+      const h=(base-area)*v/mx, cx=bx0+i*slot+slot/2;
+      o+=`<rect x="${cx-19}" y="${base-h}" width="38" height="${Math.max(3,h)}" rx="3" fill="${v?'#e0b64a':'#39434f'}" opacity="${v?0.88:1}"/>`;
+      o+=`<text x="${cx}" y="${base-h-7}" fill="${v?'#e0b64a':'#6c7787'}" font-size="11.5" font-weight="700" text-anchor="middle">${v}</text>`;
+      o+=`<text x="${cx}" y="${base+17}" fill="#dbe4ee" font-size="12.5" text-anchor="middle">${PAT[i]}</text>`;
+      o+=`<text x="${cx}" y="${base+33}" fill="#7f8ea0" font-size="10" text-anchor="middle">${PNM[i]}</text>`;});
+    o+=`<line x1="${bx0}" y1="${base}" x2="${X+W-24}" y2="${base}" stroke="#3a4756"/>`;
+  }
+
+  /* ============ ⑥ 旧树四缺陷 → 新树对策 ============ */
+  { const X=848,Y=976,W=800,H=196;
+    o+=card(X,Y,W,H,'⑥ 旧树四缺陷 → 新树对策','左：实测缺陷 ｜ 右：已写进表里的做法（校验器 ERRORS=0）');
+    const IT=[['有效深度只有 8 层（新树已 15 层）','幕 = 深度带，A2_01 / A3_01 / A4_01 三道闸门强制分层'],
+              ['三幕只剩 14 格、13 个 0 费（均值 2.5 天）','三幕配 78 格 + 13 / 20 点 capstone，奖励按变量三档结算'],
+              ['0 处 relative_position → 散成 7 个分量','163 / 163 全用 relative_position_id 锚在前一格旁，坐标零冲突'],
+              ['奖励互不认识：0.23 个 if、14 次变量','每节点 ~1.0 个条件分支、180+ 变量操作、60 处 swap_ideas']];
+    IT.forEach((t,i)=>{const y=Y+70+i*27;
+      o+=`<text x="${X+18}" y="${y}" fill="#c96a5a" font-size="12" font-weight="700">✕${i+1}</text>`;
+      o+=`<text x="${X+48}" y="${y}" fill="#a9b7c6" font-size="11.5">${t[0]}</text>`;
+      o+=`<text x="${X+48}" y="${y+14}" fill="#8fbf5a" font-size="11.5">→ ${t[1]}</text>`;});
+    o+=`<text x="${X+18}" y="${Y+H-10}" fill="#7f8ea0" font-size="11">数字来源：CAN_FOCUS_VALIDATE.ps1 + 旧树扫描 oldtree.txt（173 节点 / 531 本地化键），非估算</text>`;
+  }
+  S.innerHTML=`<rect width="1680" height="1200" fill="#0d1117"/>`+o;
+}
+let refOn=false;
+document.getElementById('btnRef').onclick=e=>{refOn=!refOn;e.target.classList.toggle('on',refOn);
+  const S=document.getElementById('svg2');
+  if(refOn){buildRef();refZoom=1;svg.style.display='none';S.style.display='block';refSize();stage.style.overflow='auto';stage.scrollTo(0,0);}
+  else{S.style.display='none';svg.style.display='block';stage.style.overflow='hidden';
+    const l=document.getElementById('zlab');if(l)l.textContent='';apply();}};
+</script>
+</body>
+</html>

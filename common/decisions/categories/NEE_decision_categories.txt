@@ -11,19 +11,12 @@ CAN_NEE_unification_compltetion_cat = {
 		base = 250
 	}
 	
-	# Influence Tracker UI
-	# Uses scripted localisation [can_nee_support_influence_icon_value] defined in common/scripted_localisation
-	custom_icon = {
-		tag = CAN
-		value = can_nee_support_influence_icon_value
-		desc = can_nee_support_full_influence_breakdown
-
-		visible = {
-			has_country_flag = CAN_NEE_integration_started
-		}
-	}
-
 	visible = {
+		has_country_flag = CAN_NEE_agreement_reached
+		has_country_flag = CAN_NEE_integration_started
+		NOT = { has_country_flag = CAN_NEE_integration_failed }
+		NOT = { has_country_flag = CAN_NEE_integration_completed }
 		NEE = { exists = yes }
+		NOT = { NEE = { has_country_flag = NEE_integration_refused } }
 	}
 }

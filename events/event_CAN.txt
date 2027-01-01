@@ -1,7 +1,9 @@
 add_namespace = CAN
+add_namespace = canada
 add_namespace = CAN_news
 add_namespace = nee_unification
 add_namespace = can_nee_internal
+add_namespace = CAN_MIO
 
 ######################
 #
@@ -232,7 +234,12 @@ country_event = {
 				NEE = { exists = yes }
 			}
 			# 使用 activate_mission 显式重置/激活任务
-			activate_mission = CAN_NEE_british_interference
+			if = {
+				limit = { NOT = { has_country_flag = CAN_NEE_british_interference_started } }
+				activate_mission = CAN_NEE_british_interference
+				set_country_flag = CAN_NEE_british_interference_started
+				log = "[GetDateText]: NEE interference mission activated."
+			}
 		}
 	}
 }
@@ -244,8 +251,11 @@ country_event = {
 		id = nee_unification.1
 		title = nee_unification.1.t
 		desc = nee_unification.1.d
-		fire_only_once = yes
+		fire_only_once = no
 		is_triggered_only = yes
+		immediate = {
+			log = "[GetDateText]: nee_unification.1 event fired after NEE annexation."
+		}
 		option = {
 			name = nee_unification.1.1
 		}
@@ -256,7 +266,132 @@ country_event = {
 		desc = nee_unification.2.d
 		fire_only_once = yes
 		is_triggered_only = yes
+		immediate = {
+			clr_country_flag = CAN_NEE_integration_started
+			set_country_flag = CAN_NEE_integration_failed
+			set_variable = { var = can_nee_influence value = 0 }
+			set_variable = { var = eng_nee_influence value = 0 }
+			remove_mission = CAN_NEE_british_interference
+			remove_mission = CAN_NEE_independence_crisis
+			if = {
+				limit = { NEE = { exists = yes is_subject_of = ENG } }
+				ENG = {
+					set_autonomy = {
+						target = NEE
+						autonomous_state = autonomy_integrated_puppet
+					}
+				}
+			}
+			if = {
+				limit = { NEE = { exists = yes } }
+				NEE = {
+					set_country_flag = NEE_integration_refused
+					add_stability = 0.10
+				}
+			}
+		}
 		option = {
 			name = nee_unification.2.1
 		}
 	}
+
+news_event = {
+	id = CAN_news.1
+	title = CAN_news.1.t
+	desc = CAN_news.1.d
+	picture = GFX_news_event_generic_sign_treaty1
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = CAN_news.1.a
+	}
+}
+country_event = {
+	id = CAN_MIO.1
+	title = CAN_MIO.1.t
+	desc = CAN_MIO.1.desc
+	is_triggered_only = yes
+	option = {
+		name = CAN_MIO.1.a
+		mio:IMP_canadian_vickers_organisation = { add_mio_size = 1 }
+		mio:IMP_massey_harris_organisation = { add_mio_funds = 100 }
+		mio:IMP_canadian_car_organisation = { add_mio_funds = 100 }
+		mio:IMP_montreal_locomotive_works_organisation = { add_mio_funds = 100 }
+	}
+	option = {
+		name = CAN_MIO.1.b
+		mio:IMP_davie_shipbuilding_organisation = { add_mio_size = 1 }
+		mio:IMP_halifax_shipyard_organisation = { add_mio_funds = 100 }
+		mio:IMP_yarrow_shipbuilders_organisation = { add_mio_funds = 100 }
+		if = {
+			limit = {
+				has_country_flag = CAN_NEE_acquired
+				owns_state = 931
+			}
+			mio:CAN_electric_boat_organization = { add_mio_funds = 100 }
+		}
+		else = {
+			navy_experience = 25
+		}
+	}
+	option = {
+		name = CAN_MIO.1.c
+		mio:IMP_avro_canada_organisation = { add_mio_size = 1 }
+		mio:IMP_de_havilland_canada_organisation = { add_mio_funds = 100 }
+		mio:IMP_canadair_organisation = { add_mio_funds = 100 }
+		mio:IMP_orenda_engines_organisation = { add_mio_funds = 100 }
+		mio:CAN_bell_montreal_lab = { add_mio_funds = 100 }
+	}
+option = {
+		name = CAN_MIO.1.d
+		mio:CAN_dominion_munitions_board = { add_mio_size = 1 }
+		mio:IMP_canadian_arsenals_organisation = { add_mio_funds = 100 }
+		mio:IMP_canadian_industries_limited_organisation = { add_mio_funds = 100 }
+		mio:IMP_general_motors_canada_organisation = { add_mio_funds = 100 }
+		mio:IMP_canadian_pacific_organisation = { add_mio_funds = 100 }
+		mio:CAN_bell_montreal_lab = { add_mio_funds = 100 }
+	}
+}
+country_event = {
+	id = CAN_MIO.2
+	title = CAN_MIO.2.t
+	desc = CAN_MIO.2.desc
+	is_triggered_only = yes
+	option = {
+		name = CAN_MIO.2.a
+		mio:IMP_canadian_vickers_organisation = { add_mio_size = 1 }
+		mio:IMP_massey_harris_organisation = { add_mio_funds = 50 }
+		mio:IMP_canadian_car_organisation = { add_mio_funds = 50 }
+		mio:IMP_montreal_locomotive_works_organisation = { add_mio_funds = 50 }
+	}
+	option = {
+		name = CAN_MIO.2.b
+		mio:IMP_davie_shipbuilding_organisation = { add_mio_size = 1 }
+		mio:IMP_halifax_shipyard_organisation = { add_mio_funds = 50 }
+		mio:IMP_yarrow_shipbuilders_organisation = { add_mio_funds = 50 }
+		if = {
+			limit = {
+				has_country_flag = CAN_NEE_acquired
+				owns_state = 931
+			}
+			mio:CAN_electric_boat_organization = { add_mio_funds = 50 }
+		}
+	}
+	option = {
+		name = CAN_MIO.2.c
+		mio:IMP_avro_canada_organisation = { add_mio_size = 1 }
+		mio:IMP_de_havilland_canada_organisation = { add_mio_funds = 50 }
+		mio:IMP_canadair_organisation = { add_mio_funds = 50 }
+		mio:IMP_orenda_engines_organisation = { add_mio_funds = 50 }
+		mio:CAN_bell_montreal_lab = { add_mio_funds = 50 }
+	}
+	option = {
+		name = CAN_MIO.2.d
+		mio:CAN_dominion_munitions_board = { add_mio_size = 1 }
+		mio:IMP_canadian_arsenals_organisation = { add_mio_funds = 50 }
+		mio:IMP_canadian_industries_limited_organisation = { add_mio_funds = 50 }
+		mio:IMP_general_motors_canada_organisation = { add_mio_funds = 50 }
+		mio:IMP_canadian_pacific_organisation = { add_mio_funds = 50 }
+		mio:CAN_bell_montreal_lab = { add_mio_funds = 50 }
+	}
+}

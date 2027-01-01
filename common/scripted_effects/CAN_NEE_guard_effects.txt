@@ -1,0 +1,85 @@
+CAN_NEE_guard_cleanup = {
+	if = {
+		limit = { has_country_flag = CAN_NEE_reconstruction_started }
+		clamp_variable = { var = CAN_NEE_reconstruction_progress min = 0 max = 100 }
+	}
+	if = {
+		limit = {
+			has_completed_focus = CAN_Reach_an_agreement
+			NOT = { has_country_flag = CAN_NEE_agreement_reached }
+		}
+		set_country_flag = CAN_NEE_agreement_reached
+		log = "[GetDateText]: CAN NEE guard: migrated agreement flag for an existing save."
+	}
+	if = {
+		limit = {
+			has_country_flag = CAN_NEE_integration_started
+			NOT = { has_country_flag = CAN_NEE_agreement_reached }
+			NOT = { has_country_flag = CAN_NEE_integration_completed }
+			NOT = { has_country_flag = CAN_NEE_integration_failed }
+		}
+		log = "[GetDateText]: CAN NEE guard: resetting premature integration (agreement flag missing)."
+		set_country_flag = CAN_NEE_old_flow_reset
+		remove_mission = CAN_NEE_independence_crisis
+		remove_mission = CAN_NEE_british_interference
+		clr_country_flag = CAN_NEE_crisis_mission_started
+		clr_country_flag = CAN_NEE_british_interference_started
+		clr_country_flag = CAN_NEE_integration_started
+		set_variable = { var = can_nee_influence value = 0 }
+		set_variable = { var = eng_nee_influence value = 0 }
+	}
+	else_if = {
+		limit = {
+			has_country_flag = CAN_NEE_agreement_reached
+			NEE = { exists = yes }
+			NOT = { has_country_flag = CAN_NEE_integration_started }
+			NOT = { has_country_flag = CAN_NEE_integration_completed }
+			NOT = { has_country_flag = CAN_NEE_integration_failed }
+			NOT = { has_country_flag = CAN_NEE_missing_start_logged }
+		}
+		log = "[GetDateText]: CAN NEE guard: agreement completed but integration_started flag is missing; starting integration recovery."
+		set_country_flag = CAN_NEE_missing_start_logged
+		set_country_flag = CAN_NEE_integration_started
+		set_variable = { var = can_nee_influence value = 0 }
+		set_variable = { var = eng_nee_influence value = 10 }
+		activate_mission = CAN_NEE_independence_crisis
+		set_country_flag = CAN_NEE_crisis_mission_started
+		activate_mission = CAN_NEE_british_interference
+		set_country_flag = CAN_NEE_british_interference_started
+	}
+	else_if = {
+		limit = {
+			has_country_flag = CAN_NEE_agreement_reached
+			has_country_flag = CAN_NEE_integration_started
+			NOT = { has_country_flag = CAN_NEE_integration_completed }
+			NOT = { has_country_flag = CAN_NEE_integration_failed }
+			has_active_mission = CAN_NEE_independence_crisis
+			NOT = { has_country_flag = CAN_NEE_crisis_mission_started }
+		}
+		log = "[GetDateText]: CAN NEE guard: crisis mission active but startup flag was missing; restoring flag without restarting the timer."
+		set_country_flag = CAN_NEE_crisis_mission_started
+	}
+	else_if = {
+		limit = {
+			has_country_flag = CAN_NEE_agreement_reached
+			has_country_flag = CAN_NEE_integration_started
+			NOT = { has_country_flag = CAN_NEE_integration_completed }
+			NOT = { has_country_flag = CAN_NEE_integration_failed }
+			NOT = { has_active_mission = CAN_NEE_independence_crisis }
+			NOT = { has_country_flag = CAN_NEE_crisis_mission_started }
+		}
+		log = "[GetDateText]: CAN NEE guard: independence crisis mission missing; activating timer."
+		activate_mission = CAN_NEE_independence_crisis
+	}
+	else_if = {
+		limit = {
+			has_country_flag = CAN_NEE_agreement_reached
+			has_country_flag = CAN_NEE_integration_started
+			check_variable = { var = can_nee_influence value = 50 compare = greater_than }
+			check_variable = { var = can_nee_influence value = eng_nee_influence compare = greater_than }
+			NOT = { has_country_flag = CAN_NEE_annex_ready_logged }
+		}
+		log = "[GetDateText]: CAN NEE guard: annex conditions met; unification decision should be available."
+		set_country_flag = CAN_NEE_annex_ready_logged
+	}
+}

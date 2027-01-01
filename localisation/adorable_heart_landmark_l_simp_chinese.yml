@@ -62,3 +62,7 @@
   landmark_roc_military_academy: "黄埔军校"
   landmark_roc_military_academy_plural: "$landmark_roc_military_academy$"
   landmark_roc_military_academy_desc: "$landmark_roc_military_academy$\n\n\n\n\n£GFX_landmark_roc_military_academy_bg\n\n\n\n\n黄埔军校，即中国国民党陆军军官学校，其位于广州黄埔岛上，为孙中山先生在中国共产党和社会主义苏联的帮助下亲自创办起来的，是第一次国共合作的产物。"
+
+  landmark_peace_tower: "和平塔"
+  landmark_peace_tower_plural: "$landmark_peace_tower$"
+  landmark_peace_tower_desc: "$landmark_peace_tower$\n\n和平塔位于渥太华国会山，是晴空自治领政治生活的象征。塔上的钟声记录着议会的每一次开幕与休会，也见证着这个多族群国家在旧联邦体系与北美新秩序之间的选择。"

@@ -1,0 +1,164 @@
+id,lane,act,seq,title,cost,depth,prereq,relpos,relx,rely,filter,reward,flag,excl,note
+CAN_A1_01,A,0,01,哈利法克斯会议,5,0,,,0,0,FOCUS_FILTER_POLITICS,②⑩,CAN_halifax_held,,全树唯一起点·其余四车道根 B/C/D/E 全部 prerequisite 指向它·F 与 G 不设开局根从二幕开线
+CAN_A1_02,A,1,02,摄政体制的合法性,5,1,CAN_A1_01,CAN_A1_01,-3,1,FOCUS_FILTER_POLITICS,⑦,,,合法性阶梯 I
+CAN_A1_03,A,1,03,议会控制权,5,1,CAN_A1_01,CAN_A1_01,3,1,FOCUS_FILTER_POLITICS,⑨,CAN_parliament,,无级升级·CAN_legitimacy_dm 各项数值指向变量
+CAN_A1_04,A,1,04,公务员体系重整,5,2,CAN_A1_02,CAN_A1_02,-2,1,FOCUS_FILTER_POLITICS,⑧,,,按控制州数缩放稳定度（italy.txt:21162 范式）
+CAN_A1_05,A,1,05,财政紧急法案,5,2,CAN_A1_02,CAN_A1_02,0,1,FOCUS_FILTER_INDUSTRY,⑦,,,债务阶梯 I
+CAN_A1_06,A,1,06,广播与舆论,5,2,CAN_A1_02,CAN_A1_02,2,1,FOCUS_FILTER_POLITICS,④,,,计数型·宣传点数达阈值给额外奖励
+CAN_A1_07,A,1,07,王冠的象征,5,2,CAN_A1_03,CAN_A1_03,-1,1,FOCUS_FILTER_POLITICS,⑦,,,合法性阶梯 II（swap_ideas else_if 从高到低排）
+CAN_A1_08,A,1,08,谈判授权,5,2,CAN_A1_03,CAN_A1_03,1,1,FOCUS_FILTER_POLITICS,①,CAN_mandate,,reduce_focus_completion_cost 给 A2_03/A2_04 各减 14 天
+CAN_A2_07,A,1,07,少数族群保障,6,3,CAN_A1_04,CAN_A1_04,0,1,FOCUS_FILTER_POLITICS,④,,,族群支线计数 +1（满 3 在四幕给额外奖励）
+CAN_A2_09,A,1,09,卫生体系奠基,6,3,CAN_A1_05,CAN_A1_05,0,1,FOCUS_FILTER_INDUSTRY,⑦,,,民生阶梯 I
+CAN_A2_08,A,1,08,教育统一纲领,6,3,CAN_A1_06,CAN_A1_06,0,1,FOCUS_FILTER_RESEARCH,⑧,,,按研究槽数量缩放研究速度
+CAN_A2_01,A,1,01,第一阶段收官,0,3,CAN_A1_07;CAN_A1_08,CAN_A1_08,-1,1,FOCUS_FILTER_POLITICS,②⑩,CAN_act2_open,,幕转闸门·0 费必须落 flag
+CAN_A2_05,A,2,05,宪章草案,6,4,CAN_A2_07,CAN_A2_07,0,1,FOCUS_FILTER_POLITICS,⑦,,,宪章阶梯 I
+CAN_A2_10,A,2,10,公共工程署,6,4,CAN_A2_09,CAN_A2_09,0,1,FOCUS_FILTER_INDUSTRY,⑥,,,特殊项目·requested_factories 换进度
+CAN_A2_11,A,2,11,战时动员预案,6,4,CAN_A2_09,CAN_A2_09,2,1,FOCUS_FILTER_WAR,③,,,timed_idea 365 天
+CAN_A2_06,A,2,06,司法独立法案,6,4,CAN_A2_08,CAN_A2_08,2,1,FOCUS_FILTER_POLITICS,⑦,,,宪章阶梯 I（司法口）
+CAN_A2_02,A,2,02,独立议题上桌,6,4,CAN_A2_01,CAN_A2_01,0,1,FOCUS_FILTER_POLITICS,⑩,,,allow_branch 门控 B/C 两条路线
+CAN_A2_12,A,2,12,国家认同塑造,12,5,CAN_A2_05;CAN_A2_06;CAN_A2_11,CAN_A2_11,-2,1,FOCUS_FILTER_POLITICS,⑦⑨,CAN_identity,,车道收尾 capstone·跨车道汇聚点
+CAN_A2_03,A,2,03,协商路线,6,5,CAN_A2_02,CAN_A2_02,-1,1,FOCUS_FILTER_POLITICS,①,CAN_route_B,CAN_A2_04,B 线入口·与 A2_04 互斥
+CAN_A2_04,A,2,04,自主路线,6,5,CAN_A2_02,CAN_A2_02,1,1,FOCUS_FILTER_POLITICS,①,CAN_route_C,CAN_A2_03,C 线入口·与 A2_03 互斥
+CAN_A3_02,A,2,02,代表权法案,7,6,CAN_A2_03,CAN_A2_03,-1,1,FOCUS_FILTER_POLITICS,⑦,,,整合阶梯 II（B 线侧）
+CAN_A3_03,A,2,03,自治领地位确认,7,6,CAN_A2_04,CAN_A2_04,1,1,FOCUS_FILTER_POLITICS,⑦,,,整合阶梯 II（C 线侧）
+CAN_A3_01,A,2,01,世界舞台,0,6,CAN_A2_12,CAN_A2_12,6,1,FOCUS_FILTER_POLITICS,②⑩,CAN_act3_open,,幕转闸门（原 CAN_ACT3_WORLD 占位）·两条路线都能到
+CAN_A3_04,A,3,04,联邦重建谈判,7,7,CAN_A3_02,CAN_A3_02,-1,1,FOCUS_FILTER_POLITICS,⑧,,,按 CAN_nee_rebuild_done 计数缩放
+CAN_A3_05,A,3,05,战争内阁,7,7,CAN_A3_01,CAN_A3_01,-1,1,FOCUS_FILTER_WAR,③,,,timed_idea·战时增益
+CAN_A3_06,A,3,06,情报与安全局,7,7,CAN_A3_01,CAN_A3_01,1,1,FOCUS_FILTER_SPY,⑤,,,inlay_window 目标面板
+CAN_A3_07,A,3,07,战时经济管制,7,7,CAN_A3_03,CAN_A3_03,1,1,FOCUS_FILTER_INDUSTRY,⑨,,,无级升级·管制强度随变量增长
+CAN_A3_08,A,3,08,抵抗运动支援,7,8,CAN_A3_05;CAN_A3_06,CAN_A3_06,-1,1,FOCUS_FILTER_WAR,④,,,计数型·支援次数阈值
+CAN_A3_09,A,3,09,宪法终案,13,8,CAN_A3_04;CAN_A3_07,CAN_A3_04,1,1,FOCUS_FILTER_POLITICS,⑦⑧,CAN_constitution,,capstone·三档终局精神
+CAN_A4_01,A,3,01,终局之门,0,9,CAN_A3_08;CAN_A3_09,CAN_A3_09,1,1,FOCUS_FILTER_POLITICS,②⑩,CAN_act4_open,,幕转闸门
+CAN_A4_02,A,3,02,新国家宣言,8,9,CAN_A3_09,CAN_A3_09,-1,1,FOCUS_FILTER_POLITICS,⑦,,,终局阶梯 I
+CAN_A4_03,A,4,03,战后秩序设计,8,10,CAN_A4_01,CAN_A4_01,0,1,FOCUS_FILTER_DIPLOMACY,⑧,,,按盟友数缩放政治点数（clamp_variable 封顶）
+CAN_A4_04,A,4,04,纪念与和解,8,10,CAN_A4_02,CAN_A4_02,0,1,FOCUS_FILTER_POLITICS,④,,,族群计数满 3 触发额外奖励
+CAN_A4_05,A,4,05,晴空永续,15,11,CAN_A4_03;CAN_A4_04,CAN_A4_03,-1,1,FOCUS_FILTER_POLITICS,⑦⑨,CAN_enduring,CAN_B4_06;CAN_C4_05,终局 capstone·与 B/C 线 capstone 互斥
+CAN_D1_01,D,1,01,工业动员基础,5,1,CAN_A1_01,CAN_A1_01,12,1,FOCUS_FILTER_INDUSTRY,⑩,CAN_industry_start,,D 车道根·allow_branch 门控
+CAN_D1_02,D,1,02,铁路电气化一期,5,2,CAN_D1_01,CAN_D1_01,-6,1,FOCUS_FILTER_INDUSTRY,⑥,,,特殊项目·add_project_progress_ratio
+CAN_D1_03,D,1,03,资源管理局,5,2,CAN_D1_01,CAN_D1_01,-4,1,FOCUS_FILTER_INDUSTRY,⑧,,,按资源产量缩放
+CAN_D1_04,D,1,04,军需委员会,5,2,CAN_D1_01,CAN_D1_01,-2,1,FOCUS_FILTER_INDUSTRY,⑦,,,军需阶梯 I
+CAN_D1_05,D,1,05,煤液化试点,5,2,CAN_D1_01,CAN_D1_01,0,1,FOCUS_FILTER_INDUSTRY,⑥,,,贝尔实验室口·项目型
+CAN_D1_06,D,1,06,电网扩建,5,2,CAN_D1_01,CAN_D1_01,2,1,FOCUS_FILTER_INDUSTRY,⑦,,,电力阶梯 I
+CAN_D1_07,D,1,07,标准化生产规程,5,2,CAN_D1_01,CAN_D1_01,4,1,FOCUS_FILTER_INDUSTRY,⑨,,,无级升级·MIO 效率变量
+CAN_D1_08,D,1,08,贝尔实验室电子研究所,5,2,CAN_D1_01,CAN_D1_01,6,1,FOCUS_FILTER_RESEARCH,⑨,CAN_bell_open,,CAN_bell_labs_dm 各项数值指向变量
+CAN_D2_01,D,1,01,铁路电气化二期,6,3,CAN_D1_02,CAN_D1_02,0,1,FOCUS_FILTER_INDUSTRY,⑥,,,项目续投
+CAN_D2_03,D,1,03,军需扩张,6,3,CAN_D1_04,CAN_D1_04,-1,1,FOCUS_FILTER_INDUSTRY,⑦,,,军需阶梯 II
+CAN_D2_02,D,1,02,燃油合成量产,6,3,CAN_D1_05,CAN_D1_05,-1,1,FOCUS_FILTER_INDUSTRY,⑥⑧,,,requested_factories 换提前产出
+CAN_D2_04,D,1,04,电力并网,6,3,CAN_D1_06,CAN_D1_06,0,1,FOCUS_FILTER_INDUSTRY,⑧,,,按发电州数缩放
+CAN_D2_05,D,1,05,军工组织经费拨款机制,6,3,CAN_D1_08,CAN_D1_08,-1,1,FOCUS_FILTER_INDUSTRY,⑨,CAN_mio_fund,,贝尔实验室为其他 MIO 提供经费
+CAN_D2_06,D,2,06,重型机械国产化,6,4,CAN_D2_01,CAN_D2_01,0,1,FOCUS_FILTER_INDUSTRY,⑦,,,
+CAN_D2_09,D,2,09,弹药工厂扩建,6,4,CAN_D2_03,CAN_D2_03,0,1,FOCUS_FILTER_INDUSTRY,⑦,,,军需阶梯 III
+CAN_D2_08,D,2,08,合成橡胶,6,4,CAN_D2_02,CAN_D2_02,0,1,FOCUS_FILTER_INDUSTRY,⑥,,,
+CAN_D2_10,D,2,10,区域电网互联,6,4,CAN_D2_04,CAN_D2_04,0,1,FOCUS_FILTER_INDUSTRY,⑧,,,
+CAN_D2_07,D,2,07,电子元件量产,6,4,CAN_D2_05,CAN_D2_05,0,1,FOCUS_FILTER_RESEARCH,⑨,,,
+CAN_D2_11,D,2,11,工业国有化,6,5,CAN_D2_06;CAN_D2_09,CAN_D2_06,1,1,FOCUS_FILTER_INDUSTRY,⑦⑧,,,跨车道汇聚点
+CAN_D2_12,D,2,12,战时生产总动员,6,5,CAN_D2_07;CAN_D2_08,CAN_D2_07,-3,1,FOCUS_FILTER_WAR,③,,,timed_idea
+CAN_D2_13,D,2,13,全国电力调度,6,5,CAN_D2_10,CAN_D2_10,2,1,FOCUS_FILTER_INDUSTRY,⑨,,,
+CAN_D3_01,D,2,01,工业奇迹宣言,13,6,CAN_D2_11;CAN_D2_12,CAN_D2_11,4,1,FOCUS_FILTER_INDUSTRY,⑦⑧,CAN_ind_miracle,,三幕开门 capstone·按 num_of_factories 三档 swap_ideas
+CAN_D3_02,D,2,02,军工联合体改革,7,6,CAN_D2_12,CAN_D2_12,1,1,FOCUS_FILTER_INDUSTRY,⑦,,,
+CAN_D3_03,D,2,03,电子工业体系,7,6,CAN_D2_13,CAN_D2_13,1,1,FOCUS_FILTER_RESEARCH,⑨,,,
+CAN_D3_04,D,2,04,战略资源储备,7,6,CAN_D2_11,CAN_D2_11,0,1,FOCUS_FILTER_INDUSTRY,⑧,,,
+CAN_D3_05,D,3,05,精密制造,7,7,CAN_D3_02,CAN_D3_02,0,1,FOCUS_FILTER_INDUSTRY,⑨,,,
+CAN_D3_06,D,3,06,雷达与通信量产,7,7,CAN_D3_03,CAN_D3_03,0,1,FOCUS_FILTER_RESEARCH,⑥,,,与 F 车道联动
+CAN_D3_07,D,3,07,合成燃料扩产,7,7,CAN_D3_04,CAN_D3_04,0,1,FOCUS_FILTER_INDUSTRY,⑥,,,
+CAN_D3_08,D,3,08,战时工业委员会,20,7,CAN_D3_01;CAN_D3_02,CAN_D3_01,0,1,FOCUS_FILTER_WAR,③,CAN_war_ind_board,,高风险高投入·20 点
+CAN_D3_09,D,3,09,自动化生产线,7,8,CAN_D3_05,CAN_D3_05,0,1,FOCUS_FILTER_INDUSTRY,⑨,,,
+CAN_D3_10,D,3,10,能源自给,7,8,CAN_D3_06;CAN_D3_07,CAN_D3_07,5,1,FOCUS_FILTER_INDUSTRY,⑦,,,
+CAN_D3_11,D,3,11,工业体系终案,13,8,CAN_D3_08;CAN_D3_05,CAN_D3_08,0,1,FOCUS_FILTER_INDUSTRY,⑦⑧⑨,CAN_ind_final,,三幕 capstone
+CAN_D4_01,D,3,01,经济奇迹,8,9,CAN_D3_11,CAN_D3_11,0,1,FOCUS_FILTER_INDUSTRY,⑦⑧,,,
+CAN_D4_02,D,3,02,军工出口体系,8,9,CAN_D3_10,CAN_D3_10,-3,1,FOCUS_FILTER_DIPLOMACY,⑧,,,按贸易伙伴数缩放
+CAN_D4_03,D,4,03,全球供应链,8,10,CAN_D4_02,CAN_D4_02,0,1,FOCUS_FILTER_DIPLOMACY,⑧,,,
+CAN_D4_04,D,4,04,下一代生产线,8,10,CAN_D4_01,CAN_D4_01,0,1,FOCUS_FILTER_INDUSTRY,⑨,,,
+CAN_D4_05,D,4,05,工业霸权,15,11,CAN_D4_03;CAN_D4_04,CAN_D4_03,1,1,FOCUS_FILTER_INDUSTRY,⑦⑨,CAN_ind_hegemony,,capstone
+CAN_D4_06,D,4,06,永续工业体系,15,12,CAN_D4_05,CAN_D4_05,0,1,FOCUS_FILTER_INDUSTRY,⑧⑨,CAN_ind_enduring,,D 车道终点·深度 12
+CAN_E1_01,E,1,01,陆军重整起点,5,1,CAN_A1_01,CAN_A1_01,-12,1,FOCUS_FILTER_ARMY,⑩,CAN_army_start,,E 车道根·allow_branch 门控
+CAN_E1_02,E,1,02,学说检讨委员会,5,2,CAN_E1_01,CAN_E1_01,-4,1,FOCUS_FILTER_ARMY,⑦,,,学说阶梯 I
+CAN_E1_03,E,1,03,军官团重建,5,2,CAN_E1_01,CAN_E1_01,-2,1,FOCUS_FILTER_ARMY,⑧,,,按师数量缩放
+CAN_E1_04,E,1,04,编制标准化,5,2,CAN_E1_01,CAN_E1_01,0,1,FOCUS_FILTER_ARMY,⑨,,,CAN_army_dm 数值指向变量
+CAN_E1_05,E,1,05,后勤与补给体系,5,2,CAN_E1_01,CAN_E1_01,2,1,FOCUS_FILTER_ARMY,⑥,,,
+CAN_E1_06,E,1,06,民兵与预备役,5,2,CAN_E1_01,CAN_E1_01,4,1,FOCUS_FILTER_ARMY,④,,,计数型·动员批次
+CAN_E2_01,E,1,01,机动战学说,6,3,CAN_E1_02,CAN_E1_02,-1,1,FOCUS_FILTER_ARMY,⑦,CAN_doctrine_mobile,CAN_E2_02,与火力优势学说互斥
+CAN_E2_02,E,1,02,火力优势学说,6,3,CAN_E1_02,CAN_E1_02,1,1,FOCUS_FILTER_ARMY,⑦,CAN_doctrine_fire,CAN_E2_01,与机动战学说互斥
+CAN_E2_03,E,1,03,装甲兵建设,6,3,CAN_E1_04,CAN_E1_04,-1,1,FOCUS_FILTER_ARMY,⑥,,,
+CAN_E2_04,E,1,04,野战后勤升级,6,3,CAN_E1_05,CAN_E1_05,0,1,FOCUS_FILTER_ARMY,⑦,,,
+CAN_E2_05,E,2,05,装甲师编制,6,4,CAN_E2_01,CAN_E2_01,-1,1,FOCUS_FILTER_ARMY,⑦,,,仅机动战路线可走
+CAN_E2_06,E,2,06,炮兵现代化,6,4,CAN_E2_02,CAN_E2_02,-1,1,FOCUS_FILTER_ARMY,⑦,,,仅火力路线可走
+CAN_E2_07,E,2,07,机械化步兵,6,4,CAN_E2_03,CAN_E2_03,0,1,FOCUS_FILTER_ARMY,⑨,,,
+CAN_E2_08,E,2,08,补给车队,6,4,CAN_E2_04,CAN_E2_04,0,1,FOCUS_FILTER_ARMY,⑥,,,
+CAN_E2_09,E,2,09,国民服役法,6,4,CAN_E2_04,CAN_E2_04,2,1,FOCUS_FILTER_ARMY,④,,,
+CAN_E2_10,E,2,10,合成化部队,6,5,CAN_E2_05;CAN_E2_07,CAN_E2_05,1,1,FOCUS_FILTER_ARMY,⑦⑨,,,两条学说在此合流
+CAN_E2_11,E,2,11,陆军总参谋部改革,6,5,CAN_E2_08;CAN_E2_09,CAN_E2_08,1,1,FOCUS_FILTER_ARMY,⑧,,,
+CAN_E3_01,E,2,01,新模范军,13,6,CAN_E2_10;CAN_E2_11,CAN_E2_10,4,1,FOCUS_FILTER_ARMY,⑦⑨,CAN_model_army,,三幕开门 capstone
+CAN_E3_02,E,2,02,特种作战司令部,7,6,CAN_E2_10,CAN_E2_10,0,1,FOCUS_FILTER_ARMY,④,,,
+CAN_E3_03,E,2,03,防空体系,7,6,CAN_E2_11,CAN_E2_11,0,1,FOCUS_FILTER_ARMY,⑥,,,
+CAN_E3_04,E,3,04,空地协同,7,7,CAN_E3_01,CAN_E3_01,0,1,FOCUS_FILTER_AIR,③,,,与 F 车道联动
+CAN_E3_05,E,3,05,联合兵种演习,7,7,CAN_E3_01,CAN_E3_01,-2,1,FOCUS_FILTER_ARMY,⑦,,,
+CAN_E3_06,E,3,06,空降与突击,7,7,CAN_E3_02,CAN_E3_02,0,1,FOCUS_FILTER_ARMY,④,,,
+CAN_E3_07,E,3,07,要地防空网,7,7,CAN_E3_03,CAN_E3_03,0,1,FOCUS_FILTER_ARMY,⑥,,,
+CAN_E3_08,E,3,08,战时陆军扩张,20,8,CAN_E3_04;CAN_E3_05,CAN_E3_04,-1,1,FOCUS_FILTER_WAR,③,CAN_wartime_army,,高风险高投入·20 点
+CAN_E3_09,E,3,09,装甲精锐师,7,8,CAN_E3_05,CAN_E3_05,-1,1,FOCUS_FILTER_ARMY,⑦,,,
+CAN_E3_10,E,3,10,全民防卫,7,8,CAN_E3_06;CAN_E3_07,CAN_E3_06,-1,1,FOCUS_FILTER_ARMY,④,,,
+CAN_E3_11,E,3,11,陆军终案,13,8,CAN_E3_04;CAN_E3_07,CAN_E3_04,2,1,FOCUS_FILTER_ARMY,⑦⑧,CAN_army_final,,三幕 capstone·按现役师数三档
+CAN_E4_01,E,3,01,精锐陆军,8,9,CAN_E3_11,CAN_E3_11,0,1,FOCUS_FILTER_ARMY,⑦⑨,,,
+CAN_E4_02,E,3,02,远征军编制,8,9,CAN_E3_10,CAN_E3_10,0,1,FOCUS_FILTER_ARMY,⑧,,,
+CAN_E4_03,E,4,03,装甲集群,8,10,CAN_E4_01,CAN_E4_01,0,1,FOCUS_FILTER_ARMY,⑦,,,
+CAN_E4_04,E,4,04,战区指挥体系,8,10,CAN_E4_02,CAN_E4_02,0,1,FOCUS_FILTER_ARMY,⑧,,,
+CAN_E4_05,E,4,05,无敌之师,15,11,CAN_E4_03;CAN_E4_04,CAN_E4_03,-3,1,FOCUS_FILTER_ARMY,⑦⑨,CAN_army_invincible,,E 车道终点 capstone
+CAN_A1_09,A,1,09,自治领预算申诉,5,2,CAN_A1_02,CAN_A1_02,3,1,FOCUS_FILTER_DIPLOMACY,⑧⑩,,,对圣杯要预算份额与海军配额·成功给 PP 失败给稳定度惩罚
+CAN_A1_12,A,1,12,紧急权力法,5,3,CAN_A1_08,CAN_A1_08,0,1,FOCUS_FILTER_POLITICS,①⑦,CAN_authoritarian,CAN_C1_05,威权管理·swap_ideas CAN_HMMLR_mid→light·稳定度换 PP 与工业·两条支路都能点
+CAN_C1_01,C,1,01,面包与工作,5,1,CAN_A1_01,CAN_A1_01,-22,1,FOCUS_FILTER_POLITICS,⑩,CAN_welfare_start,,C 车道根·allow_branch = OR{THE_BIG_DEPRESSION_has_come;date > 1936.2.25}
+CAN_C1_02,C,1,02,银行信用恢复,5,2,CAN_C1_01,CAN_C1_01,-2,1,FOCUS_FILTER_INDUSTRY,⑦,,,萧条阶梯 CAN_depression_1→2_idea·swap_ideas else_if 从高到低排
+CAN_C1_03,C,1,03,失业救济法,5,2,CAN_C1_01,CAN_C1_01,2,1,FOCUS_FILTER_POLITICS,⑦,,,萧条阶梯 CAN_depression_2→3_idea·一幕只做到这里·最后一档留给二幕
+CAN_C1_04,C,1,04,以工代赈公共工程,5,3,CAN_C1_02,CAN_C1_02,-1,1,FOCUS_FILTER_INDUSTRY,⑧⑨,,,基建与就业按工厂数缩放（italy.txt:21162 范式）·与 D 车道联动
+CAN_C1_05,C,1,05,工会休战协议,5,3,CAN_C1_03,CAN_C1_03,1,1,FOCUS_FILTER_POLITICS,④,CAN_labour_peace,CAN_A1_12,温和路线·与紧急权力法互斥·劳工支持度计数型奖励
+CAN_Reach_an_agreement,B,1,01,达成协定,5,3,CAN_A1_08,CAN_A1_08,17,1,FOCUS_FILTER_DIPLOMACY,①③,CAN_halifax_agreement,CAN_Breakdown_of_talks,旧 ID 保留·scripted_effects CAN_NEE_guard_effects.txt 引用它·成功后给 NEE 线各减 21 天
+CAN_New_governor,B,2,02,新总督,6,4,CAN_Reach_an_agreement,CAN_Reach_an_agreement,-2,1,FOCUS_FILTER_POLITICS,①⑦,CAN_new_governor,,旧 ID 保留·哈利法克斯行政首长换人·稳定与合法性双修
+CAN_New_prime_minister,B,2,03,新首相,6,4,CAN_Reach_an_agreement,CAN_Reach_an_agreement,0,1,FOCUS_FILTER_POLITICS,②⑦,CAN_new_pm,,旧 ID 保留·新英格兰内部代理人·核心圈解锁地方行政官
+CAN_Integrate_New_England,B,2,04,整合新英格兰,6,4,CAN_Reach_an_agreement,CAN_Reach_an_agreement,2,1,FOCUS_FILTER_POLITICS,①③,CAN_NEE_reconstruction_started,,新增 ID·270 天整合计时唯一起点·与 CAN_NEE_reconstruction 决策组同一条变量 CAN_NEE_reconstruction_progress
+CAN_broke_bad_welcome_new,B,2,05,破旧迎新,6,5,CAN_New_governor;CAN_New_prime_minister,CAN_New_governor,1,1,FOCUS_FILTER_POLITICS,②⑧,,,旧 ID 保留·拆掉旧联邦官僚外壳·按控制州数缩放
+CAN_B2_06,B,2,06,英国方面的干扰,6,5,CAN_Integrate_New_England,CAN_Integrate_New_England,2,1,FOCUS_FILTER_DIPLOMACY,④⑩,CAN_eden_interference,,新增 ID·圣杯不放心晴空独吞 NEE·触发货轮与军官团事件链
+CAN_B2_07,B,2,07,治安移交与反制,6,5,CAN_Integrate_New_England,CAN_B2_06,2,1,FOCUS_FILTER_POLITICS,①⑧,CAN_police_handover,,新增 ID·把英国干扰转成情报收益·计数型（干扰事件处理次数）
+CAN_NEE_rebulid,B,2,08,新英格兰重建,6,6,CAN_broke_bad_welcome_new,CAN_broke_bad_welcome_new,-1,1,FOCUS_FILTER_INDUSTRY,⑧⑨,CAN_nee_rebuild_phase1,,旧 ID 保留·四地区两阶段重建的国策入口（南部沿海/北部乡村/纽约边境/大西洋省份）
+CAN_NEE_local_autonomy,B,2,09,新英格兰自治,6,6,CAN_broke_bad_welcome_new,CAN_broke_bad_welcome_new,1,1,FOCUS_FILTER_POLITICS,②⑦,CAN_nee_autonomy,,旧 ID 保留·代表权与地方议会的制度口子·与共同公民终局联动
+CAN_powerline_expend,B,2,10,能源线扩展,6,6,CAN_broke_bad_welcome_new,CAN_broke_bad_welcome_new,3,1,FOCUS_FILTER_INDUSTRY,⑧,,,旧 ID 保留·电网与圣劳伦斯水电·给 D 车道基建节点减时
+CAN_B2_11,B,2,11,海关与债务接管,6,6,CAN_B2_07,CAN_B2_07,2,1,FOCUS_FILTER_INDUSTRY,①,,,新增 ID·接管 NEE 海关抵债·联动 D 车道的资源类节点减时
+CAN_B2_12,B,2,12,整合危机处理,6,6,CAN_B2_07,CAN_B2_07,1,1,FOCUS_FILTER_POLITICS,④⑦,CAN_nee_crisis,,新增 ID·270 天计时的分档结算入口·失败可转决裂（开放 R 车道的二次入口）
+CAN_B2_13,B,2,13,遣返与财产处置,6,6,CAN_B2_06,CAN_B2_06,1,1,FOCUS_FILTER_POLITICS,④,,,新增 ID·效忠派与南迁人口·族群支线计数 +1
+CAN_B2_14,B,2,14,新英格兰宪兵队,6,6,CAN_B2_07,CAN_B2_07,6,1,FOCUS_FILTER_ARMY,①③,CAN_nee_gendarme,,新增 ID·低烈度治安战·人力与稳定度互换
+CAN_B2_15,B,2,15,四地区重建委员会,6,6,CAN_B2_06,CAN_B2_06,-1,1,FOCUS_FILTER_INDUSTRY,⑨,,,新增 ID·CAN_nee_rebuild_done 计数上限 8·供三幕终局分档
+CAN_R1_01,R,1,01,暗潮,3,2,CAN_A1_03,CAN_A1_03,-48,1,FOCUS_FILTER_POLITICS,③,CAN_crisis_open,,R 车道入口·allow_branch = OR{CAN_HMMLR 存在;CAN_halifax_breakdown}·反对派组织度计数
+CAN_R1_02,R,1,02,议会阻塞,6,3,CAN_R1_01,CAN_R1_01,-2,1,FOCUS_FILTER_POLITICS,⑧,,CAN_R1_03,政治手段·与总罢工互斥·稳定度换合法性
+CAN_R1_03,R,1,03,总罢工与街头,6,3,CAN_R1_01,CAN_R1_01,2,1,FOCUS_FILTER_POLITICS,⑧,,CAN_R1_02,街头动员·与议会阻塞互斥·战争支持度换工业产出
+CAN_Breakdown_of_talks,R,1,04,谈判破裂,5,3,CAN_A1_08,CAN_A1_08,-53,1,FOCUS_FILTER_DIPLOMACY,⑦⑩,CAN_halifax_breakdown;CAN_hmmlr,CAN_Reach_an_agreement,旧 ID 保留·add_ideas = CAN_HMMLR_heavy_idea（全 mod 此前无人添加）·顺带激活死掉的 CAN_civil_war_time（250 天）
+CAN_Sakurakoujis_resignation,R,2,01,樱小路的辞呈,6,4,CAN_Breakdown_of_talks,CAN_Breakdown_of_talks,-3,1,FOCUS_FILTER_POLITICS,②⑦,CAN_new_cabinet,,旧 ID 保留·内阁更替·核心圈顾问位换人·PP +50 换稳定度
+CAN_The_revival_of_HMMLR,R,2,02,HMMLR 的复兴,6,4,CAN_Breakdown_of_talks,CAN_Breakdown_of_talks,-1,1,FOCUS_FILTER_POLITICS,①④,CAN_hmmlr_revival,,旧 ID 保留·解锁国内安全决议组·与 A 车道 CAN_authoritarian 的 swap 链衔接
+CAN_R2_03,R,2,03,忠诚部队清查,6,4,CAN_R1_02,CAN_R1_02,0,1,FOCUS_FILTER_ARMY,①③,CAN_purge_done,,新增 ID·给 CAN_civil_war_time 一个"不发内战也能收场"的出口
+CAN_Prepare_for_independence,R,2,04,为独立的准备,6,5,CAN_Sakurakoujis_resignation;CAN_The_revival_of_HMMLR,CAN_Sakurakoujis_resignation,-2,1,FOCUS_FILTER_POLITICS,②⑧,CAN_prepared_independence,,旧 ID 保留·征兵法案修正与法制准备·变量 CAN_indep_prep
+CAN_R2_05,R,2,05,自由基金与地下报刊,6,5,CAN_R2_03,CAN_R2_03,-2,1,FOCUS_FILTER_POLITICS,④⑨,,,新增 ID·计数型（宣传网点数）→ 决定三幕起义规模的档位
+CAN_R2_06,R,2,06,与北美自由派接触,6,5,CAN_The_revival_of_HMMLR,CAN_The_revival_of_HMMLR,2,1,FOCUS_FILTER_DIPLOMACY,③⑩,,,新增 ID·USA 合作派 / NFA 共和派 / 远洋商务实派三条渠道
+CAN_Qingkong_will_be_free,R,2,07,晴空自由运动,7,6,CAN_Prepare_for_independence;CAN_R2_05,CAN_Prepare_for_independence,-2,1,FOCUS_FILTER_WAR,①⑦,CAN_freedom_movement,,旧 ID 必须保留·树内 8 处 available 与多列解锁条件引用它·战争支持 +10%
+CAN_R2_08,R,2,08,圣杯的制裁与应对,6,6,CAN_R2_06,CAN_R2_06,2,1,FOCUS_FILTER_DIPLOMACY,④⑧,,,新增 ID·制裁下的贸易与原料替换·与 F 车道护航线联动
+CAN_R2_09,R,2,09,征兵法案修正,6,6,CAN_Prepare_for_independence,CAN_Prepare_for_independence,2,1,FOCUS_FILTER_ARMY,③⑨,,,新增 ID·志愿军/强制服役二选一·给 E 车道减时
+CAN_path_road,R,3,01,晴空的未来道路,0,7,CAN_Qingkong_will_be_free,CAN_Qingkong_will_be_free,-2,1,FOCUS_FILTER_POLITICS,②,CAN_act3_open,,旧 ID 保留·降为三幕幕转（CAN_decisions.txt 五条入侵决议的 visible 引用它）·0 费必带 flag
+CAN_Route_Negotiate,R,3,02,主权议程,0,8,CAN_path_road,CAN_path_road,-2,1,FOCUS_FILTER_DIPLOMACY,①②,CAN_path_negotiation,CAN_Route_Autonomy,路线 B 入口（17.3 B0）·0 费带 flag·核心圈解锁外交平衡派
+CAN_Route_Autonomy,R,3,03,自主宣言,0,8,CAN_path_road,CAN_path_road,2,1,FOCUS_FILTER_WAR,①⑦,CAN_path_autonomy,CAN_Route_Negotiate,路线 C 入口（17.4 C0）·0 费带 flag·核心圈解锁动员派与志愿军派
+CAN_Sovereignty_Commission,R,3,04,主权事务委员会,7,9,CAN_Route_Negotiate,CAN_Route_Negotiate,-2,1,FOCUS_FILTER_POLITICS,⑧,,,新增 ID（17.3 B1）·谈判准备度变量 CAN_sovereignty_progress·每月小幅 PP
+CAN_revise_treaty,R,3,05,修订《圣劳伦斯条约》,7,9,CAN_Route_Negotiate,CAN_Route_Negotiate,0,1,FOCUS_FILTER_DIPLOMACY,②④,CAN_treaty_edit,,旧 ID 保留·swap_ideas CAN_Eden_treaty_idea → CAN_Eden_treaty_edit_idea·ENG 反应事件
+CAN_Declare_Autonomy,R,3,06,废除旧约,7,9,CAN_Route_Autonomy,CAN_Route_Autonomy,-2,1,FOCUS_FILTER_WAR,①⑦,CAN_treaty_abolished,,重写自 CAN_independent_HG·remove_ideas CAN_Eden_treaty_idea·圣杯敌对与制裁修正
+CAN_watch_south,R,3,07,看向南方,7,9,CAN_Route_Negotiate,CAN_Route_Negotiate,3,1,FOCUS_FILTER_WAR,③⑨,CAN_south_watch,CAN_lib_south,旧 ID 保留·改为通用对南政策节点（修掉旧树 Follow+independent 双前置的互斥死结）
+CAN_lib_south,R,3,08,解放南方,7,9,CAN_Route_Autonomy,CAN_Route_Autonomy,2,1,FOCUS_FILTER_WAR,③⑨,CAN_lib_south_done,CAN_watch_south,旧 ID 保留·五条入侵决议的 available 之一·高风险高投入
+CAN_Fiscal_Autonomy,R,4,01,财政自主,8,10,CAN_Sovereignty_Commission,CAN_Sovereignty_Commission,-2,1,FOCUS_FILTER_INDUSTRY,②⑧,,,新增 ID（17.3 B2）·消费品 -3% 与政治成本 -5%·与黑色星期二本地信用网络联动
+CAN_payment,R,4,02,支付条约金,8,10,CAN_revise_treaty,CAN_revise_treaty,0,1,FOCUS_FILTER_POLITICS,①④,CAN_payment_done,,旧 ID 保留·add_ideas CAN_payment_idea·补偿方式三选一（现金/资源让渡/债务重组）
+CAN_QK_Volunteer_Army,R,4,03,晴空志愿军,8,10,CAN_Declare_Autonomy,CAN_Declare_Autonomy,-4,1,FOCUS_FILTER_ARMY,③⑦,,,旧 ID 保留·志愿军与远征军决议解锁·与 E 车道 CAN_A_new_army_of_Qingkong 衔接
+CAN_Contact_North_America,R,4,04,接触北美自主力量,8,10,CAN_Declare_Autonomy,CAN_Declare_Autonomy,2,1,FOCUS_FILTER_DIPLOMACY,④⑨,,,重写自 CAN_Contact_hostile·四方向接触决议组·每方向一个小奖励
+CAN_HG_Military_Plan,R,4,05,蓝红作战计划,8,10,CAN_watch_south,CAN_watch_south,4,1,FOCUS_FILTER_WAR,③⑧,,,旧 ID 保留·对圣杯体系的作战方案·三幕中期宣战入口（对齐 CAN_decisions 五条入侵决议）
+CAN_reclaim_USA,R,4,06,宣称旧有领土,8,10,CAN_lib_south,CAN_lib_south,2,1,FOCUS_FILTER_WAR,④⑨,CAN_usa_claims,,旧 ID 保留·可选高风险分支·只在 USA 出现对抗派时才 available
+CAN_Reparation_Arrangement,R,4,07,补偿安排,8,11,CAN_payment,CAN_payment,0,1,FOCUS_FILTER_INDUSTRY,①②,,,新增 ID（17.3 B4）·自治度 +0.2·补偿方式影响 MIO 资金
+CAN_Anti_Dominion_Front,R,4,08,反支配协调,8,11,CAN_Contact_North_America,CAN_Contact_North_America,0,1,FOCUS_FILTER_DIPLOMACY,③⑨,,,重写自 CAN_Anti_imperialism·阵营雏形·参加国给小额志愿军援助
+CAN_new_UCA,R,4,09,北美合众邦,8,11,CAN_HG_Military_Plan,CAN_HG_Military_Plan,0,1,FOCUS_FILTER_POLITICS,②⑧,,,旧 ID 保留·北美政治安排的三档判定（重建计数型）
+CAN_Independent_Diplomacy,R,4,10,晴空的独立外交,8,11,CAN_Fiscal_Autonomy,CAN_Fiscal_Autonomy,-2,1,FOCUS_FILTER_DIPLOMACY,①⑤,,,旧 ID 保留·add_research_slot +1 或外交 idea·解锁邻国轨道双边终局
+CAN_Negotiate_independence,R,4,11,晴空的协商独立,8,12,CAN_Fiscal_Autonomy;CAN_Reparation_Arrangement,CAN_Reparation_Arrangement,-2,1,FOCUS_FILTER_DIPLOMACY,①②,CAN_independent,,旧 ID 保留·自治度 >0.999 → end_puppet_this·签字仪式事件·NEE 代表权三选一
+CAN_Continental_Crisis,R,4,12,大陆摊牌,20,12,CAN_QK_Volunteer_Army;CAN_Anti_Dominion_Front,CAN_Anti_Dominion_Front,-2,1,FOCUS_FILTER_WAR,③⑦,CAN_continental_crisis,,新增 ID（17.4 C5）·摊牌方式三选一（武装自卫/总罢工式抵抗/外交总攻）·高风险 20 点
+CAN_North_Balancer,R,4,13,北美平衡者,14,13,CAN_Negotiate_independence,CAN_Negotiate_independence,0,1,FOCUS_FILTER_DIPLOMACY,②⑦,CAN_north_balancer,CAN_QKF,路线 B 终局 capstone·与晴空合众国互斥·独特国家精神与邻国关系修正
+CAN_QKF,R,4,14,晴空合众国,14,13,CAN_Continental_Crisis;CAN_reclaim_USA,CAN_Continental_Crisis,4,1,FOCUS_FILTER_POLITICS,①⑦,CAN_qkf,CAN_North_Balancer,路线 C 终局 capstone·联邦化决议接纳愿意加入的北美社区·add_research_slot +1
+CAN_Friendship_and_hope,R,4,15,友谊与希望之地,15,14,,CAN_North_Balancer,2,1,FOCUS_FILTER_POLITICS,②⑦,CAN_qk_friends,,R 车道终点·无 prerequisite 的 OR 收束节点·available = OR{CAN_North_Balancer;CAN_QKF}·沿用 scripted_effect CAN_promote_freedom_home

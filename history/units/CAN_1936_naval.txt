@@ -109,6 +109,7 @@ instant_effect = {
 		requested_factories = 3
 		progress = 0.5
 		amount = 1
+		industrial_manufacturer = mio:IMP_yarrow_shipbuilders_organisation
 	}
 	add_equipment_production = {
 		equipment = {
@@ -119,5 +120,6 @@ instant_effect = {
 		requested_factories = 3
 		progress = 0.5
 		amount = 1
+		industrial_manufacturer = mio:IMP_yarrow_shipbuilders_organisation
 	}
 }

@@ -1,0 +1,118 @@
+ideas = {
+	country = {
+		CAN_mio_influence = {
+			allowed = { original_tag = CAN }
+			removal_cost = -1
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				stability_factor = 0.01
+			}
+		}
+	}
+	hidden_ideas = {
+		CAN_mio_effect_prairie_breadbasket = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+				consumer_goods_factor = -0.02
+				monthly_population = 0.01
+			}
+		}
+		CAN_mio_effect_vickers_commonwealth_standard = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+				production_speed_arms_factory_factor = 0.02
+			}
+		}
+		CAN_mio_effect_canadian_car_rail = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.01
+				production_speed_arms_factory_factor = 0.01
+			}
+		}
+		CAN_mio_effect_canadair_training = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_ace_generation_chance_factor = 0.03
+			}
+		}
+		CAN_mio_effect_orenda_research = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+			}
+		}
+		CAN_mio_effect_bell_energy = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_synthetic_refinery_factor = 0.05
+				local_resources_factor = 0.03
+			}
+		}
+		CAN_mio_effect_bell_electronics = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+			}
+		}
+		CAN_mio_effect_bell_research = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+			}
+		}
+		CAN_mio_effect_canadian_car_surplus = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				cic_construction_boost_factor = 0.02
+			}
+		}
+		CAN_mio_effect_canadian_pacific_infrastructure = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.03
+			}
+		}
+		CAN_mio_effect_springfield_medals = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				grant_medal_cost_factor = -0.25
+				unit_medal_effectiveness = 0.1
+			}
+		}
+		CAN_mio_effect_spirit_suit = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_magic_assault_attack_factor = 0.05
+				modifier_army_sub_unit_magic_assault_defence_factor = 0.05
+				modifier_army_sub_unit_magic_assault_max_org_factor = 0.03
+			}
+		}
+	}
+}

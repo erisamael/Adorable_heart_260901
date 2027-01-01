@@ -17,6 +17,7 @@ state = {
 			arms_factory = 4
 			industrial_complex = 5
 			air_base = 5
+			dam = 1
 		}
 	}
 

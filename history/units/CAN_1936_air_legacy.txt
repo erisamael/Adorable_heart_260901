@@ -1,0 +1,13 @@
+air_wings = {
+	### Royal Canadian Air Force
+	276 = {
+		nav_bomber_equipment_1 = {
+			owner = "CAN"
+			amount = 24
+		}
+		CAS_equipment_1 = {
+			owner = "CAN"
+			amount = 24
+		}
+	}
+}

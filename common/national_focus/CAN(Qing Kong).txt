@@ -33,14 +33,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			country_event = CAN.1
-			
-			# NEE Integration Start
-			set_country_flag = CAN_NEE_integration_started
-			set_variable = { var = can_nee_influence value = 0 }
-			set_variable = { var = eng_nee_influence value = 10 } # Initial British Advantage
-			activate_mission = CAN_NEE_independence_crisis
-			activate_mission = CAN_NEE_british_interference
-			log = "[GetDateText]: Focus CAN_The_Halifax_talks completed. Started NEE Integration."
+			log = "[GetDateText]: CAN Halifax talks completed; NEE integration waits for CAN_Reach_an_agreement."
 		}
 	}
 
@@ -77,9 +70,7 @@ focus_tree = {
 				}
 				CAN = {transfer_state = 468}
 			}
-			else = {
-				always = false
-			}
+			
 			if = {
 				limit = {
 					NOT = {
@@ -88,9 +79,7 @@ focus_tree = {
 				}
 				CAN = {transfer_state = 465}
 			}
-			else = {
-				always = false
-			}
+			
 			if = {
 				limit = {
 					NOT = {
@@ -99,9 +88,7 @@ focus_tree = {
 				}
 				CAN = {transfer_state = 331}
 			}
-			else = {
-				always = false
-			}
+			
 			if = {
 				limit = {
 					NOT = {
@@ -110,8 +97,25 @@ focus_tree = {
 				}
 				CAN = {transfer_state = 464}
 			}
-			else = {
-				always = false
+
+			# NEE Integration starts only after the agreement is reached
+			if = {
+				limit = { NEE = { exists = yes } }
+				add_political_power = 50
+				clr_country_flag = CAN_NEE_old_flow_reset
+				clr_country_flag = CAN_NEE_missing_start_logged
+				clr_country_flag = CAN_NEE_annex_ready_logged
+				clr_country_flag = CAN_NEE_integration_failed
+				set_country_flag = CAN_NEE_agreement_reached
+				set_country_flag = CAN_NEE_integration_started
+				set_variable = { var = can_nee_influence value = 0 }
+				set_variable = { var = eng_nee_influence value = 10 }
+				set_variable = { var = CAN_NEE_unification_threshold value = 50 }
+				activate_mission = CAN_NEE_independence_crisis
+				set_country_flag = CAN_NEE_crisis_mission_started
+				activate_mission = CAN_NEE_british_interference
+				set_country_flag = CAN_NEE_british_interference_started
+				log = "[GetDateText]: Focus CAN_Reach_an_agreement completed. Started NEE Integration and 270-day crisis timer."
 			}
 		}
 	}
@@ -170,12 +174,7 @@ focus_tree = {
 					modifier = CAN_strengthen_the_commonwealth_ties
 				}
 			}
-			TIM = {
-				add_opinion_modifier = {
-					target = ROOT
-					modifier = CAN_strengthen_the_commonwealth_ties
-				}
-			}
+			
 			SAF = {
 				add_opinion_modifier = {
 					target = ROOT
@@ -212,12 +211,7 @@ focus_tree = {
 					modifier = CAN_strengthen_the_commonwealth_ties
 				}
 			}
-			NEL = {
-				add_opinion_modifier = {
-					target = ROOT
-					modifier = CAN_strengthen_the_commonwealth_ties
-				}
-			}
+			
 			RYU = {
 				add_opinion_modifier = {
 					target = ROOT
@@ -297,9 +291,7 @@ focus_tree = {
 					add_idea = CAN_loyal_control_idea
 				}
 			}
-			else = {
-				always = no
-			}
+			
 		}
 	}
 	
@@ -338,9 +330,7 @@ focus_tree = {
 				}
 				468 = {add_compliance  = 50}
 			}
-			else = {
-				always = false
-			}
+			
 			if = {
 				limit = {
 					NOT = {
@@ -349,9 +339,7 @@ focus_tree = {
 				}
 				465 = {add_compliance  = 50}
 			}
-			else = {
-				always = false
-			}
+			
 			if = {
 				limit = {
 					NOT = {
@@ -360,9 +348,7 @@ focus_tree = {
 				}
 				331 = {add_compliance  = 50}
 			}
-			else = {
-				always = false
-			}
+			
 			if = {
 				limit = {
 					NOT = {
@@ -371,9 +357,7 @@ focus_tree = {
 				}
 				464 = {add_compliance  = 50}
 			}
-			else = {
-				always = false
-			}
+			
 		}
 	}
 	focus = {
@@ -565,9 +549,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = CAN_Industry_fund_organization_idea
+			activate_targeted_decision = { target = 470 decision = CAN_develop_alberta_oil_wells2 }
+			activate_targeted_decision = { target = 469 decision = CAN_develop_sask_oil_wells }
 		}
-		activate_targeted_decision = { target = 470 decision = CAN_develop_alberta_oil_wells2 }
-		activate_targeted_decision = { target = 469 decision = CAN_develop_sask_oil_wells }
 	}
 	focus = {
 		id = CAN_Pacific_railway
@@ -888,6 +872,7 @@ focus_tree = {
 			activate_targeted_decision = { target = 276 decision = CAN_construct_2_civ_decision }
 			activate_targeted_decision = { target = 832 decision = CAN_construct_2_civ_decision }
 			activate_targeted_decision = { target = 739 decision = CAN_construct_2_mil_decision }
+			mio:CAN_spirit_suit_works = { add_mio_size = 1 add_mio_funds = 100 }
 		}
 	}
 	focus = {
@@ -1328,7 +1313,7 @@ focus_tree = {
 				else_if = {
 					limit = { has_intelligence_agency = no }
 					create_intelligence_agency = {
-						picture = GFX_intelligence_agency_logo_kr_can
+						icon = GFX_intelligence_agency_logo_kr_can
     				name = "RCMP Special Branch"
 					}
 					upgrade_intelligence_agency = upgrade_commando_training
@@ -1583,7 +1568,7 @@ focus_tree = {
 		completion_reward = {
 			navy_experience = 20
 			if = {
-				limit = { has_dlc_mtg = yes }
+				limit = { has_dlc = "Man the Guns" }
 				add_tech_bonus = {
 					name = ENG_battlecruisers
 					bonus = 0.75
@@ -1606,7 +1591,7 @@ focus_tree = {
 				}
 			}
 			if = {
-				limit = { has_dlc_mtg = yes }
+				limit = { has_dlc = "Man the Guns" }
 				add_tech_bonus = {
 					name = ENG_battleships
 					bonus = 0.75
@@ -1745,7 +1730,7 @@ focus_tree = {
 			focus = CAN_Key_protection
 		}
 		prerequisite = {
-			focus = Subsidize_shipyards
+			focus = CAN_Subsidize_shipyards
 		}
 		x = 37
 		y = 3
@@ -1799,7 +1784,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = CAN_Mobile_Airfields_idea
 			if = {
-				limit = { has_dlc_mtg = yes }
+				limit = { has_dlc = "Man the Guns" }
 				if = {
 					limit = { has_tech = advanced_ship_hull_carrier }
 					add_tech_bonus = {
@@ -1898,7 +1883,7 @@ focus_tree = {
 		icon = GFX_generic_carrier_aircraft
 		cost = 5
 		prerequisite = {
-			focus = Subsidize_shipyards
+			focus = CAN_Subsidize_shipyards
 		}
 		prerequisite = {
 			focus = CAN_Sky_with_sea
@@ -2349,7 +2334,7 @@ focus_tree = {
 			focus = CAN_QK_Volunteer_Army
 		}
 		x = 15
-		y = 19
+		y = 20
 		ai_will_do = {
 			factor = 10
 		}
@@ -2416,9 +2401,7 @@ focus_tree = {
 					add_idea = CAN_loyal_control_idea
 				}
 			}
-			else = {
-				always = no
-			}
+			
 		}
 	}
 	focus = {
@@ -4730,51 +4713,206 @@ focus_tree = {
 	}
 	focus = {
 		id = CAN_broke_bad_welcome_new
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_CAN_referendum
+		cost = 2
+		x = 6
+		y = 5
 		prerequisite = {
-			focus = CAN_design_development
+			focus = CAN_Reach_an_agreement
 		}
-		x = 52
-		y = 8
+		allow_branch = {
+			OR = {
+				has_country_flag = CAN_NEE_acquired
+				has_country_flag = CAN_NEE_integration_completed
+			}
+		}
 		available = {
-
 		}
-
 		bypass = {
 		}
 		ai_will_do = {
-			factor = 40
+			factor = 100
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			
+			add_political_power = 50
+			set_country_flag = CAN_NEE_reconstruction_started
+			set_variable = { var = CAN_NEE_reconstruction_progress value = 0 }
+			add_to_variable = { var = CAN_NEE_reconstruction_progress value = 10 }
+			clamp_variable = { var = CAN_NEE_reconstruction_progress min = 0 max = 100 }
+			add_dynamic_modifier = {
+				modifier = CAN_NEE_reconstruction_burden
+			}
+			if = {
+				limit = { has_country_flag = CAN_NEE_route_dominion }
+				add_ideas = CAN_NEE_commonwealth_rebuild_spirit
+				ENG = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = CAN_strengthen_the_commonwealth_ties
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					NOT = { has_country_flag = CAN_NEE_route_independent }
+					is_subject = yes
+				}
+				add_ideas = CAN_NEE_commonwealth_rebuild_spirit
+				ENG = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = CAN_strengthen_the_commonwealth_ties
+					}
+				}
+			}
+			else = {
+				add_ideas = CAN_NEE_sovereign_rebuild_spirit
+			}
 		}
 	}
 	focus = {
 		id = CAN_NEE_rebulid
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_construction
+		cost = 3
 		prerequisite = {
 			focus = CAN_broke_bad_welcome_new
 		}
-		x = 51
-		y = 9
-
+		x = 4
+		y = 6
+		available = {
+		}
+		bypass = {
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			932 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+			468 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			357 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			931 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			464 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			465 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = CAN_NEE_reconstruction_progress value = 20 }
+			clamp_variable = { var = CAN_NEE_reconstruction_progress min = 0 max = 100 }
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_springfield_armory_organization
+				mio:CAN_springfield_armory_organization = {
+					add_mio_size = 1
+				}
+			}
+			else = {
+				army_experience = 50
+			}
+		}
+	}
+	focus = {
+		id = CAN_NEE_local_autonomy
+		icon = GFX_CAN_referendum
+		cost = 2
+		prerequisite = {
+			focus = CAN_broke_bad_welcome_new
+		}
+		x = 8
+		y = 6
+		available = {
+		}
+		bypass = {
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			set_country_flag = CAN_NEE_advisor_unlocked
+			add_to_variable = { var = CAN_NEE_reconstruction_progress value = 10 }
+			clamp_variable = { var = CAN_NEE_reconstruction_progress min = 0 max = 100 }
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				if = {
+					limit = { has_intelligence_agency = yes }
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_decryption_boost } }
+						upgrade_intelligence_agency = upgrade_decryption_boost
+					}
+				}
+				else = {
+					create_intelligence_agency = {
+						name = "新英格兰情报局"
+						icon = GFX_intelligence_agency_logo_kr_can
+					}
+				}
+			}
+			else = {
+				add_political_power = 25
+			}
+		}
 	}
 	focus = {
 		id = CAN_powerline_expend
 		icon = GFX_goal_unknown
 		cost = 0.00
+		allow_branch = {
+			always = no
+		}
 		prerequisite = {
 			focus = CAN_broke_bad_welcome_new
 		}
-		x = 53
-		y = 9
+		x = 10
+		y = 6
 		available = {
 
 		}
@@ -4795,68 +4933,121 @@ focus_tree = {
 	}
 	focus = {
 		id = CAN_roose_plan
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_USA_goal_new_deal
+		cost = 3
 		prerequisite = {
 			focus = CAN_NEE_rebulid
-			focus = CAN_powerline_expend
+			focus = CAN_NEE_local_autonomy
 		}
-		x = 52
-		y = 10
+		x = 6
+		y = 7
 		available = {
-
 		}
-
 		bypass = {
 		}
 		ai_will_do = {
-			factor = 40
+			factor = 100
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			
+			add_ideas = CAN_new_deal_idea
+			add_political_power = 50
+			add_to_variable = { var = CAN_NEE_reconstruction_progress value = 20 }
+			clamp_variable = { var = CAN_NEE_reconstruction_progress min = 0 max = 100 }
 		}
 	}
 	focus = {
 		id = CAN_azne_line
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_CAN_navy
+		cost = 3
 		prerequisite = {
 			focus = CAN_roose_plan
 		}
-		x = 51
-		y = 11
+		x = 6
+		y = 8
 		available = {
-
 		}
-
 		bypass = {
 		}
 		ai_will_do = {
-			factor = 40
+			factor = 100
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
-
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY }
 		completion_reward = {
-			
+			932 = {
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+				}
+			}
+			464 = {
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+				}
+			}
+			931 = {
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = { var = CAN_NEE_reconstruction_progress value = 20 }
+			clamp_variable = { var = CAN_NEE_reconstruction_progress min = 0 max = 100 }
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_electric_boat_organization
+				mio:CAN_electric_boat_organization = {
+					add_mio_size = 1
+				}
+			}
+			else = {
+				navy_experience = 50
+			}
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+					has_intelligence_agency = yes
+				}
+				if = {
+					limit = { NOT = { has_done_agency_upgrade = upgrade_naval_department } }
+					upgrade_intelligence_agency = upgrade_naval_department
+				}
+			}
 		}
 	}
 	focus = {
 		id = CAN_volenteer_to_other_world
 		icon = GFX_goal_unknown
 		cost = 0.00
+		allow_branch = {
+			always = no
+		}
 		prerequisite = {
 			focus = CAN_roose_plan
 		}
-		x = 53
-		y = 11
+		x = 8
+		y = 8
 		available = {
 
 		}
@@ -4877,8 +5068,8 @@ focus_tree = {
 	}
 	focus = {
 		id = CAN_rework_army
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_construction_engineering
+		cost = 5
 		prerequisite = {
 			focus = CAN_luna_win
 		}
@@ -4897,16 +5088,22 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			
+			add_political_power = 25
+			set_country_flag = CAN_mio_review_complete
+			country_event = CAN_MIO.2
+			mio:IMP_canadian_vickers_organisation = { add_mio_funds = 100 }
+			mio:IMP_massey_harris_organisation = { add_mio_funds = 100 }
+			mio:IMP_canadian_car_organisation = { add_mio_funds = 100 }
+			mio:IMP_montreal_locomotive_works_organisation = { add_mio_funds = 100 }
 		}
 
 	}
 	focus = {
 		id = CAN_invest_MIO
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_construction
+		cost = 5
 		prerequisite = {
 			focus = CAN_rework_army
 		}
@@ -4925,16 +5122,16 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			
+			country_event = CAN_MIO.1
 		}
 
 	}
 	focus = {
 		id = CAN_catch_new_tech
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_scientific_exchange
+		cost = 5
 		prerequisite = {
 			focus = CAN_rework_army
 		}
@@ -4953,16 +5150,24 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			
+			mio:IMP_orenda_engines_organisation = { add_mio_funds = 100 }
+			mio:IMP_canadian_pacific_organisation = { add_mio_funds = 100 }
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = CAN_bell_montreal_lab
+				mio:CAN_bell_montreal_lab = { add_mio_size = 1 add_mio_funds = 100 }
+			}
+			army_experience = 25
 		}
 
 	}
 	focus = {
 		id = CAN_intro_pipeline
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_construction
+		cost = 5
 		prerequisite = {
 			focus = CAN_invest_MIO
 		}
@@ -4984,16 +5189,19 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			
+			mio:IMP_montreal_locomotive_works_organisation = { add_mio_funds = 100 }
+			mio:IMP_davie_shipbuilding_organisation = { add_mio_funds = 100 }
+			mio:IMP_avro_canada_organisation = { add_mio_funds = 100 }
+			mio:CAN_dominion_munitions_board = { add_mio_funds = 100 }
 		}
 
 	}
 	focus = {
 		id = CAN_fire_power
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_artillery_improved
+		cost = 5
 		prerequisite = {
 			focus = CAN_intro_pipeline
 		}
@@ -5015,16 +5223,18 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			
+			mio:IMP_canadian_arsenals_organisation = { add_mio_size = 1 add_mio_funds = 100 }
+			mio:IMP_canadian_industries_limited_organisation = { add_mio_funds = 100 }
+			mio:IMP_massey_harris_organisation = { add_mio_funds = 100 }
 		}
 
 	}
 	focus = {
 		id = CAN_water_defend
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_navy_battleship
+		cost = 5
 		prerequisite = {
 			focus = CAN_intro_pipeline
 		}
@@ -5046,16 +5256,18 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY }
 		completion_reward = {
-			
+			mio:IMP_davie_shipbuilding_organisation = { add_mio_size = 1 add_mio_funds = 100 }
+			mio:IMP_halifax_shipyard_organisation = { add_mio_funds = 100 }
+			mio:IMP_yarrow_shipbuilders_organisation = { add_mio_funds = 100 }
 		}
 
 	}
 	focus = {
 		id = CAN_moblie_artilirty
-		icon = GFX_goal_unknown
-		cost = 0.00
+		icon = GFX_goal_generic_artillery_improved
+		cost = 5
 		prerequisite = {
 			focus = CAN_fire_power
 		}
@@ -5074,9 +5286,9 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 
-		search_filters = {  }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			
+			mio:IMP_canadian_industries_limited_organisation = { add_mio_size = 1 add_mio_funds = 100 }
 		}
 
 	}

@@ -1,0 +1,17 @@
+air_wings = {
+	### Royal Canadian Air Force
+	276 = {
+		small_plane_airframe_1 = {
+			owner = "CAN"
+			amount = 24
+			creator = "CAN"
+			version_name = "Hawker Hurricane"
+		}
+		small_plane_cas_airframe_1 = {
+			owner = "CAN"
+			amount = 24
+			creator = "CAN"
+			version_name = "Fairey Battle"
+		}
+	}
+}

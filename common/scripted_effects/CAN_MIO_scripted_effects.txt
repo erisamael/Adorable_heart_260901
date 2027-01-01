@@ -1,0 +1,43 @@
+CAN_Springfield_Hand_Out_Medals = {
+	random_list = {
+		34 = {
+			random_country_division = {
+				limit = { unit_organization > 0.02 }
+				add_history_entry = {
+					key = CAN_springfield_medal_award
+					subject = "CAN_springfield_medal_award"
+					allow = yes
+				}
+				add_unit_medal_to_latest_entry = { unit_medals = CAN_medal_springfield_marksman }
+			}
+		}
+		33 = {
+			random_country_division = {
+				limit = { unit_organization > 0.02 }
+				add_history_entry = {
+					key = CAN_springfield_medal_award
+					subject = "CAN_springfield_medal_award"
+					allow = yes
+				}
+				add_unit_medal_to_latest_entry = { unit_medals = CAN_medal_springfield_distinguished }
+			}
+		}
+		33 = {
+			random_country_division = {
+				limit = { unit_organization > 0.02 }
+				add_history_entry = {
+					key = CAN_springfield_medal_award
+					subject = "CAN_springfield_medal_award"
+					allow = yes
+				}
+				add_unit_medal_to_latest_entry = { unit_medals = CAN_medal_springfield_rifleman }
+			}
+		}
+	}
+}
+
+CAN_davie_distribute_funds = {
+	mio:IMP_halifax_shipyard_organisation = { add_mio_funds = 50 }
+	mio:IMP_yarrow_shipbuilders_organisation = { add_mio_funds = 50 }
+	mio:IMP_montreal_locomotive_works_organisation = { add_mio_funds = 50 }
+}

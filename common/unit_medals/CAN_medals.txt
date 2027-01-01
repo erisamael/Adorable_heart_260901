@@ -1,0 +1,37 @@
+@cost = 30
+
+unit_medals = {
+	CAN_medal_springfield_marksman = {
+		available = { always = no }
+		frame = 1
+		icon = "GFX_medal_icon_default"
+		cost = @cost
+		unit_modifiers = {
+			army_attack_factor = 0.05
+			army_defence_factor = 0.05
+		}
+		officer_xp = 50
+	}
+	CAN_medal_springfield_distinguished = {
+		available = { always = no }
+		frame = 2
+		icon = "GFX_medal_icon_default"
+		cost = @cost
+		unit_modifiers = {
+			army_org_factor = 0.05
+			breakthrough_factor = 0.05
+		}
+		officer_xp = 50
+	}
+	CAN_medal_springfield_rifleman = {
+		available = { always = no }
+		frame = 3
+		icon = "GFX_medal_icon_default"
+		cost = @cost
+		unit_modifiers = {
+			army_morale_factor = 0.05
+			recon_factor = 0.05
+		}
+		officer_xp = 50
+	}
+}

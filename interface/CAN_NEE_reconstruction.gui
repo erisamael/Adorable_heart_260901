@@ -1,0 +1,34 @@
+guiTypes = {
+	containerWindowType = {
+		name = "CAN_NEE_reconstruction_progress"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 100 }
+		background = {
+			quadTextureSprite = "GFX_AH_tiled_bg2"
+		}
+
+		instantTextBoxType = {
+			name = "CAN_NEE_reconstruction_title"
+			position = { x = 20 y = 0 }
+			font = "hoi_24header"
+			text = "CAN_NEE_reconstruction_title"
+			maxWidth = 460
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "CAN_NEE_reconstruction_progress_text"
+			position = { x = 20 y = 30 }
+			font = "hoi_18mbs"
+			text = "[CAN_NEE_reconstruction_progress_text]"
+			maxWidth = 460
+			maxHeight = 20
+			format = left
+		}
+		iconType = {
+			name = "CAN_NEE_reconstruction_progress_bar"
+			spriteType = "GFX_SOV_Politburo_progress_blue"
+			position = { x = 20 y = 55 }
+		}
+	}
+}

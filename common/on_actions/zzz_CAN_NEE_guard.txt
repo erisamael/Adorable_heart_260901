@@ -1,0 +1,12 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			CAN = { CAN_NEE_guard_cleanup = yes }
+		}
+	}
+	on_daily_CAN = {
+		effect = {
+			CAN_NEE_guard_cleanup = yes
+		}
+	}
+}

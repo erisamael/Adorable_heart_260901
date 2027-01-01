@@ -63,3 +63,36 @@ CAN_land_reform_decisions = {
     }
     priority = 100
 }
+
+CAN_NEE_reconstruction = {
+	icon = GFX_decision_category_generic_industry
+	picture = GFX_decision_cat_picture_gateway_to_europe
+	scripted_gui = CAN_NEE_reconstruction_decision_category
+	allowed = {
+		original_tag = CAN
+	}
+	visible = {
+		has_country_flag = CAN_NEE_reconstruction_started
+		NOT = { has_country_flag = CAN_NEE_reconstruction_complete }
+	}
+	priority = 240
+}
+
+CAN_MIO = {
+	icon = GFX_decision_category_generic_industry
+	picture = GFX_decision_cat_picture_gateway_to_europe
+	allowed = {
+		original_tag = CAN
+	}
+	visible = {
+		has_country_flag = CAN_mio_review_complete
+	}
+	priority = 235
+}
+
+CAN_independent_war_cat = {
+	allowed = {
+		original_tag = CAN
+	}
+	priority = 600
+}

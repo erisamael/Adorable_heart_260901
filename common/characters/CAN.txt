@@ -238,7 +238,6 @@ characters = {
 			skills = {
 				specialization_nuclear = 3
 			}
-			allowed = { original_tag = CAN }
 		}
 	}
 	CAN_Sunset = {
@@ -268,7 +267,6 @@ characters = {
 			skills = {
 				specialization_air = 3
 			}
-			allowed = { original_tag = CAN }
 		}
 	}
 	CAN_Roosevelt = {
