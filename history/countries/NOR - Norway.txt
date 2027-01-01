@@ -1,4 +1,4 @@
-﻿capital = 142
+capital = 142
 oob = "NOR_1936"
 set_naval_oob = "NOR_1936_naval_mtg"
 set_air_oob = "NOR_1936_air_bba"

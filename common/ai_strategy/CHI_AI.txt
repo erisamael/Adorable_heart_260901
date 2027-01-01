@@ -1,10 +1,8 @@
-
+#基础作战、基建、科研与情报局设置
 CHI_generic_combat_base_setup = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -12,21 +10,21 @@ CHI_generic_combat_base_setup = {
     }
     abort_when_not_enabled = yes
 
-    #防止有枪有人却不下兵
+    #忽略陆军无能修正，保持作战积极性
     ai_strategy = {
-        type = force_build_armies
-        value = 100
+        type = ignore_army_incompetence
+        value = 50
     }
-    #适度减少无意义的内陆驻军，但保留足够权重配合海防缓冲
+    #减少内陆驻军
     ai_strategy = {
         type = garrison
-        value = -40
+        value = -35
     }
-    # 优先修建补给节点
+    #禁止浪费政治点数去改善关系
     ai_strategy = {
-        type = building_target
-        id = supply_node
-        value = 200
+        type = pp_spend_priority
+        id = relation
+        value = -9999
     }
     #基础科研倾向
     ai_strategy = {
@@ -44,7 +42,7 @@ CHI_generic_combat_base_setup = {
         id = electronic_mechanical_engineering
         value = 200
     }
-    #陆军经验优先修改编制，其次点学说
+    #经验优先升编制
     ai_strategy = {
         type = land_xp_spend_priority
         id = division_template
@@ -72,13 +70,304 @@ CHI_generic_combat_base_setup = {
     }
 }
 
-#陆军基础步坦比例
-CHI_generic_unit_role_ratios = {
+#债务安全期内下兵
+CHI_force_build_armies_debt_safe = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_divisions < 280
+        check_variable = { Debt_ratio < 0.85 }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = force_build_armies
+        value = 100
+    }
+}
+
+#优先建军工
+CHI_prio_military_even_at_peace = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        arms_factory < 100
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = building_target
+        id = arms_factory
+        value = 10000
+    }
+}
+
+#大后方优先建厂
+CHI_some_safer_places_to_build = {
+    allowed = {
+        original_tag = CHI
+    }
+    enable = {
+        date < 1941.1.1
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = factory_build_score_factor
+        target = 602
+        value = 300
+    }
+    ai_strategy = {
+        type = factory_build_score_factor
+        target = 605
+        value = 300
+    }
+}
+
+#统一后装甲科研
+CHI_ai_research_reunit = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        has_global_flag = CHI_REUNIT
+    }
+    abort_when_not_enabled = yes
+
+    #战间期坦克底盘
+    ai_strategy = {
+        type = research_tech
+        id = gwtank_chassis
+        value = 8000
+    }
+    #维修连 II
+    ai_strategy = {
+        type = research_tech
+        id = tech_maintenance_company2
+        value = 400
+    }
+    #提高装甲装备生产权重
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 150
+    }
+    #基础装甲保护
+    ai_strategy = {
+        type = research_tech
+        id = armor_tech_1
+        value = 2000
+    }
+}
+
+#前期陆军编制比例
+CHI_unit_production_early = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories < 50
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = role_ratio
+        id = garrison
+        value = 0
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = paratroopers
+        value = 0
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = mountaineers
+        value = 10
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = marines
+        value = 0
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = armor
+        value = 0
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = infantry
+        value = 60
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = militia
+        value = 30
+    }
+    ai_strategy = {
+        type = template_prio
+        id = infantry
+        value = 100
+    }
+}
+
+#中期陆军编制比例
+CHI_unit_production_mid = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 49
+        num_of_military_factories < 100
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = role_ratio
+        id = garrison
+        value = 0
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = mountaineers
+        value = 10
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = armor
+        value = 15
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = infantry
+        value = 75
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = militia
+        value = 0
+    }
+    ai_strategy = {
+        type = template_prio
+        id = infantry
+        value = 100
+    }
+    ai_strategy = {
+        type = template_prio
+        id = armor
+        value = 80
+    }
+    ai_strategy = {
+        type = build_army
+        id = armor
+        value = 100
+    }
+}
+
+#后期陆军编制比例
+CHI_unit_production_late = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 99
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = role_ratio
+        id = mountaineers
+        value = 5
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = armor
+        value = 25
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = infantry
+        value = 70
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = militia
+        value = 0
+    }
+    ai_strategy = {
+        type = template_prio
+        id = armor
+        value = 100
+    }
+    ai_strategy = {
+        type = build_army
+        id = armor
+        value = 200
+    }
+}
+
+#前期扩充陆军
+CHI_insane_military_expansion = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_divisions < 200
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = build_army
+        id = infantry
+        value = 1000
+    }
+    ai_strategy = {
+        type = build_army
+        id = mountaineers
+        value = 500
+    }
+}
+
+#防AI裁军
+CHI_generic_stop_disbanding_army = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_divisions < 280
+        check_variable = { Debt_ratio < 0.85 }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = ai_wanted_divisions_factor
+        value = 220
+    }
+}
+
+#基础军工产线
+CHI_base_equipment_production = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -87,60 +376,375 @@ CHI_generic_unit_role_ratios = {
     abort_when_not_enabled = yes
 
     ai_strategy = {
-        type = template_prio
+        type = equipment_production_factor
         id = infantry
         value = 100
     }
     ai_strategy = {
-        type = role_ratio
-        id = infantry
-        value = 85
+        type = equipment_production_factor
+        id = artillery
+        value = 50
     }
     ai_strategy = {
-        type = build_army
+        type = equipment_production_factor
+        id = support
+        value = 40
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
         id = infantry
-        value = 100
+        value = 6
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = artillery
+        value = 2
     }
 }
 
-CHI_generic_late_armor_role = {
+#缺枪补产步枪
+CHI_generic_infantry_equipment_emergency = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
-        date > 1939.1.1
-        num_of_military_factories > 45
+        has_equipment = { infantry_equipment < 3000 }
+        num_of_military_factories > 12
+    }
+    abort = {
+        has_equipment = { infantry_equipment > 6000 }
+    }
+
+    ai_strategy = {
+        type = equipment_production_factor
+        id = infantry
+        value = 200
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = infantry
+        value = 10
+    }
+}
+
+#补齐支援与火炮产线
+CHI_generic_support_and_artillery_production = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        has_equipment = { infantry_equipment > 2000 }
+        OR = {
+            has_equipment = { support_equipment < 800 }
+            has_equipment = { artillery_equipment < 600 }
+            has_equipment = { anti_air_equipment < 300 }
+            has_equipment = { anti_tank_equipment < 300 }
+        }
+        num_of_military_factories > 20
     }
     abort_when_not_enabled = yes
 
     ai_strategy = {
-        type = build_army
-        id = armor
-        value = 100
+        type = equipment_production_factor
+        id = support
+        value = 120
     }
     ai_strategy = {
-        type = template_prio
-        id = armor
-        value = 100
+        type = equipment_production_min_factories
+        id = support
+        value = 3
     }
     ai_strategy = {
-        type = role_ratio
-        id = armor
-        value = 25
+        type = equipment_production_factor
+        id = artillery
+        value = 120
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = artillery
+        value = 4
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = anti_air
+        value = 1
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = anti_tank
+        value = 1
     }
 }
 
-#海岸防线
+#缺火车时单独强制产火车保障后勤
+CHI_generic_logistics_trains = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 20
+        has_equipment = { train_equipment < 40 }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = train
+        value = 2
+    }
+}
+
+#缺卡车强制补产
+CHI_generic_logistics_trucks = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 25
+        has_equipment = { motorized_equipment < 600 }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = motorized
+        value = 3
+    }
+}
+
+#中期坦克与卡车产线
+CHI_armor_production_mid = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 49
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 60
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = armor
+        value = 5
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = motorized
+        value = 4
+    }
+}
+
+#后期装甲与机械化产线
+CHI_armor_production_late = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 99
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_production_factor
+        id = armor
+        value = 120
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = armor
+        value = 15
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = mechanized
+        value = 6
+    }
+}
+
+#中后期空军产线
+CHI_generic_wartime_air_superiority = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        num_of_military_factories > 45
+        has_tech = basic_small_airframe
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = unit_ratio
+        id = fighter
+        value = 50
+    }
+    ai_strategy = {
+        type = unit_ratio
+        id = cas
+        value = 30
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = fighter
+        value = 120
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = fighter
+        value = 8
+    }
+    ai_strategy = {
+        type = equipment_production_factor
+        id = cas
+        value = 80
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = cas
+        value = 5
+    }
+    ai_strategy = {
+        type = air_factory_balance
+        value = 15
+    }
+}
+
+#海军基础舰船类型比例
+CHI_navy_production = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        always = yes
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = unit_ratio
+        id = capital_ship
+        value = 20
+    }
+    ai_strategy = {
+        type = unit_ratio
+        id = submarine
+        value = 35
+    }
+    ai_strategy = {
+        type = unit_ratio
+        id = screen_ship
+        value = 35
+    }
+    ai_strategy = {
+        type = unit_ratio
+        id = convoy
+        value = 20
+    }
+}
+
+#海军比例与运输船产线
+CHI_role_ratios_navy_has_mtg = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+        has_dlc = "Man the Guns"
+    }
+    enable = {
+        always = yes
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = role_ratio
+        id = naval_submarine
+        value = 15
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = naval_screen
+        value = 75
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = naval_cruiser_light
+        value = 45
+    }
+    ai_strategy = {
+        type = role_ratio
+        id = naval_capital_bb
+        value = 15
+    }
+    ai_strategy = {
+        type = equipment_production_min_factories
+        id = convoy
+        value = 2
+    }
+}
+
+#战时禁止向国际市场乱卖急需军火
+CHI_generic_wartime_market_lock = {
+    allowed = {
+        OR = {
+            is_chinese_country = yes
+        }
+    }
+    enable = {
+        has_war = yes
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = equipment_market_for_sale_threshold
+        id = infantry
+        value = 50000
+    }
+    ai_strategy = {
+        type = equipment_market_for_sale_threshold
+        id = support
+        value = 5000
+    }
+    ai_strategy = {
+        type = equipment_market_for_sale_threshold
+        id = artillery
+        value = 3000
+    }
+    ai_strategy = {
+        type = equipment_market_for_sale_threshold
+        id = motorized
+        value = 2000
+    }
+    ai_strategy = {
+        type = equipment_market_for_sale_threshold
+        id = train
+        value = 200
+    }
+}
+
+#沿海驻防缓冲
 CHI_generic_coastal_buffer_defense = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -160,32 +764,11 @@ CHI_generic_coastal_buffer_defense = {
     }
 }
 
-CHI_generic_stop_disbanding_army = {
+#危机死守核心区
+CHI_generic_crisis_iron_wall = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
-        }
-    }
-    enable = {
-        num_divisions < 400
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = {
-        type = ai_wanted_divisions_factor
-        value = 500
-    }
-}
-
-
-CHI_generic_crisis_iron_wall = {#退无可退
-    allowed = {
-        OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -206,7 +789,7 @@ CHI_generic_crisis_iron_wall = {#退无可退
         state_trigger = {
             is_controlled_by = FROM.FROM
         }
-        priority = 90000
+        priority = 195
         ordertype = front
         execution_type = careful
         manual_attack = yes
@@ -223,7 +806,7 @@ CHI_generic_crisis_iron_wall = {#退无可退
         }
         value = 160
     }
-    #放弃无补给、无港口的非核心边缘烂地
+    #撤出无补给非核心区
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
@@ -249,16 +832,15 @@ CHI_generic_crisis_iron_wall = {#退无可退
     }
     ai_strategy = {
         type = ai_wanted_divisions_factor
-        value = 1000
+        value = 160
     }
 }
 
-CHI_generic_capital_shield = { #首都保卫战
+#首都防御
+CHI_generic_capital_shield = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -270,7 +852,6 @@ CHI_generic_capital_shield = { #首都保卫战
     }
     abort_when_not_enabled = yes
 
-    #首都及紧邻首都的己方省份
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
@@ -305,21 +886,18 @@ CHI_generic_capital_shield = { #首都保卫战
                 controller = { has_war_with = FROM.FROM }
             }
         }
-        priority = 70000
+        priority = 185
         ordertype = front
         execution_type = careful
         manual_attack = yes
     }
 }
 
-
-
-CHI_generic_end_pocket = { #全速吃掉饺子
+#清理包围圈
+CHI_generic_end_pocket = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -343,7 +921,7 @@ CHI_generic_end_pocket = { #全速吃掉饺子
                 is_controlled_by = FROM.FROM
             }
         }
-        priority = 80000
+        priority = 190
         ordertype = front
         execution_type = rush_weak
         execute_order = yes
@@ -369,12 +947,11 @@ CHI_generic_end_pocket = { #全速吃掉饺子
     }
 }
 
-CHI_generic_encirclement_hunter = { #敌方突出部切割
+#切割敌突出部
+CHI_generic_encirclement_hunter = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -386,13 +963,16 @@ CHI_generic_encirclement_hunter = { #敌方突出部切割
     ai_strategy = {
         type = front_control
         state_trigger = {
-            controller = { has_war_with = FROM.FROM }
+            controller = {
+                has_war_with = FROM.FROM
+                divisions_in_state = { state = PREV size < 2 }
+            }
             NOT = { is_coastal = yes }
             NOT = { is_capital = yes }
+            NOT = { is_fully_controlled_by = FROM }
             any_neighbor_state = { is_controlled_by = FROM.FROM }
-            check_variable = { num_enemy_neighbor_states < 2 }
         }
-        priority = 40000
+        priority = 60
         ordertype = front
         execution_type = rush_weak
         execute_order = yes
@@ -401,22 +981,24 @@ CHI_generic_encirclement_hunter = { #敌方突出部切割
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
-            controller = { has_war_with = FROM.FROM }
+            controller = {
+                has_war_with = FROM.FROM
+                divisions_in_state = { state = PREV size < 2 }
+            }
             NOT = { is_coastal = yes }
             NOT = { is_capital = yes }
+            NOT = { is_fully_controlled_by = FROM }
             any_neighbor_state = { is_controlled_by = FROM.FROM }
-            check_variable = { num_enemy_neighbor_states < 2 }
         }
         value = 45
     }
 }
 
-CHI_generic_avoid_thin_lines = { #防被包饺子
+#加固受渗透防线
+CHI_generic_avoid_thin_lines = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -424,25 +1006,25 @@ CHI_generic_avoid_thin_lines = { #防被包饺子
     }
     abort_when_not_enabled = yes
 
+    #渗透防线优先增援
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
             is_controlled_by = FROM.FROM
-            check_variable = {
-                num_enemy_neighbor_states > 2
+            NOT = { is_fully_controlled_by = FROM.FROM }
+            any_neighbor_state = {
+                controller = { has_war_with = FROM.FROM }
             }
         }
         value = 80
     }
 }
 
-#以空间换时间
+#劣势收缩防线
 CHI_generic_strategic_withdrawal = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -457,6 +1039,7 @@ CHI_generic_strategic_withdrawal = {
     }
     abort_when_not_enabled = yes
 
+    #减少荒地驻军
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
@@ -481,7 +1064,7 @@ CHI_generic_strategic_withdrawal = {
         }
         value = -40
     }
-
+    #集中兵力防守核心区
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
@@ -491,7 +1074,6 @@ CHI_generic_strategic_withdrawal = {
         }
         value = 100
     }
-
     ai_strategy = {
         type = front_control
         state_trigger = {
@@ -499,19 +1081,18 @@ CHI_generic_strategic_withdrawal = {
             is_controlled_by = FROM.FROM
             any_neighbor_state = { controller = { has_war_with = FROM.FROM } }
         }
-        priority = 40000
+        priority = 55
         ordertype = front
         execution_type = careful
         manual_attack = yes
     }
 }
 
-CHI_generic_target_enemy_supply_hubs = { #强攻敌方相邻补给站
+#强攻敌方相邻补给站
+CHI_generic_target_enemy_supply_hubs = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -520,6 +1101,7 @@ CHI_generic_target_enemy_supply_hubs = { #强攻敌方相邻补给站
     }
     abort_when_not_enabled = yes
 
+    #敌方补给站驻军少于6个师时猛攻
     ai_strategy = {
         type = front_control
         state_trigger = {
@@ -534,12 +1116,13 @@ CHI_generic_target_enemy_supply_hubs = { #强攻敌方相邻补给站
                 level > 0
             }
         }
-        priority = 32000
+        priority = 50
         ordertype = front
         execution_type = rush
         execute_order = yes
         manual_attack = yes
     }
+    #敌方补给站驻军较多时均衡进攻
     ai_strategy = {
         type = front_control
         state_trigger = {
@@ -554,13 +1137,12 @@ CHI_generic_target_enemy_supply_hubs = { #强攻敌方相邻补给站
                 level > 0
             }
         }
-        priority = 15000
+        priority = 35
         ordertype = front
         execution_type = balanced
         execute_order = yes
         manual_attack = yes
     }
-
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
@@ -576,12 +1158,11 @@ CHI_generic_target_enemy_supply_hubs = { #强攻敌方相邻补给站
     }
 }
 
-CHI_generic_protect_own_supply_lines = { #死守己方补给站
+#死守己方前线补给站
+CHI_generic_protect_own_supply_lines = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -602,7 +1183,7 @@ CHI_generic_protect_own_supply_lines = { #死守己方补给站
                 controller = { has_war_with = FROM.FROM }
             }
         }
-        priority = 16000
+        priority = 30
         ordertype = front
         execution_type = careful
         manual_attack = yes
@@ -624,12 +1205,11 @@ CHI_generic_protect_own_supply_lines = { #死守己方补给站
     }
 }
 
-CHI_generic_avoid_unsupplied_wasteland = { #不待纯烂地
+#避开低基建荒地
+CHI_generic_avoid_unsupplied_wasteland = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -643,68 +1223,26 @@ CHI_generic_avoid_unsupplied_wasteland = { #不待纯烂地
             is_controlled_by = FROM.FROM
             NOT = { is_capital = yes }
             NOT = { is_core_of = FROM.FROM }
-            NOT = {
-                any_province_building_level = {
-                    province = { all_provinces = yes }
-                    building = supply_node
-                    level > 0
-                }
-            }
-            NOT = {
-                any_province_building_level = {
-                    province = { all_provinces = yes }
-                    building = naval_base
-                    level > 0
-                }
-            }
-            NOT = {
-                any_neighbor_state = {
-                    controller = {
-                        has_war_with = FROM.FROM
-                        divisions_in_state = { state = PREV size < 3 }
-                    }
-                }
-            }
+            is_coastal = no
+            infrastructure < 3
+            check_variable = { state_strategic_value < 5 }
         }
         priority = 10
         ordertype = front
         execution_type = careful
     }
-
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
             is_controlled_by = FROM.FROM
             NOT = { is_capital = yes }
             NOT = { is_core_of = FROM.FROM }
-            NOT = {
-                any_province_building_level = {
-                    province = { all_provinces = yes }
-                    building = supply_node
-                    level > 0
-                }
-            }
-            NOT = {
-                any_province_building_level = {
-                    province = { all_provinces = yes }
-                    building = naval_base
-                    level > 0
-                }
-            }
-            NOT = {
-                any_neighbor_state = {
-                    controller = { has_war_with = FROM.FROM }
-                    any_province_building_level = {
-                        province = { all_provinces = yes }
-                        building = supply_node
-                        level > 0
-                    }
-                }
-            }
+            is_coastal = no
+            infrastructure < 3
+            check_variable = { state_strategic_value < 5 }
         }
         value = -20
     }
-
     ai_strategy = {
         type = front_unit_request
         state_trigger = {
@@ -719,9 +1257,7 @@ CHI_generic_avoid_unsupplied_wasteland = { #不待纯烂地
 CHI_generic_frontline_opportunism = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -729,7 +1265,7 @@ CHI_generic_frontline_opportunism = {
     }
     abort_when_not_enabled = yes
 
-    #紧邻前线的0师空地
+    #紧邻前线的0师空地直接派兵抢占
     ai_strategy = {
         type = front_control
         state_trigger = {
@@ -739,13 +1275,12 @@ CHI_generic_frontline_opportunism = {
             }
             any_neighbor_state = { is_controlled_by = FROM.FROM }
         }
-        priority = 65000
+        priority = 60
         ordertype = front
         execution_type = rush_weak
         execute_order = yes
         manual_attack = yes
     }
-
     #优先抢占相邻沿海省份
     ai_strategy = {
         type = front_control
@@ -755,14 +1290,13 @@ CHI_generic_frontline_opportunism = {
             any_neighbor_state = { is_controlled_by = FROM.FROM }
         }
         ratio = 0.15
-        priority = 14000
+        priority = 40
         ordertype = front
         execution_type = rush
         execute_order = yes
         manual_attack = yes
     }
-
-    #敌方相邻前线州少于3个师时局部突破
+    #薄弱点局部突破
     ai_strategy = {
         type = front_control
         state_trigger = {
@@ -773,7 +1307,7 @@ CHI_generic_frontline_opportunism = {
             any_neighbor_state = { is_controlled_by = FROM.FROM }
         }
         ratio = 0.4
-        priority = 18000
+        priority = 45
         ordertype = front
         execution_type = rush
         execute_order = yes
@@ -781,13 +1315,11 @@ CHI_generic_frontline_opportunism = {
     }
 }
 
-
-CHI_generic_push_enemy_capital = { #兵临城下
+#强攻敌首都
+CHI_generic_push_enemy_capital = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -804,7 +1336,7 @@ CHI_generic_push_enemy_capital = { #兵临城下
             is_capital = yes
             any_neighbor_state = { is_controlled_by = FROM.FROM }
         }
-        priority = 55000
+        priority = 60
         ordertype = front
         execution_type = rush
         execute_order = yes
@@ -829,12 +1361,11 @@ CHI_generic_push_enemy_capital = { #兵临城下
     }
 }
 
-CHI_generic_victory_phase1_crack = { 
+#胜势一阶段拔补给点
+CHI_generic_victory_phase1_crack = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -861,7 +1392,7 @@ CHI_generic_victory_phase1_crack = {
             }
             any_neighbor_state = { is_controlled_by = FROM.FROM }
         }
-        priority = 26000
+        priority = 45
         ordertype = front
         execution_type = rush
         execute_order = yes
@@ -873,12 +1404,11 @@ CHI_generic_victory_phase1_crack = {
     }
 }
 
-CHI_generic_victory_phase2_exploit = { 
+#胜势二阶段扩大战果
+CHI_generic_victory_phase2_exploit = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -904,7 +1434,7 @@ CHI_generic_victory_phase2_exploit = {
             is_capital = yes
             any_neighbor_state = { is_controlled_by = FROM.FROM }
         }
-        priority = 45000
+        priority = 55
         ordertype = front
         execution_type = rush
         execute_order = yes
@@ -918,7 +1448,7 @@ CHI_generic_victory_phase2_exploit = {
                 surrender_progress > 0.20
             }
         }
-        priority = 30000
+        priority = 45
         ordertype = front
         execution_type = rush_weak
         execute_order = yes
@@ -930,12 +1460,11 @@ CHI_generic_victory_phase2_exploit = {
     }
 }
 
+#胜势三阶段追击歼灭
 CHI_generic_victory_phase3_annihilate = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -953,7 +1482,7 @@ CHI_generic_victory_phase3_annihilate = {
                 surrender_progress > 0.45
             }
         }
-        priority = 60000
+        priority = 65
         ratio = 0.85
         ordertype = front
         execution_type = rush_weak
@@ -966,13 +1495,11 @@ CHI_generic_victory_phase3_annihilate = {
     }
 }
 
-#集中突破倾向
+#集中兵力突破
 CHI_generic_concentrate_troops = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -987,13 +1514,11 @@ CHI_generic_concentrate_troops = {
     }
 }
 
-#跨海登陆
-CHI_generic_smart_naval_invasions = { 
+#跨海登陆优化
+CHI_generic_smart_naval_invasions = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
@@ -1001,7 +1526,7 @@ CHI_generic_smart_naval_invasions = {
     }
     abort_when_not_enabled = yes
 
-    #拒绝登陆既没有补给站、也没有港口的
+    #避开无港荒地登陆
     ai_strategy = {
         type = invasion_unit_request
         state_trigger = {
@@ -1022,7 +1547,7 @@ CHI_generic_smart_naval_invasions = {
         }
         value = -30
     }
-    #优先登陆有港口或有补给站的沿海州
+    #优先登陆港口州
     ai_strategy = {
         type = invasion_unit_request
         state_trigger = {
@@ -1045,202 +1570,270 @@ CHI_generic_smart_naval_invasions = {
     }
 }
 
-
-CHI_generic_infantry_equipment_emergency = { #缺枪时全力搓步枪
+#对日作战策略
+CHI_has_war_with_JAP = {
     allowed = {
         OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
+            is_chinese_country = yes
         }
     }
     enable = {
-        has_equipment = { infantry_equipment < 5000 }
-        num_of_military_factories > 10
+        has_war_with = JAP
     }
     abort_when_not_enabled = yes
 
     ai_strategy = {
-        type = equipment_production_factor
-        id = infantry
+        type = antagonize
+        id = "JAP"
         value = 200
     }
     ai_strategy = {
-        type = equipment_production_min_factories
-        id = infantry
-        value = 8
+        type = front_unit_request
+        tag = JAP
+        value = 200
+    }
+    ai_strategy = {
+        type = front_armor_score
+        id = JAP
+        value = 100
+    }
+    ai_strategy = {
+        type = front_control
+        tag = JAP
+        ratio = 0.5
+        priority = 500
+        ordertype = front
+        execution_type = careful
+        manual_attack = yes
     }
 }
 
-CHI_generic_support_and_artillery_production = { #步枪够了之后补支援装备与火炮
+#CHI对PRC作战策略
+CHI_has_war_with_PRC = {
     allowed = {
-        OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
-        }
+        tag = CHI
     }
     enable = {
-        has_equipment = { infantry_equipment > 2000 }
-        OR = {
-            has_equipment = { support_equipment < 500 }
-            has_equipment = { artillery_equipment < 300 }
-        }
-        num_of_military_factories > 20
+        has_war_with = PRC
     }
     abort_when_not_enabled = yes
 
     ai_strategy = {
-        type = equipment_production_factor
-        id = support
-        value = 120
+        type = antagonize
+        id = "PRC"
+        value = 200
     }
     ai_strategy = {
-        type = equipment_production_min_factories
-        id = support
-        value = 3
-    }
-    ai_strategy = {
-        type = equipment_production_factor
-        id = artillery
-        value = 120
-    }
-    ai_strategy = {
-        type = equipment_production_min_factories
-        id = artillery
-        value = 4
-    }
-}
-
-CHI_generic_logistics_trains = { # 缺火车时单独强制产火车
-    allowed = {
-        OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
-        }
-    }
-    enable = {
-        num_of_military_factories > 20
-        has_equipment = { train_equipment < 40 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = {
-        type = equipment_production_min_factories
-        id = train
-        value = 3
-    }
-}
-
-CHI_generic_logistics_trucks = { #缺卡车时单独强制产卡车
-    allowed = {
-        OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
-        }
-    }
-    enable = {
-        num_of_military_factories > 25
-        has_equipment = { motorized_equipment < 500 }
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = {
-        type = equipment_production_min_factories
-        id = motorized
-        value = 3
-    }
-}
-
-#中后期空军生产
-CHI_generic_wartime_air_superiority = {
-    allowed = {
-        OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
-        }
-    }
-    enable = {
-        num_of_military_factories > 45
-        has_tech = basic_small_airframe
-    }
-    abort_when_not_enabled = yes
-
-    ai_strategy = {
-        type = unit_ratio
-        id = fighter
-        value = 40
-    }
-    ai_strategy = {
-        type = unit_ratio
-        id = cas
-        value = 20
-    }
-    ai_strategy = {
-        type = equipment_production_factor
-        id = fighter
-        value = 120
-    }
-    ai_strategy = {
-        type = equipment_production_min_factories
-        id = fighter
-        value = 8
-    }
-    ai_strategy = {
-        type = equipment_production_factor
-        id = cas
+        type = front_unit_request
+        tag = PRC
         value = 80
     }
     ai_strategy = {
-        type = equipment_production_min_factories
-        id = cas
-        value = 5
-    }
-    ai_strategy = {
-        type = air_factory_balance
-        value = 15
+        type = front_control
+        tag = PRC
+        ratio = 0.6
+        priority = 500
+        ordertype = front
+        execution_type = balanced
+        execute_order = yes
     }
 }
 
-CHI_generic_wartime_market_lock = { #战时禁止向国际市场乱卖急需军火
+#对ROC作战策略
+CHI_has_war_with_ROC = {
     allowed = {
-        OR = {
-            original_tag = CHI
-            original_tag = PRC
-            original_tag = ROC
-        }
+        tag = CHI
     }
     enable = {
-        has_war = yes
+        has_war_with = ROC
     }
     abort_when_not_enabled = yes
 
     ai_strategy = {
-        type = equipment_market_for_sale_threshold
-        id = infantry
-        value = 50000
-    }
-    ai_strategy = {
-        type = equipment_market_for_sale_threshold
-        id = support
-        value = 5000
-    }
-    ai_strategy = {
-        type = equipment_market_for_sale_threshold
-        id = artillery
-        value = 3000
-    }
-    ai_strategy = {
-        type = equipment_market_for_sale_threshold
-        id = motorized
-        value = 2000
-    }
-    ai_strategy = {
-        type = equipment_market_for_sale_threshold
-        id = train
+        type = antagonize
+        id = "ROC"
         value = 200
+    }
+    ai_strategy = {
+        type = front_unit_request
+        tag = ROC
+        value = 80
+    }
+    ai_strategy = {
+        type = force_defend_ally_borders
+        id = "WUH"
+        value = 100
+    }
+    ai_strategy = {
+        type = force_defend_ally_borders
+        id = "FUJ"
+        value = 100
+    }
+    ai_strategy = {
+        type = force_defend_ally_borders
+        id = "JSZ"
+        value = 100
+    }
+    ai_strategy = {
+        type = front_armor_score
+        id = ROC
+        value = 100
+    }
+    ai_strategy = {
+        type = front_control
+        tag = ROC
+        ratio = 0.6
+        priority = 500
+        ordertype = front
+        execution_type = balanced
+        execute_order = yes
+    }
+}
+
+#CHI对晋系（SHX）速推策略
+CHI_has_war_with_SHX = {
+    allowed = {
+        tag = CHI
+    }
+    enable = {
+        has_war_with = SHX
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = front_unit_request
+        tag = SHX
+        value = 80
+    }
+    ai_strategy = {
+        type = front_control
+        tag = SHX
+        ratio = 0.8
+        priority = 500
+        ordertype = front
+        execution_type = rush
+        execute_order = yes
+    }
+}
+
+#CHI向WUH派遣志愿军
+CHI_support_WUH = {
+    allowed = {
+        original_tag = CHI
+    }
+    enable = {
+        WUH = {
+            exists = yes
+            is_subject = no
+            has_war_with = ROC
+        }
+        NOT = { has_war_with = WUH }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = send_volunteers_desire
+        id = "WUH"
+        value = 1000
+    }
+}
+
+#CHI向FUJ派遣志愿军
+CHI_support_FUJ = {
+    allowed = {
+        original_tag = CHI
+    }
+    enable = {
+        FUJ = {
+            exists = yes
+            is_subject = no
+            has_war_with = ROC
+        }
+        NOT = { has_war_with = FUJ }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = send_volunteers_desire
+        id = "FUJ"
+        value = 1000
+    }
+}
+
+#CHI向YUN派遣志愿军
+CHI_support_YUN = {
+    allowed = {
+        original_tag = CHI
+    }
+    enable = {
+        YUN = {
+            exists = yes
+            is_subject = no
+            has_war_with = PRC
+        }
+        NOT = { has_war_with = YUN }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = send_volunteers_desire
+        id = "YUN"
+        value = 1000
+    }
+}
+
+#法国向ROC派遣志愿军
+FRA_support_ROC = {
+    allowed = {
+        original_tag = FRA
+    }
+    enable = {
+        OR = {
+            has_government = democratic
+            has_government = neutrality
+        }
+        ROC = {
+            exists = yes
+            OR = {
+                has_government = democratic
+                has_government = neutrality
+            }
+        }
+        NOT = { has_war_with = ROC }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = send_volunteers_desire
+        id = "ROC"
+        value = 1000
+    }
+}
+
+#英国向ROC派遣志愿军
+ENG_support_ROC = {
+    allowed = {
+        original_tag = ENG
+    }
+    enable = {
+        OR = {
+            has_government = democratic
+            has_government = neutrality
+        }
+        ROC = {
+            exists = yes
+            OR = {
+                has_government = democratic
+                has_government = neutrality
+            }
+        }
+        NOT = { has_war_with = ROC }
+    }
+    abort_when_not_enabled = yes
+
+    ai_strategy = {
+        type = send_volunteers_desire
+        id = "ROC"
+        value = 1000
     }
 }

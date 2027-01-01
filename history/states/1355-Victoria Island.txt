@@ -5,10 +5,18 @@ state = {
 	state_category = zero
 
 	history = {
+		set_state_flag = NA_CAN_AREA
+		set_state_flag = NA_ENG_AREA
 		owner = CAN
 		add_core_of = CAN
 			buildings = {
 				infrastructure = 1
+				16853 = {
+					naval_base = 1
+				}
+				16865 = {
+					naval_base = 1
+				}
 		}
 
 		victory_points = { 16853 1 }

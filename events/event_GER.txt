@@ -4373,6 +4373,10 @@ add_namespace = germany_news
 				id = 17735
 				name = "新日耳曼妮娅"
 			}
+			set_victory_points = {
+				province = 17735
+				value = 30
+			}
 			1159 = { set_state_name = "新日耳曼妮娅" }
 			every_state = {
 				limit = {
@@ -5628,7 +5632,7 @@ add_namespace = demGermany_news
 			name = demGermany.007.b
 			effect_tooltip = {
 				GER = { COST_800_UBS_LOAD = yes }
-				UBS_SAVE_UP_800 = yes
+				# UBS_SAVE_UP_800 = yes   # 效果未定义（原本不生效），待补定义
 				every_owned_state = {
 					limit = {
 						is_core_of = GER
@@ -5776,7 +5780,7 @@ add_namespace = demGermany_news
 			name = demGermany.009.a
 			COST_800_UBS_LOAD = yes
 			FROM = {
-				UBS_SAVE_UP_800 = yes
+				# UBS_SAVE_UP_800 = yes   # 效果未定义（原本不生效），待补定义
 				every_owned_state = {
 					limit = {
 						is_core_of = GER
@@ -6657,15 +6661,29 @@ country_event = {
 		}
 	}
 	option = {
-		name = landmark_sun_yatsens_mausoleum
-		613 = {
-			add_building_construction = {
-				type = landmark_sun_yatsens_mausoleum
-				level = 1
-				instant_build = yes
-				province = 11913
+		name = landmark_palace_of_soviets
+			219 = {
+				if = {
+					limit = { infrastructure < 4 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				custom_effect_tooltip = landmark_palace_of_soviets_TT
 			}
-		}
+			hidden_effect = {
+				219 = {
+					add_building_construction = {
+						type = landmark_palace_of_soviets
+						level = 1
+						instant_build = yes
+						province = 6380
+					}
+				}
+			}
 	}
 	option = {
 		name = landmark_nanjing_presidential_palace

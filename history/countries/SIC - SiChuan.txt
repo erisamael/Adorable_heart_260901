@@ -1,4 +1,4 @@
-﻿capital = 650
+capital = 650
 oob = "SIC_1936"
 set_technology = {
 	tech_irregular_cavalry = 1

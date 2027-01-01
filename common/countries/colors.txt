@@ -98,7 +98,7 @@ HUN = {
     color_ui = rgb { 255 164 127 }
 }
 AFG = {
-    color = rgb { 64 160 167 }
+    color = rgb { 170 149 255 }
     color_ui = rgb { 83 208 217 }
 }
 ARG = {
@@ -1342,4 +1342,8 @@ SHN = {
 ATA = {
     color = rgb { 242 234 234 }
     color_ui = rgb { 242 234 234 }
+}
+PAP = {
+	color = rgb { 255 255 183 }
+	color_ui = rgb { 255 255 183 }
 }

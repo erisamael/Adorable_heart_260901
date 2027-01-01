@@ -286,6 +286,10 @@ spriteType = {
 		texturefile = "gfx/event_pictures/PA1/PA1_revolution_list.93.png"
 	}
 	spriteType = { 
+		name = "PA1_revolution_list.94"
+		texturefile = "gfx/event_pictures/PA1/PA1_revolution_list.94.png"
+	}
+	spriteType = { 
 		name = "GFX_PA1_Side_Picture"
 		texturefile = "gfx/welcome/Side_Picture/PA1_Side_Picture.png"
 	}
@@ -768,6 +772,12 @@ spriteType = {
 	spriteType = { 
 		name = "GFX_Dantalian_bg"
 		texturefile = "gfx/interface/ideas/PA1/Dantalian_bg.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	spriteType = { 
+		name = "GFX_introduce_PA1_bg"
+		texturefile = "gfx/interface/ideas/PA1/GFX_introduce_PA1_bg.png"
 		legacy_lazy_load = no
 		transparencecheck = yes
 	}

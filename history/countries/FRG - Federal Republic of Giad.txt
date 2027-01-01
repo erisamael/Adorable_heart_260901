@@ -1,4 +1,4 @@
-﻿capital = 382
+capital = 382
 oob = "FRG_1936"
 set_naval_oob = "FRG_1936_naval_mtg"
 set_technology = {
@@ -499,3 +499,4 @@ if = {
 	}
 	set_air_oob = "FRG_1936_air"
 }
+set_variable = { another_country_leader_group = 5 }

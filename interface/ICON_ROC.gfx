@@ -109,6 +109,484 @@ spriteTypes = {
 		name = "GFX_idea_ROC_Tangtang_and_gold"
 		textureFile = "gfx/interface/ideas/ROC/idea_ROC_Tang_rob_rich.dds"
 	}
+	# === ROC 民族精神 & 动态修正拼接图标 ===
+	spriteType = {
+		name = "GFX_idea_ROC_dm_economic_miracle"
+		textureFile = "gfx/interface/ideas/ROC/ROC_dm_economic_miracle.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_dm_great_depression"
+		textureFile = "gfx/interface/ideas/ROC/ROC_dm_great_depression.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_dm_pcc"
+		textureFile = "gfx/interface/ideas/ROC/ROC_dm_pcc.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_dm_social_reform"
+		textureFile = "gfx/interface/ideas/ROC/ROC_dm_social_reform.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_against_westernization"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_against_westernization.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_air_defensive"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_air_defensive.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_air_offensive"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_air_offensive.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_appease_work"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_appease_work.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_army_discipline"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_army_discipline.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_back_to_world"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_back_to_world.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_balance_of_rights"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_balance_of_rights.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_beifa"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_beifa.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_beifa_regret"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_beifa_regret.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_bloated_admin"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_bloated_admin.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_blue_shirts"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_blue_shirts.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_ccbase_civil_service"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_ccbase_civil_service.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_ccbase_mil_civ"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_ccbase_mil_civ.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_ccbase_rural_police"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_ccbase_rural_police.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_chinese_soviet_dream"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_chinese_soviet_dream.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_cholera"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_cholera.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_civil_code"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_civil_code.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_civil_rights_act"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_civil_rights_act.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_comm_sanmin_youth"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_comm_sanmin_youth.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_connect_liangguang"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_connect_liangguang.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_constitutional_era"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_constitutional_era.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_control_consortium"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_control_consortium.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_cultural_renaissance"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_cultural_renaissance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_dem_propaganda"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_dem_propaganda.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_democratic_ideals"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_democratic_ideals.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_equality_diplomacy"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_equality_diplomacy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_export_labor"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_export_labor.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_factional_strife"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_factional_strife.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_family_morality"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_family_morality.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_freedom_island"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_freedom_island.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_guangxi_offensive"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_guangxi_offensive.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_honest_service"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_honest_service.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_hundred_workshops"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_hundred_workshops.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_illiterate_pop"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_illiterate_pop.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_integrate_ccp"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_integrate_ccp.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_integrated_command"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_integrated_command.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_jgr_controlled_econ"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_jgr_controlled_econ.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_jgr_great_harmony"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_jgr_great_harmony.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_jgr_land_buyout"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_jgr_land_buyout.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_jgr_one_heart_one_soul"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_jgr_one_heart_one_soul.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_jgr_party_state"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_jgr_party_state.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_jgr_tutelage_state"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_jgr_tutelage_state.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_knife_dip"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_knife_dip.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_knife_of_sanmin"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_knife_of_sanmin.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_labor_legislation"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_labor_legislation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_land_redemption"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_land_redemption.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_landreform_bond"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_landreform_bond.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_laogai"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_laogai.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_liberal_ideals"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_liberal_ideals.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_livelihood_practice"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_livelihood_practice.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_local_autonomy"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_local_autonomy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_lofty_ambition"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_lofty_ambition.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_many_bandit"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_many_bandit.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_mass_engagement"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_mass_engagement.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_military_government"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_military_government.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_minsheng_insurance"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_minsheng_insurance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_monopoly_business"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_monopoly_business.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_monopoly_right"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_monopoly_right.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_multiparty"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_multiparty.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_new_life"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_new_life.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_new_sanmin"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_new_sanmin.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_new_sanmin_const"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_new_sanmin_const.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_new_service_system"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_new_service_system.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_nra_corrupt"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_nra_corrupt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_nra_insurance"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_nra_insurance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_officer_purged"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_officer_purged.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_party_discipline"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_party_discipline.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_patriotic_citizen"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_patriotic_citizen.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_peace_wansui"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_peace_wansui.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_popular_resistance"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_popular_resistance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_proletariat_vanguard"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_proletariat_vanguard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_public_support"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_public_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_regulated_capitalist"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_regulated_capitalist.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_rev_army_reorg"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_rev_army_reorg.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_revitalize_industry"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_revitalize_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_ruguan"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_ruguan.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_safeguard_rights"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_safeguard_rights.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_second_beifa"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_second_beifa.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_sino_soviet_culture"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_sino_soviet_culture.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_sino_soviet_friendship"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_sino_soviet_friendship.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_sino_soviet_trade"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_sino_soviet_trade.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_soviet_country"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_soviet_country.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_soviet_republic"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_soviet_republic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_soviet_workers"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_soviet_workers.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_state_labor_insurance"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_state_labor_insurance.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_support_vietnam"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_support_vietnam.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_sword_of_heaven"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_sword_of_heaven.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_tariff_preference"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_tariff_preference.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_trade_boom"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_trade_boom.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_trade_reciprocity"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_trade_reciprocity.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_uneven_military"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_uneven_military.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_unified_south"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_unified_south.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_united_conscription"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_united_conscription.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_united_ic"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_united_ic.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_united_tech"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_united_tech.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_vigorously_economy"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_vigorously_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_wakeup_peoples"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_wakeup_peoples.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_whampoa_academy"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_whampoa_academy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_women_half_sky"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_women_half_sky.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_workers_peasants"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_workers_peasants.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_world_for_all"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_world_for_all.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ROC_idea_youth_cadre_school"
+		textureFile = "gfx/interface/ideas/ROC/ROC_idea_youth_cadre_school.dds"
+	}
+	# === ROC 州级动态修正图标 ===
+	spriteType = {
+		name = "GFX_ROC_agri_coops_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_agri_coops_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_combine_state_industry_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_combine_state_industry_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_combine_state_resources_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_combine_state_resources_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_ic_base_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_ic_base_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_lanzhou_oil_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_lanzhou_oil_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_local_autonomy_1_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_local_autonomy_1_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_local_autonomy_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_local_autonomy_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_new_health_system_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_new_health_system_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_province_plan_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_province_plan_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_resources_road_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_resources_road_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_urbanization_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_urbanization_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_yangtze_bridge_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_yangtze_bridge_state_modifier.dds"
+	}
+	spriteType = {
+		name = "GFX_ROC_yangtze_goutong_state_modifier"
+		textureFile = "gfx/interface/state_modifiers/ROC_yangtze_goutong_state_modifier.dds"
+	}
 #头像
 	spriteType = {
 		name = "GFX_ROC_Provisional_Senate"
@@ -125,7 +603,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ROC_Chiang_Kaishek"
 		texturefile = "gfx/leaders/ROC/ROC_Chiang_Kaishek.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
@@ -155,7 +632,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ROC_Chen2"
 		texturefile = "gfx/leaders/ROC/ROC_Chen2.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
@@ -233,19 +709,16 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ROC_KMT_flag"
 		texturefile = "gfx/leaders/ROC/ROC_KMT_flag.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_YAN_flag"
 		texturefile = "gfx/leaders/ROC/ROC_YAN_flag.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_Xigua_idea"
 		texturefile = "gfx/leaders/TRB/Portrait_Train_Xigua.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
@@ -276,28 +749,24 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ROC_ZhanWeiFu"
 		texturefile = "gfx/leaders/ROC/ROC_ZhanWeiFu.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Shen_Zui"
 		texturefile = "gfx/leaders/ROC/ROC_Shen_Zui.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Wang_Tianmu"
 		texturefile = "gfx/leaders/ROC/ROC_Wang_Tianmu.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Chen_Gongshu"
 		texturefile = "gfx/leaders/ROC/ROC_Chen_Gongshu.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
@@ -311,73 +780,62 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ROC_zhou_enlai_idea"
 		texturefile = "gfx/leaders/PRC/PRC_zhou_enlai.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Lidesheng_idea"
 		texturefile = "gfx/leaders/PRC/PRC_Lidesheng_01.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Shu_idea"
 		texturefile = "gfx/leaders/PRC/PRC_Shu.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Chiyoda_Momo_idea"
 		texturefile = "gfx/leaders/PRC/PRC_Chiyoda_Momo.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Chen_Yun_idea"
 		texturefile = "gfx/leaders/PRC/PRC_Chen_yun.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Yoshida_Yuko_idea"
 		texturefile = "gfx/leaders/PRC/PRC_Yoshida_Yuko.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
 	spriteType = {
 		name = "GFX_ROC_Wang"
 		texturefile = "gfx/leaders/ROC/ROC_Wang.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_GFX_ROC_Wang_shadow"
 		texturefile = "gfx/leaders/ROC/ROC_Wang_shadow.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_Yu"
 		texturefile = "gfx/leaders/ROC/ROC_Yu.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_Yu_shadow"
 		texturefile = "gfx/leaders/ROC/ROC_Yu_shadow.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_Question_mark"
 		texturefile = "gfx/leaders/ROC/ROC_Question_mark.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 
@@ -438,6 +896,12 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_ROC_policy_button"
 		texturefile = "gfx/interface/gui/ROC/ROC_policy_button.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_policy_alert_badge"
+		texturefile = "gfx/interface/gui/ROC/ROC_policy_alert_badge.dds"
+		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
@@ -599,19 +1063,16 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_cloud_cutscene_bg"
 		texturefile = "gfx/interface/gui/ROC/cloud_cutscene_bg.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_spnode_shop_bg1"
 		texturefile = "gfx/interface/gui/ROC/ROC_spnode_shop_bg1.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
 		name = "GFX_ROC_spnode_shop_bg2"
 		texturefile = "gfx/interface/gui/ROC/ROC_spnode_shop_bg2.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	spriteType = {
@@ -1159,13 +1620,11 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_ROC_spnode_shop_good_bg"
 		texturefile = "gfx/interface/gui/ROC/ROC_spnode_shop_good_bg.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	SpriteType = {
 		name = "GFX_ROC_sp_shop_good_bg"
 		texturefile = "gfx/interface/gui/ROC/ROC_sp_shop_good_bg.dds"
-		legacy_lazy_load = no
 		transparencecheck = yes
 	}
 	SpriteType = {
@@ -1726,6 +2185,715 @@ spriteTypes = {
 		play_on_show = yes
 		alwaystransparent = yes
 		effectFile = "gfx/FX/slide_down_20px.shader"
+	}
+	#蒋巾帼右线：新生活社会改造总览
+	spriteType = {
+		name = "GFX_ROC_social_reform_bg"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_social_reform_bg.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_social_reform_card_bg"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_social_reform_card_bg.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_sector_rural"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_sector_rural.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_sector_youth"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_sector_youth.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_sector_business"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_sector_business.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_sector_military"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_sector_military.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_social_reform_open_btn"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_social_reform_open_btn.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_reform_btn_soft"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_reform_btn_soft.dds"
+		noOfFrames = 2
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_reform_btn_hard"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_reform_btn_hard.dds"
+		noOfFrames = 2
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_reform_bar_bg"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_reform_bar_bg.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_reform_bar_frame"
+		texturefile = "gfx/interface/gui/ROC/social_reform/ROC_reform_bar_frame.dds"
+		transparencecheck = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_reform_bar_disease_pb"
+		textureFile1 = "gfx/interface/gui/ROC/social_reform/ROC_reform_bar_disease.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 338 y = 16 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_reform_bar_progress_pb"
+		textureFile1 = "gfx/interface/gui/ROC/social_reform/ROC_reform_bar_progress.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 338 y = 16 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	#黄埔线：训政中枢办公桌
+	spriteType = {
+		name = "GFX_ROC_whampoa_open_btn"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_open_btn.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_window_bg"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_window_bg.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_titlebar_hu"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_titlebar_hu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_titlebar_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_titlebar_tang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_titlebar_hos"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_titlebar_hos.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_stage_hu"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_stage_hu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_stage_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_stage_tang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_stage_hos"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_stage_hos.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_center_hu"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_center_hu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_center_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_center_tang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_center_hos"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_center_hos.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_ring_hu"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_ring_hu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_ring_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_ring_tang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_ring_hos"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_ring_hos.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_ribbon_hu"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_ribbon_hu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_ribbon_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_ribbon_tang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_ribbon_hos"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_ribbon_hos.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_deputy_frame"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_deputy_frame.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_cg_frame"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_cg_frame.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_bar_bg"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_bg.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_bar_frame"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_frame.dds"
+		transparencecheck = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_bar_blue_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_blue.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 356 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_bar_gold_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_gold.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 356 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_bar_amber_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_amber.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 356 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_bar_jade_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_jade.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 356 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_bar_crimson_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_crimson.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 356 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_bar_slate_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bar_slate.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 356 y = 14 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_btn_hu"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_btn_hu.dds"
+		noOfFrames = 2
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_btn_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_btn_tang.dds"
+		noOfFrames = 2
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_btn_hos"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_btn_hos.dds"
+		noOfFrames = 2
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_bottom_wings_bg"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_bottom_wings_bg.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_node_slot"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_node_slot.dds"
+		noOfFrames = 3
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_ROC_whampoa_btn_cd_bg"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_btn_cd_bg.dds"
+		transparencecheck = yes
+	}
+	progressbartype = {
+		name = "GFX_ROC_whampoa_btn_cd_pb"
+		textureFile1 = "gfx/interface/gui/ROC/whampoa_tutelage/ROC_whampoa_btn_cd_fill.dds"
+		textureFile2 = "gfx/interface/absolute_nothing.dds"
+		size = { x = 176 y = 5 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+	}
+	spriteType = {
+		name = "GFX_inner_circle_leader_Tang_tang"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/inner_circle_leader_Tang_tang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_inner_circle_leader_Hu_Zongnan"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/inner_circle_leader_Hu_Zongnan.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_inner_circle_leader_Herrscher_of_Sentience"
+		texturefile = "gfx/interface/gui/ROC/whampoa_tutelage/inner_circle_leader_Herrscher_of_Sentience.dds"
+		transparencecheck = yes
+	}
+
+#九鼎青天仪（纯装饰尊享GUI）
+	spriteType = {
+		name = "GFX_ROC_ca_pendant_bg"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/pendant_base_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_pendant_aura"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/pendant_aura.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_pendant_ring"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/pendant_ring_outer.dds"
+		effectFile = "gfx/FX/roc_ring_cw_fast.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_pendant_btn"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/pendant_btn_core.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_pendant_sky_btn"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/pendant_sky_btn.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_frame_master"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/temple_frame_master.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_wing_left_bg"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/wing_panel_left_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_wing_right_bg"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/wing_panel_right_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_plaque_bg"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/plaque_scroll_bg.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_theme_0_roc"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/theme_aura_0_roc.dds"
+		effectFile = "gfx/FX/roc_celestial_backdrop.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_theme_1_whampoa"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/theme_aura_1_whampoa.dds"
+		effectFile = "gfx/FX/roc_celestial_backdrop.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_theme_2_rckmt"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/theme_aura_2_rckmt.dds"
+		effectFile = "gfx/FX/roc_celestial_backdrop.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_theme_3_const"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/theme_aura_3_const.dds"
+		effectFile = "gfx/FX/roc_celestial_backdrop.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_theme_4_chixiao"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/theme_aura_4_chixiao.dds"
+		effectFile = "gfx/FX/roc_celestial_backdrop.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_ember_drift"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/celestial_ember_noise.dds"
+		effectFile = "gfx/FX/roc_gold_ember_drift.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_ring_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/ring_1_zodiac.dds"
+		effectFile = "gfx/FX/roc_ring_cw_slow.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_ring_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/ring_2_constellation.dds"
+		effectFile = "gfx/FX/roc_ring_ccw_mid.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_ring_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/ring_3_gear_mandate.dds"
+		effectFile = "gfx/FX/roc_ring_cw_fast.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_ring_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/ring_4_white_sun.dds"
+		effectFile = "gfx/FX/roc_ring_ccw_sun.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_core_0_roc"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/core_0_roc.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_core_1_whampoa"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/core_1_whampoa.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_core_2_rckmt"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/core_2_rckmt.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_core_3_const"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/core_3_const.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_core_4_chixiao"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/core_4_chixiao.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_ROC_ca_seal_shockwave"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/seal_shockwave_strip.dds"
+		noOfFrames = 2
+		animation_rate_fps = 1
+		looping = yes
+		pause_on_loop = 3600
+		play_on_show = yes
+		alwaystransparent = yes
+		legacy_lazy_load = no
+		effectFile = "gfx/FX/roc_seal_shockwave.shader"
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_seal_btn"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/seal_trigger_btn.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_stab_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_stab_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_stab_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_stab_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_stab_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_stab_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_stab_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_stab_4.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_stab_5"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_stab_5.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_ws_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_ws_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_ws_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_ws_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_ws_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_ws_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_ws_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_ws_4.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_ws_5"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_ws_5.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_pp_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_pp_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_pp_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_pp_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_pp_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_pp_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_pp_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_pp_4.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_pp_5"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_pp_5.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_land_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_land_1.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_land_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_land_2.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_land_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_land_3.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_land_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_land_4.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_gauge_land_5"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/gauge_land_5.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_pedestal"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_pedestal.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_halo"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_selected_halo.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_1_sun.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_2_sword.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_3_seal.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_4_observatory.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_5"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_5_bell.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_6"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_6_shield.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_7"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_7_tripod.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_relic_8"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/relic_8_chixiao.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_mode_sync"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_mode_sync.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_mode_0"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_mode_t0.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_mode_1"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_mode_t1.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_mode_2"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_mode_t2.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_mode_3"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_mode_t3.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_mode_4"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_mode_t4.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_strike"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_action_strike.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_sky"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_action_sky.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_close_bar"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_action_close.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_btn_close"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/btn_close_jade.dds"
+		effectFile = "gfx/FX/roc_imperial_tactile.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_corner_tl"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/screen_corner_tl.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_corner_tr"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/screen_corner_tr.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_corner_bl"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/screen_corner_bl.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ROC_ca_corner_br"
+		texturefile = "gfx/interface/gui/ROC/celestial_armillary/screen_corner_br.dds"
+		effectFile = "gfx/FX/roc_pendant_orb.shader"
+		alwaystransparent = yes
+		legacy_lazy_load = no
 	}
 
 
@@ -5726,9 +6894,2725 @@ spriteType = {
 		}
 		legacy_lazy_load = no
 	}
+	spriteType = {
+		name = "ROC_focus_provincial_plan"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_provincial_plan.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_provincial_plan_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_provincial_plan.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_provincial_plan.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_provincial_plan.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_land_policy"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_land_policy.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_land_policy_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_land_policy.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_land_policy.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_land_policy.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_25_rent_reduction"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_25_rent_reduction.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_25_rent_reduction_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_25_rent_reduction.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_25_rent_reduction.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_25_rent_reduction.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_form_pa"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_pa.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_form_pa_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_pa.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_pa.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_pa.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_build_agri_coops"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_agri_coops.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_build_agri_coops_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_agri_coops.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_agri_coops.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_agri_coops.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_found_peasant_school"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_found_peasant_school.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_found_peasant_school_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_found_peasant_school.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_found_peasant_school.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_found_peasant_school.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_cadres_to_countryside"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_cadres_to_countryside.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_cadres_to_countryside_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_cadres_to_countryside.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_cadres_to_countryside.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_cadres_to_countryside.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_boost_cooperation"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_boost_cooperation.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_boost_cooperation_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_boost_cooperation.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_boost_cooperation.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_boost_cooperation.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_spread_cash_crops"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_spread_cash_crops.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_spread_cash_crops_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_spread_cash_crops.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_spread_cash_crops.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_spread_cash_crops.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_organize_gentry"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_organize_gentry.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_organize_gentry_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_organize_gentry.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_organize_gentry.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_organize_gentry.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_subsidize_rubber"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_subsidize_rubber.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_subsidize_rubber_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_subsidize_rubber.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_subsidize_rubber.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_subsidize_rubber.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_free_rent"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_free_rent.dds"
+	}
+	spriteType = {
+		name = "ROC_focus_free_rent_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_free_rent.dds"			
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_free_rent.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = -90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_free_rent.dds"			
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds" 	# <- the animated file
+			animationrotation = 90.0		# -90 clockwise 90 counterclockwise(by default)
+			animationlooping = no			# yes or no ;)
+			animationtime = 0.75				# in seconds
+			animationdelay = 0			# in seconds
+			animationblendmode = "add"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+		}
+		legacy_lazy_load = no
+	}
 #MIO
 	spriteType = {
 		name = "GFX_idea_ROC_Canton_railway"
 		textureFile = "gfx/interface/ideas/CHINA_company/Canton_railway.png"
+	}
+
+###ROC 国策图标导入###
+#中华民国海军
+	spriteType = {
+		name = "GFX_goal_ROC_republic_of_china_navy"
+		texturefile = "gfx/interface/goals/ROC/ROC_republic_of_china_navy.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_republic_of_china_navy_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_republic_of_china_navy.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_republic_of_china_navy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_republic_of_china_navy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#义务准军事训练
+	spriteType = {
+		name = "GFX_goal_ROC_paramilitary_training"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_paramilitary_training.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_paramilitary_training_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_paramilitary_training.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_paramilitary_training.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_paramilitary_training.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#制敌
+	spriteType = {
+		name = "GFX_goal_ROC_dominate_the_enemy"
+		texturefile = "gfx/interface/goals/ROC/ROC_dominate_the_enemy.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_dominate_the_enemy_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_dominate_the_enemy.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_dominate_the_enemy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_dominate_the_enemy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#动员农民武装
+	spriteType = {
+		name = "GFX_goal_ROC_mobilize_peasant_militia"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_mobilize_peasant_militia.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_mobilize_peasant_militia_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_mobilize_peasant_militia.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_mobilize_peasant_militia.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_mobilize_peasant_militia.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#协同推进
+	spriteType = {
+		name = "GFX_goal_ROC_concerted_push"
+		texturefile = "gfx/interface/goals/ROC/ROC_concerted_push.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_concerted_push_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_concerted_push.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_concerted_push.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_concerted_push.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发动武装工人
+	spriteType = {
+		name = "GFX_goal_ROC_arm_workers"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_arm_workers.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_arm_workers_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_arm_workers.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_arm_workers.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_arm_workers.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发动群众力量
+	spriteType = {
+		name = "GFX_goal_ROC_mobilize_the_masses"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_mobilize_the_masses.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_mobilize_the_masses_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_mobilize_the_masses.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_mobilize_the_masses.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_mobilize_the_masses.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发展北方海军后勤
+	spriteType = {
+		name = "GFX_goal_ROC_develop_northern_naval_logistics"
+		texturefile = "gfx/interface/goals/ROC/ROC_develop_northern_naval_logistics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_develop_northern_naval_logistics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_develop_northern_naval_logistics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_develop_northern_naval_logistics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_develop_northern_naval_logistics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发展南方海军后勤
+	spriteType = {
+		name = "GFX_goal_ROC_develop_southern_naval_logistics"
+		texturefile = "gfx/interface/goals/ROC/ROC_develop_southern_naval_logistics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_develop_southern_naval_logistics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_develop_southern_naval_logistics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_develop_southern_naval_logistics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_develop_southern_naval_logistics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发展无线电
+	spriteType = {
+		name = "GFX_goal_ROC_develop_radio"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_develop_radio.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_develop_radio_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_develop_radio.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_develop_radio.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_develop_radio.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发展火炮力量
+	spriteType = {
+		name = "GFX_goal_ROC_develop_artillery"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_develop_artillery.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_develop_artillery_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_develop_artillery.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_develop_artillery.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_develop_artillery.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#学习苏联战术
+	spriteType = {
+		name = "GFX_goal_ROC_adopt_soviet_tactics"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_adopt_soviet_tactics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_adopt_soviet_tactics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_adopt_soviet_tactics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_adopt_soviet_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_adopt_soviet_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#学习西方战术
+	spriteType = {
+		name = "GFX_goal_ROC_adopt_western_tactics"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_adopt_western_tactics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_adopt_western_tactics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_adopt_western_tactics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_adopt_western_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_adopt_western_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#广州经验
+	spriteType = {
+		name = "GFX_goal_ROC_canton_experience"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_canton_experience.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_canton_experience_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_canton_experience.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_canton_experience.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_canton_experience.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#建立空军优势
+	spriteType = {
+		name = "GFX_goal_ROC_establish_air_superiority"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_establish_air_superiority.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_establish_air_superiority_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_establish_air_superiority.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_establish_air_superiority.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_establish_air_superiority.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#建设后勤车队
+	spriteType = {
+		name = "GFX_goal_ROC_build_supply_fleet"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_supply_fleet.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_build_supply_fleet_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_supply_fleet.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_supply_fleet.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_supply_fleet.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#建设物流网络
+	spriteType = {
+		name = "GFX_goal_ROC_build_logistics_network"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_logistics_network.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_build_logistics_network_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_logistics_network.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_logistics_network.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_logistics_network.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#建设现代化军队
+	spriteType = {
+		name = "GFX_goal_ROC_build_modern_army"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_modern_army.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_build_modern_army_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_modern_army.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_modern_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_modern_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#建设自行车厂
+	spriteType = {
+		name = "GFX_goal_ROC_build_bicycle_factory"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_bicycle_factory.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_build_bicycle_factory_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_bicycle_factory.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_bicycle_factory.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_bicycle_factory.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#建设革命军队
+	spriteType = {
+		name = "GFX_goal_ROC_build_rev_army"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_rev_army.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_build_rev_army_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_rev_army.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_rev_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_rev_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#扩大黄埔招生
+	spriteType = {
+		name = "GFX_goal_ROC_expand_whampoa"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_expand_whampoa.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_expand_whampoa_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_expand_whampoa.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_expand_whampoa.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_expand_whampoa.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#拒敌
+	spriteType = {
+		name = "GFX_goal_ROC_deny_the_enemy"
+		texturefile = "gfx/interface/goals/ROC/ROC_deny_the_enemy.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_deny_the_enemy_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_deny_the_enemy.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_deny_the_enemy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_deny_the_enemy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#推动机械化
+	spriteType = {
+		name = "GFX_goal_ROC_boost_mechanization"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_boost_mechanization.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_boost_mechanization_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_boost_mechanization.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_boost_mechanization.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_boost_mechanization.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#推行政委制度
+	spriteType = {
+		name = "GFX_goal_ROC_enforce_commissars"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_enforce_commissars.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_enforce_commissars_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_enforce_commissars.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_enforce_commissars.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_enforce_commissars.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#本土战术革新
+	spriteType = {
+		name = "GFX_goal_ROC_innovate_native_tactics"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_innovate_native_tactics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_innovate_native_tactics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_innovate_native_tactics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_innovate_native_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_innovate_native_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#本地合金委员会
+	spriteType = {
+		name = "GFX_goal_ROC_local_alloy_commission"
+		texturefile = "gfx/interface/goals/ROC/ROC_local_alloy_commission.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_local_alloy_commission_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_local_alloy_commission.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_local_alloy_commission.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_local_alloy_commission.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#武装装甲车
+	spriteType = {
+		name = "GFX_goal_ROC_arm_armored_cars"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_arm_armored_cars.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_arm_armored_cars_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_arm_armored_cars.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_arm_armored_cars.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_arm_armored_cars.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#煽动城市暴动
+	spriteType = {
+		name = "GFX_goal_ROC_spark_urban_uprising"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_spark_urban_uprising.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_spark_urban_uprising_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_spark_urban_uprising.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_spark_urban_uprising.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_spark_urban_uprising.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#现代军队
+	spriteType = {
+		name = "GFX_goal_ROC_The_Modern_Army"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_The_Modern_Army.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_The_Modern_Army_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_The_Modern_Army.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_The_Modern_Army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_The_Modern_Army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#研究空军战术
+	spriteType = {
+		name = "GFX_goal_ROC_research_air_tactics"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_research_air_tactics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_research_air_tactics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_research_air_tactics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_research_air_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_research_air_tactics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#空投指令
+	spriteType = {
+		name = "GFX_goal_ROC_airdrop_orders"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_airdrop_orders.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_airdrop_orders_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_airdrop_orders.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_airdrop_orders.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_airdrop_orders.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#组建参谋部
+	spriteType = {
+		name = "GFX_goal_ROC_form_general_staff"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_general_staff.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_form_general_staff_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_general_staff.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_general_staff.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_general_staff.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#组建搭枪卡
+	spriteType = {
+		name = "GFX_goal_ROC_form_tachanka"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_tachanka.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_form_tachanka_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_tachanka.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_tachanka.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_tachanka.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#组建自行车部队
+	spriteType = {
+		name = "GFX_goal_ROC_form_bicycle_troops"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_bicycle_troops.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_form_bicycle_troops_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_form_bicycle_troops.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_bicycle_troops.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_form_bicycle_troops.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#给与军官自主权
+	spriteType = {
+		name = "GFX_goal_ROC_officer_autonomy"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_officer_autonomy.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_officer_autonomy_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_officer_autonomy.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_officer_autonomy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_officer_autonomy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#蒋介石经验
+	spriteType = {
+		name = "GFX_goal_ROC_chiang_kai_shek_experience"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_chiang_kai_shek_experience.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_chiang_kai_shek_experience_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_chiang_kai_shek_experience.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_chiang_kai_shek_experience.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_chiang_kai_shek_experience.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#重视军队政治建设
+	spriteType = {
+		name = "GFX_goal_ROC_strengthen_army_politics"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_strengthen_army_politics.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_strengthen_army_politics_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_strengthen_army_politics.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_strengthen_army_politics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_strengthen_army_politics.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#集中指挥
+	spriteType = {
+		name = "GFX_goal_ROC_centralize_command"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_centralize_command.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_centralize_command_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_centralize_command.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_centralize_command.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_centralize_command.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#革命军队
+	spriteType = {
+		name = "GFX_goal_ROC_The_Revolutional_Army"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_The_Revolutional_Army.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_The_Revolutional_Army_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_The_Revolutional_Army.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_The_Revolutional_Army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_The_Revolutional_Army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#革命装甲力量
+	spriteType = {
+		name = "GFX_goal_ROC_revolutionize_armor"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_revolutionize_armor.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_revolutionize_armor_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_revolutionize_armor.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_revolutionize_armor.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_revolutionize_armor.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#重组指挥结构
+	spriteType = {
+		name = "GFX_goal_ROC_Reset_command_JieGou"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Reset_command_JieGou.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_Reset_command_JieGou_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Reset_command_JieGou.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Reset_command_JieGou.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Reset_command_JieGou.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#军队现代化
+	spriteType = {
+		name = "GFX_goal_ROC_army_goto_Modern"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_army_goto_Modern.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_army_goto_Modern_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_army_goto_Modern.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_army_goto_Modern.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_army_goto_Modern.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#组建联合后勤司令部
+	spriteType = {
+		name = "GFX_goal_ROC_set_LianQinZongBu"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_set_LianQinZongBu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_set_LianQinZongBu_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_set_LianQinZongBu.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_set_LianQinZongBu.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_set_LianQinZongBu.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#强化非对称作战
+	spriteType = {
+		name = "GFX_goal_ROC_streng_Asymmetric_warfare"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_streng_Asymmetric_warfare.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_streng_Asymmetric_warfare_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_streng_Asymmetric_warfare.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_streng_Asymmetric_warfare.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_streng_Asymmetric_warfare.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#亲爱精诚
+	spriteType = {
+		name = "GFX_goal_ROC_QinAiJingChen"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_QinAiJingChen.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_QinAiJingChen_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_QinAiJingChen.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_QinAiJingChen.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_QinAiJingChen.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#审判战犯
+	spriteType = {
+		name = "GFX_goal_ROC_War_criminal_SaiBan"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_War_criminal_SaiBan.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_War_criminal_SaiBan_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_War_criminal_SaiBan.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_War_criminal_SaiBan.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_War_criminal_SaiBan.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#国军乎？党军乎？（国军）
+	spriteType = {
+		name = "GFX_goal_ROC_GuoJunHu_DangJunHu_Guo"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Guo.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_GuoJunHu_DangJunHu_Guo_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Guo.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Guo.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Guo.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#党军乎？革命军乎？（党军）
+	spriteType = {
+		name = "GFX_goal_ROC_GuoJunHu_DangJunHu_Dang"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Dang.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_GuoJunHu_DangJunHu_Dang_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Dang.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Dang.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_GuoJunHu_DangJunHu_Dang.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#扩大军事学校教育
+	spriteType = {
+		name = "GFX_goal_ROC_expand_Military_edu"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_expand_Military_edu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_expand_Military_edu_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_expand_Military_edu.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_expand_Military_edu.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_expand_Military_edu.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#唤醒勇虎
+	spriteType = {
+		name = "GFX_goal_ROC_waking_the_tiger"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_waking_the_tiger.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_waking_the_tiger_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_waking_the_tiger.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_waking_the_tiger.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_waking_the_tiger.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#发展军事科技
+	spriteType = {
+		name = "GFX_goal_ROC_Develop_military_technology"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Develop_military_technology.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_Develop_military_technology_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Develop_military_technology.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Develop_military_technology.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Develop_military_technology.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#装甲钳形攻势
+	spriteType = {
+		name = "GFX_goal_ROC_Pincer_Offensive"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Pincer_Offensive.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_Pincer_Offensive_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Pincer_Offensive.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Pincer_Offensive.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Pincer_Offensive.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#投资奇迹武器
+	spriteType = {
+		name = "GFX_goal_ROC_MiRaKuRu_weapon"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_MiRaKuRu_weapon.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_MiRaKuRu_weapon_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_MiRaKuRu_weapon.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_MiRaKuRu_weapon.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_MiRaKuRu_weapon.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+#攻击型军队
+	spriteType = {
+		name = "GFX_goal_ROC_Attack_type_army"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Attack_type_army.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_goal_ROC_Attack_type_army_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_Attack_type_army.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Attack_type_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_Attack_type_army.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_build_irrigation"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_irrigation.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_build_irrigation_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_irrigation.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_irrigation.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_irrigation.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_import_tractors"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_import_tractors.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_import_tractors_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_import_tractors.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_import_tractors.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_import_tractors.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_build_rev_radio"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_rev_radio.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_build_rev_radio_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_rev_radio.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_rev_radio.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_rev_radio.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_build_public_broadcast"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_public_broadcast.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_build_public_broadcast_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_build_public_broadcast.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_public_broadcast.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_build_public_broadcast.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_spread_basic_education"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_spread_basic_education.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_spread_basic_education_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_spread_basic_education.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_spread_basic_education.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_spread_basic_education.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_establish_sysu"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_establish_sysu.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_establish_sysu_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_establish_sysu.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_establish_sysu.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_establish_sysu.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_reopen_pearl_trade"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_reopen_pearl_trade.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_reopen_pearl_trade_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_reopen_pearl_trade.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_reopen_pearl_trade.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_reopen_pearl_trade.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_soviet_trade"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_soviet_trade.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_soviet_trade_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_soviet_trade.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_soviet_trade.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_soviet_trade.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_comintern_aid"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_comintern_aid.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_comintern_aid_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_comintern_aid.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_comintern_aid.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_comintern_aid.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "ROC_focus_buy_soviet_arms"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_buy_soviet_arms.dds"
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "ROC_focus_buy_soviet_arms_shine"
+		texturefile = "gfx/interface/goals/ROC/ROC_focus_buy_soviet_arms.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_buy_soviet_arms.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/ROC/ROC_focus_buy_soviet_arms.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 }

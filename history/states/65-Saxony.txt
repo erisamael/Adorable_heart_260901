@@ -8,6 +8,8 @@ state = {
         coal = 13
     }
     history = {
+		set_state_flag = is_Human_Paladins_state_area
+		set_state_flag = is_germany_orgin_state_area
         owner = DVL
         add_core_of = DVL
         add_claim_by = GER
@@ -15,7 +17,7 @@ state = {
             state_victory_points = 3535
         }
         add_to_array = {
-            state_victory_points = 6559
+            state_victory_points = 514
         }
         add_to_array = {
             state_victory_points = 9471
@@ -25,7 +27,7 @@ state = {
             30
         }  ##莱比锡
         victory_points = {
-            6559
+            514
             25
         }  ##德累斯顿
         victory_points = {
@@ -40,7 +42,7 @@ state = {
             infrastructure = 3
             arms_factory = 2
             industrial_complex = 5
-            6559 = { nuclear_facility = 1 }
+            514 = { nuclear_facility = 1 }
         }
     }
     provinces = {

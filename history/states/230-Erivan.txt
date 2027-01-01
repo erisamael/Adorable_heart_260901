@@ -5,6 +5,7 @@ state = {
 	state_category = five
 
 	history = {
+		set_state_flag = EU_EAST_AREA
 		owner = TUR
 		add_core_of = TUR
 		add_core_of = ARM
@@ -20,7 +21,7 @@ state = {
 	}
 
 	provinces = {
-		3564 12320 12380 12441 18467 18474
+		3564 12320 12380 12441 16226 18467 18474
 	}
 }
 

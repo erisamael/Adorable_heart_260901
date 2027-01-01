@@ -324,17 +324,8 @@ country_event = {
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
-			remove_from_array = { ROC_policy_unlock_card_array_true = 31 }
-			if = {
-				limit = { is_in_array = { ROC_policy_select_card_Economy_array_true = 31 } }
-				remove_from_array = { ROC_policy_select_card_Economy_array_true = 31 }
-				add_to_array = { ROC_policy_select_card_Economy_array_true = 0 }
-			}
-			if = {
-				limit = { is_in_array = { ROC_policy_select_card_Generic_array_true = 31 } }
-				remove_from_array = { ROC_policy_select_card_Generic_array_true = 31 }
-				add_to_array = { ROC_policy_select_card_Generic_array_true = 0 }
-			}
+			set_variable = { card_to_delete = 31 }
+			ROC_policy_delete_card = yes
 			ROC_policy_card_modifier = yes
 			country_event = {
 				id = roc.12
@@ -1985,6 +1976,10 @@ country_event = {#蒋巾帼路线（右）
 			news_event = {
 				id = roc_news.007
 			}
+			country_event = {
+				id = roc.310
+				days = 7
+			}
 		}
 		custom_effect_tooltip = generic_skip_one_line_tt
 		custom_effect_tooltip = new_foucs_is_ready
@@ -2299,6 +2294,12 @@ country_event = {#劝进表
 	option = {#
 		name = roc.63.a
 		add_political_power = 10
+		hidden_effect = {
+			country_event = {#
+				id = roc.369
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 10
 		}
@@ -2316,6 +2317,13 @@ country_event = {#登基大典
 		set_cosmetic_tag = Yan_Empire
 		set_politics = { ruling_party = neutrality }
 		set_party_name = { ideology = neutrality long_name = ROC_Yan_party_long name = ROC_Yan_party }
+		set_portraits = {
+			character = ROC_Chen
+			civilian = {
+				large = "gfx/leaders/ROC/ROC_Chen2.dds"
+			}
+		}
+		set_country_leader_ideology = Absolute_monarchy
 		ai_chance = {
 			base = 10
 		}
@@ -2571,6 +2579,14 @@ country_event = {#蓝衣社的效忠
 		add_political_power = 10
 		ai_chance = {
 			base = 10
+		}
+	}
+	after = {
+		hidden_effect = {
+			country_event = {#胡宗南中正社线：南京各派系归宿
+				id = roc.408
+				days = 7
+			}
 		}
 	}
 }
@@ -2932,12 +2948,8 @@ country_event = {#北伐胜利！
 	picture = GFX_ROC_NRA_prepara_War_event
 	immediate = {
 		hidden_effect = {
-			if = {
-				limit = { is_in_array = { ROC_policy_select_card_Generic_array_true = 91 } }
-				remove_from_array = { ROC_policy_select_card_Generic_array_true = 91 }
-				add_to_array = { ROC_policy_select_card_Generic_array_true = 0 }
-			}
-			remove_from_array = { ROC_policy_unlock_card_array_true = 91 }
+			set_variable = { card_to_delete = 91 }
+			ROC_policy_delete_card = yes
 			ROC_policy_card_modifier = yes
 			if = {
 				limit = {
@@ -2977,7 +2989,7 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			base = 25
+			base = 20
 		}
 	}
 	option = {
@@ -2988,14 +3000,14 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			base = 75
+			base = 50
 			modifier = {
 				ROC = { is_ai = no }
 				factor = 0
 			}
 			modifier = {
 				ROC = { has_government = PRC }
-				factor = 0.75
+				factor = 0.1
 			}
 		}
 	}
@@ -4482,7 +4494,7 @@ country_event = {  ##审判汪兆铭
 			limit = { has_character = ROC_Wang_Jingwei }
 			ROC_Wang_Jingwei = { character_retire = yes }
 		}
-		set_country_flag = Nanjing_evnt_over
+		set_country_flag = Nanjing_event_over
 		ai_chance = {
 			base = 25
 		}
@@ -6933,7 +6945,7 @@ country_event = {  ##审判汪兆铭
 			limit = { has_character = ROC_Wang_Jingwei }
 			ROC_Wang_Jingwei = { character_retire = yes }
 		}
-		set_country_flag = Nanjing_evnt_over
+		set_country_flag = Nanjing_event_over
 		ai_chance = {
 			base = 25
 		}
@@ -7997,7 +8009,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.258.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.259
+					days = 30
+				}
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8013,7 +8030,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.259.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.260
+					days = 365
+				}
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8061,7 +8083,13 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.262.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.262
+					days = 30
+					random_days = 50
+				}
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8077,7 +8105,13 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.263.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.264
+					days = 150
+					random_days = 100
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8093,7 +8127,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.264.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.265
+					random_days = 70
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8141,7 +8180,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.267.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.268
+					days = 80
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8157,7 +8201,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.268.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.29
+					days = 30
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8173,7 +8222,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.269.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.270
+					days = 60
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8205,7 +8259,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.271.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.272
+					days = 90
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8253,7 +8312,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.274.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.275
+					days = 7
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8269,7 +8333,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.275.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.276
+					days = 7
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8301,7 +8370,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.277.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.278
+					days = 30
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8317,7 +8391,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.278.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.279
+					days = 80
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8365,7 +8444,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.281.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.282
+					days = 21
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8397,7 +8481,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.283.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.284
+					days = 7
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8429,7 +8518,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.285.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.286
+					days = 21
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8445,7 +8539,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.286.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.287
+					days = 7
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8477,7 +8576,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.288.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.289
+					days = 7
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8509,7 +8613,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.290.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.291
+					days = 24
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8525,7 +8634,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.291.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.292
+					days = 24
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8541,7 +8655,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.292.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.293
+					days = 21
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8573,7 +8692,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.294.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.295
+					days = 30
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8589,7 +8713,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.295.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.296
+					days = 14
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8637,7 +8766,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.298.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.299
+					days = 30
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8669,7 +8803,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.300.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.301
+					days = 45
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8700,7 +8839,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.302.a
-		add_political_power = 10
+			hidden_effect = {
+				country_event = {
+					id = roc.303
+					days = 14
+				} 
+			}
 		ai_chance = {
 			base = 25
 		}
@@ -8733,6 +8877,8 @@ country_event = {  ##
 	option = {
 		name = roc.304.a
 		add_political_power = 10
+		set_variable = { end_ui_var = 3 }
+		hidden_effect = { scoped_play_song = "太阳之子" }
 		ai_chance = {
 			base = 25
 		}
@@ -8917,10 +9063,15 @@ country_event = {  ##
 	desc = roc.308.desc
 	is_triggered_only = yes
 	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	picture = GFX_ROC_Yuan_Keding_imprisoned_event
+	trigger = { CHI = { has_character = CHI_yuankeding } }
 	option = {
 		name = roc.308.a
-		add_political_power = 10
+		CHI = {
+			CHI_yuankeding = {
+				character_dead = yes
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -8936,7 +9087,13 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.309.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.320
+				days = 24
+			}
+		}
+
 		ai_chance = {
 			base = 25
 		}
@@ -8952,7 +9109,15 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.310.a
-		add_political_power = 10
+		ROC_songqingling = {
+			character_retire = yes
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.311
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -8968,7 +9133,20 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.311.a
-		add_political_power = 10
+		add_popularity = { ideology = neutrality popularity = -0.1 }
+		set_party_name = { ideology = neutrality long_name = remnant_careerists_party name = remnant_careerists_party }
+		hidden_effect = {
+			promote_character = {
+				character = ROC_many_leaders_chara
+				ideology = Reactionary_Confucianism
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.312
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -8984,7 +9162,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.312.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.313
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9000,7 +9183,26 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.313.a
-		add_political_power = 10
+		set_party_name = {
+			ideology = democratic
+			long_name = democratic_progressive_alliance_party_ban
+			name = CHI_communism_party
+		}
+
+		hidden_effect = {
+			country_event = {
+				id = roc.314
+				days = 7
+			}
+			promote_character = {
+				character = ROC_many_leaders_chara
+				ideology = liberalism
+			}
+			promote_character = {
+				character = ROC_many_leaders_chara
+				ideology = liberalism
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9016,7 +9218,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.314.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.315
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9032,7 +9239,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.315.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.316
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9048,7 +9260,7 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.316.a
-		add_political_power = 10
+		set_country_flag = Nanjing_event_over
 		ai_chance = {
 			base = 25
 		}
@@ -9064,7 +9276,17 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.317.a
-		add_political_power = 10
+		set_party_name = {
+			ideology = communism
+			long_name = CHI_communism_party_long
+			name = CHI_communism_party
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.318
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9080,7 +9302,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.318.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.319
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9096,7 +9323,6 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.319.a
-		add_political_power = 10
 		ai_chance = {
 			base = 25
 		}
@@ -9112,7 +9338,19 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.320.a
-		add_political_power = 10
+		if = {
+			limit = { not = { has_character = CHI_chiyu } }
+			every_possible_country = {
+				limit = { has_character = CHI_chiyu }
+				CHI_chiyu = { set_nationality = ROOT }
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.321
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9128,7 +9366,19 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.321.a
-		add_political_power = 10
+		if = {
+			limit = { not = { has_character = CHI_zhonglanzhu } }
+			every_possible_country = {
+				limit = { has_character = CHI_zhonglanzhu }
+				CHI_zhonglanzhu = { set_nationality = ROOT }
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.322
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9144,7 +9394,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.322.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.323
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9160,7 +9415,59 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.323.a
-		add_political_power = 10
+		set_party_name = {
+			ideology = fascism
+			long_name = CHI_Youth_party_long
+			name = CHI_Youth_party
+		}
+		if = {
+			limit = { not = { has_character = CHI_hanyang } }
+			every_possible_country = {
+				limit = { has_character = CHI_hanyang }
+				CHI_hanyang = { set_nationality = ROOT }
+			}
+		}
+		add_country_leader_role = {
+			character = CHI_hanyang
+			country_leader = {
+				ideology = Right_populism_subideology
+			}
+			promote_leader = yes
+		}
+		if = {
+			limit = { not = { has_character = CHI_liujiangjun } }
+			every_possible_country = {
+				limit = { has_character = CHI_liujiangjun }
+				CHI_liujiangjun = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_Type_88 } }
+			every_possible_country = {
+				limit = { has_character = CHI_Type_88 }
+				CHI_Type_88 = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_shenle } }
+			every_possible_country = {
+				limit = { has_character = CHI_shenle }
+				CHI_shenle = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_Diana } }
+			every_possible_country = {
+				limit = { has_character = CHI_Diana }
+				CHI_Diana = { set_nationality = ROOT }
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.324
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9176,7 +9483,16 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.324.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.325
+				days = 12
+			}
+			country_event = {
+				id = roc.326
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9190,6 +9506,11 @@ country_event = {  ##
 	is_triggered_only = yes
 	fire_only_once = no
 	picture = GFX_ROC_KMT_event
+	trigger = {
+		CHI = {
+			has_character = CHI_lixingke
+		}
+	}
 	option = {
 		name = roc.325.a
 		add_political_power = 10
@@ -9207,8 +9528,14 @@ country_event = {  ##
 	fire_only_once = no
 	picture = GFX_ROC_KMT_event
 	option = {
+		if = {
+			limit = { not = { has_character = CHI_chongyue } }
+			every_possible_country = {
+				limit = { has_character = CHI_chongyue }
+				CHI_chongyue = { set_nationality = ROOT }
+			}
+		}
 		name = roc.326.a
-		add_political_power = 10
 		ai_chance = {
 			base = 25
 		}
@@ -9345,7 +9672,7 @@ country_event = {  ##
 			limit = { has_character = ROC_Wang_Jingwei }
 			ROC_Wang_Jingwei = { character_retire = yes }
 		}
-	set_country_flag = Nanjing_evnt_over
+		set_country_flag = Nanjing_event_over
 		ai_chance = {
 			base = 25
 		}
@@ -9812,10 +10139,17 @@ country_event = {  ##
 			tooltip = support_of_YCP_change_tt
 		}
 		ROC_change_to_hoi_pie_chart = yes
-		country_event = {
-			id = roc.341
-			days = 7
+		hidden_effect = {
+			country_event = {
+				id = roc.342
+				days = 14
+			}
+			country_event = {
+				id = roc.341
+				days = 7
+			}
 		}
+
 		ai_chance = {
 			base = 25
 		}
@@ -9829,6 +10163,7 @@ country_event = {  ##
 	is_triggered_only = yes
 	fire_only_once = no
 	picture = GFX_ROC_KMT_event
+	trigger = { CHI = { has_character = CHI_yuankeding } }
 	option = {
 		name = roc.341.a
 		every_possible_country = {
@@ -9847,10 +10182,7 @@ country_event = {  ##
 			limit = { has_character = CHI_sundianying }
 			CHI_sundianying = { character_retire = yes }
 		}
-		country_event = {
-			id = roc.342
-			days = 7
-		}
+
 		ai_chance = {
 			base = 25
 		}
@@ -9867,10 +10199,13 @@ country_event = {  ##
 	option = {
 		name = roc.342.a
 		add_political_power = 10
-		country_event = {
-			id = roc.343
-			days = 7
+		hidden_effect = {
+			country_event = {
+				id = roc.343
+				days = 7
+			}
 		}
+
 		ai_chance = {
 			base = 25
 		}
@@ -9883,7 +10218,8 @@ country_event = {  ##
 	desc = roc.343.desc
 	is_triggered_only = yes
 	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	picture = GFX_CHI_Lixingke_event
+	trigger = { CHI = { has_character = CHI_lixingke } }
 	option = {
 		name = roc.343.a
 		if = {
@@ -9909,6 +10245,10 @@ country_event = {  ##
 	option = {
 		name = roc.344.a
 		add_political_power = 10
+		country_event = {
+			id = roc.345
+			days = 7
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -9924,6 +10264,10 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.345.a
+		country_event = {
+			id = roc.346
+			days = 7
+		}
 		add_political_power = 10
 		ai_chance = {
 			base = 25
@@ -9940,6 +10284,10 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.346.a
+		country_event = {
+			id = roc.347
+			days = 7
+		}
 		add_political_power = 10
 		ai_chance = {
 			base = 25
@@ -10133,6 +10481,8 @@ country_event = {  ##
 	option = {
 		name = roc.358.a
 		add_political_power = 10
+		set_variable = { end_ui_var = 4 }
+		hidden_effect = { scoped_play_song = "我曾遇到一束光" }
 		ai_chance = {
 			base = 25
 		}
@@ -10308,7 +10658,16 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.369.a
-		add_political_power = 10
+		add_popularity = {
+			ideology = communism
+			popularity = -0.01
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.370
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -10324,7 +10683,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.370.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.371
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -10340,7 +10704,12 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.371.a
-		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.372
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -10356,7 +10725,8 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.372.a
-		add_political_power = 10
+
+		set_country_flag = Nanjing_event_over
 		ai_chance = {
 			base = 25
 		}
@@ -10388,7 +10758,33 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.374.a
-		add_political_power = 10
+		if = {
+			limit = { not = { has_character = CHI_Luo_Tianyi } }
+			every_possible_country = {
+				limit = { has_character = CHI_Luo_Tianyi }
+				CHI_Luo_Tianyi = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_chiyu } }
+			every_possible_country = {
+				limit = { has_character = CHI_chiyu }
+				CHI_chiyu = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_zhonglanzhu } }
+			every_possible_country = {
+				limit = { has_character = CHI_zhonglanzhu }
+				CHI_zhonglanzhu = { set_nationality = ROOT }
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.375
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -10404,7 +10800,51 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.375.a
-		add_political_power = 10
+		if = {
+			limit = { not = { has_character = CHI_hanyang } }
+			every_possible_country = {
+				limit = { has_character = CHI_hanyang }
+				CHI_hanyang = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_liujiangjun } }
+			every_possible_country = {
+				limit = { has_character = CHI_liujiangjun }
+				CHI_liujiangjun = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_Type_88 } }
+			every_possible_country = {
+				limit = { has_character = CHI_Type_88 }
+				CHI_Type_88 = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_shenle } }
+			every_possible_country = {
+				limit = { has_character = CHI_shenle }
+				CHI_shenle = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { not = { has_character = CHI_Diana } }
+			every_possible_country = {
+				limit = { has_character = CHI_Diana }
+				CHI_Diana = { set_nationality = ROOT }
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.376
+				days = 12
+			}
+			country_event = {
+				id = roc.377
+				days = 24
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -10417,10 +10857,17 @@ country_event = {  ##
 	desc = roc.376.desc
 	is_triggered_only = yes
 	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	picture = GFX_ROC_Yuan_Keding_imprisoned_event
+	trigger = { CHI = { has_character = CHI_yuankeding } }
 	option = {
 		name = roc.376.a
-		add_political_power = 10
+		if = {
+			limit = { not = { has_character = CHI_yuankeding } }
+			every_possible_country = {
+				limit = { has_character = CHI_yuankeding }
+				CHI_yuankeding = { character_dead = yes }
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
@@ -10443,29 +10890,29 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：革命帝国
 	id = roc.378
 	title = roc.378.title
 	desc = roc.378.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_event3
 	option = {
 		name = roc.378.a
-		add_political_power = 10
+		add_political_power = 15
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：完善基层党务
 	id = roc.379
 	title = roc.379.title
 	desc = roc.379.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_speech_event
 	option = {
 		name = roc.379.a
 		add_political_power = 10
@@ -10475,125 +10922,140 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：皇权也下乡
 	id = roc.380
 	title = roc.380.title
 	desc = roc.380.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Man_and_cow_event
 	option = {
 		name = roc.380.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：革命军校
 	id = roc.381
 	title = roc.381.title
 	desc = roc.381.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_NRA_prepara_War_event
 	option = {
 		name = roc.381.a
-		add_political_power = 10
+		army_experience = 10
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：成立应龙特勤队
 	id = roc.382
 	title = roc.382.title
 	desc = roc.382.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_Qianyu_event
 	option = {
 		name = roc.382.a
-		add_political_power = 10
+		add_war_support = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：军政合一
 	id = roc.383
 	title = roc.383.title
 	desc = roc.383.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_sister_event
 	option = {
 		name = roc.383.a
-		add_political_power = 10
+		add_political_power = 15
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：法治君主
 	id = roc.384
 	title = roc.384.title
 	desc = roc.384.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_court_and_trials_event
 	option = {
 		name = roc.384.a
-		add_political_power = 10
+		add_stability = 0.02
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：颁布大炎法典
 	id = roc.385
 	title = roc.385.title
 	desc = roc.385.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chongyue_event
 	option = {
 		name = roc.385.a
-		add_political_power = 10
+		add_political_power = 20
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系政治线终章：天喟之剑，当明则明
 	id = roc.386
 	title = roc.386.title
-	desc = roc.386.desc
+	desc = {
+		text = roc.386.desc_socialist
+		trigger = { has_country_leader_ideology = Monarchical_socialism }
+	}
+	desc = {
+		text = roc.386.desc
+		trigger = { NOT = { has_country_leader_ideology = Monarchical_socialism } }
+	}
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_event2
 	option = {
 		name = roc.386.a
-		add_political_power = 10
+		add_political_power = 25
+		if = {
+			limit = { has_country_leader_ideology = Monarchical_socialism }
+			set_variable = { end_ui_var = 9 }
+		}
+		else = {
+			set_variable = { end_ui_var = 8 }
+		}
+		hidden_effect = { scoped_play_song = "赤刃映尘" }
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：成立皇家经界局
 	id = roc.387
 	title = roc.387.title
 	desc = roc.387.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_JinXi_event_02
 	option = {
 		name = roc.387.a
 		add_political_power = 10
@@ -10603,13 +11065,13 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：指定经济发展方略
 	id = roc.388
 	title = roc.388.title
 	desc = roc.388.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_LongMen_event
 	option = {
 		name = roc.388.a
 		add_political_power = 10
@@ -10619,29 +11081,29 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：治理水患
 	id = roc.389
 	title = roc.389.title
 	desc = roc.389.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Harvest_event
 	option = {
 		name = roc.389.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：增加法币流通量
 	id = roc.390
 	title = roc.390.title
 	desc = roc.390.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_newspaper_event
 	option = {
 		name = roc.390.a
 		add_political_power = 10
@@ -10651,29 +11113,29 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：中国工业化
 	id = roc.391
 	title = roc.391.title
 	desc = roc.391.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_JinXi_event
 	option = {
 		name = roc.391.a
-		add_political_power = 10
+		add_political_power = 15
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：人口普查
 	id = roc.392
 	title = roc.392.title
 	desc = roc.392.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_event
 	option = {
 		name = roc.392.a
 		add_political_power = 10
@@ -10683,29 +11145,29 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：农业复兴联合委员会
 	id = roc.393
 	title = roc.393.title
 	desc = roc.393.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Fixing_tractor_event
 	option = {
 		name = roc.393.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：发行助农助学贷款
 	id = roc.394
 	title = roc.394.title
 	desc = roc.394.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Country_school_event
 	option = {
 		name = roc.394.a
 		add_political_power = 10
@@ -10715,31 +11177,32 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：乡村警察部队
 	id = roc.395
 	title = roc.395.title
 	desc = roc.395.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_Qianyu_event2
 	option = {
 		name = roc.395.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：乡村振兴
 	id = roc.396
 	title = roc.396.title
 	desc = roc.396.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_ride_event
 	option = {
 		name = roc.396.a
+		add_stability = 0.02
 		add_political_power = 10
 		ai_chance = {
 			base = 25
@@ -11029,11 +11492,27 @@ country_event = {  ##陈线：傀儡樱花
 							}
 							promote_leader = yes
 						}
+						add_country_leader_role = {
+							country_leader = {
+								desc = ""
+								ideology = Military_socialism
+								traits = {
+								}
+								expire = "1999.1.1.1"
+								id = -1
+							}
+							promote_leader = yes
+						}
 					}
 				}
 				set_country_leader_ideology = oligarchism
 				set_party_name = {
 					ideology = neutrality
+					name = JAP_KMT_party
+					long_name = JAP_KMT_party_long
+				}
+				set_party_name = {
+					ideology = communism
 					name = JAP_KMT_party
 					long_name = JAP_KMT_party_long
 				}
@@ -11064,11 +11543,26 @@ country_event = {  ##陈线：傀儡樱花
 							}
 							promote_leader = yes
 						}
+						add_country_leader_role = {
+							country_leader = {
+								desc = ""
+								ideology = Military_socialism
+								traits = {
+								}
+								expire = "1999.1.1.1"
+								id = -1
+							}
+							promote_leader = yes
+						}
 					}
 				}
-				set_country_leader_ideology = oligarchism
 				set_party_name = {
 					ideology = neutrality
+					name = JAP_KMT_party
+					long_name = JAP_KMT_party_long
+				}
+				set_party_name = {
+					ideology = communism
 					name = JAP_KMT_party
 					long_name = JAP_KMT_party_long
 				}
@@ -11103,11 +11597,26 @@ country_event = {  ##陈线：傀儡樱花
 							}
 							promote_leader = yes
 						}
+						add_country_leader_role = {
+							country_leader = {
+								desc = ""
+								ideology = Military_socialism
+								traits = {
+								}
+								expire = "1999.1.1.1"
+								id = -1
+							}
+							promote_leader = yes
+						}
 					}
 				}
-				set_country_leader_ideology = oligarchism
 				set_party_name = {
 					ideology = neutrality
+					name = JAP_KMT_party
+					long_name = JAP_KMT_party_long
+				}
+				set_party_name = {
+					ideology = communism
 					name = JAP_KMT_party
 					long_name = JAP_KMT_party_long
 				}
@@ -11120,7 +11629,7 @@ country_event = {  ##陈线：傀儡樱花
 	}
 }
 
-country_event = {  ##
+country_event = {  ##宋教仁 特赦战犯
 	id = roc.403
 	title = roc.403.title
 	desc = roc.403.desc
@@ -11129,22 +11638,108 @@ country_event = {  ##
 	picture = GFX_ROC_KMT_event
 	option = {
 		name = roc.403.a
-		add_political_power = 10
+			CHI = {
+				CHI_lihonglan = {
+					set_nationality = ROOT
+				}
+				CHI_linali = {
+					set_nationality = ROOT
+				}
+				CHI_song_zheyuan = {
+					set_nationality = ROOT
+				}
+				CHI_zhangzongchang = {
+					set_nationality = ROOT
+				}
+				CHI_wangliumei = {
+					set_nationality = ROOT
+				}
+				CHI_yangsen = {
+					set_nationality = ROOT
+				}
+				CHI_liuhuaqiang = {
+					set_nationality = ROOT
+				}
+				CHI_wanglang = {
+					set_nationality = ROOT
+				}
+				CHI_fahai = {
+					set_nationality = ROOT
+				}
+				CHI_ling = {
+					set_nationality = ROOT
+				}
+				CHI_sazhenbing = {
+					set_nationality = ROOT
+				}
+				CHI_Hai_Tien = {
+					set_nationality = ROOT
+				}
+				CHI_Fei_Yun = {
+					set_nationality = ROOT
+				}
+				CHI_Hai_Chou = {
+					set_nationality = ROOT
+				}
+				CHI_Fu_Po = {
+					set_nationality = ROOT
+				}
+				CHI_Chang_Feng = {
+					set_nationality = ROOT
+				}
+				CHI_Hai_Yung = {
+					set_nationality = ROOT
+				}
+				CHI_Hai_Chi = {
+					set_nationality = ROOT
+				}
+			}
+			hidden_effect = {
+				country_event = {
+					id = roc.404
+					days = 7
+				}
+			}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##宋 特赦后续
 	id = roc.404
 	title = roc.404.title
 	desc = roc.404.desc
 	is_triggered_only = yes
 	fire_only_once = no
 	picture = GFX_ROC_KMT_event
-	option = {
+	option = {#他们为利而来，我们照单全收
 		name = roc.404.a
+		add_political_power = -20
+		JSZ = {
+			CHI_chentiaoyuan = {
+				set_nationality = ROC
+			}
+			CHI_duanqirui = {
+				set_nationality = ROC
+			}
+		}
+		CHI = {
+			CHI_zhangzongchang = {
+				set_nationality = ROC
+			}
+		}
+		FUJ = {
+			CHI_wupeifu = {
+				set_nationality = ROC
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {#不要
+		name = roc.404.b
 		add_political_power = 10
 		ai_chance = {
 			base = 25
@@ -11152,175 +11747,339 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ## 胡宗南战死转线事件：暂由戴姬桃主持中枢，并抉择由汤汤或识之律者继任
 	id = roc.405
 	title = roc.405.title
 	desc = roc.405.desc
 	is_triggered_only = yes
-	fire_only_once = no
+	fire_only_once = yes
 	picture = GFX_ROC_KMT_event
-	option = {
+	immediate = {
+		hidden_effect = {
+			ROC_Hu_Zongnan = { character_retire = yes }
+			ROC_remove_all_ideas = yes
+			if = {
+				limit = {
+					ROC_Dai_Jitao = { has_ideology = Three_Principles_of_the_People_n }
+				}
+				promote_character = {
+					character = ROC_Dai_Jitao
+					ideology = Three_Principles_of_the_People_n
+				}
+			}
+			else = {
+				ROC_Dai_Jitao = {
+					add_country_leader_role = {
+						country_leader = {
+							desc = ""
+							ideology = Three_Principles_of_the_People_n
+							traits = { ROC_when_yat_sen_meeting_Cong }
+							expire = "1965.1.1.1"
+							id = -1
+						}
+						promote_leader = yes
+					}
+				}
+			}
+			set_politics = { ruling_party = neutrality }
+			set_party_name = {
+				ideology = neutrality
+				name = ROC_Whampoa_party
+				long_name = ROC_Whampoa_party_long
+			}
+			ROC_whampoa_tutelage_recalc_effect = yes
+		}
+	}
+	option = {  ## 选择清波寨汤汤接掌中枢
 		name = roc.405.a
-		add_political_power = 10
+		custom_effect_tooltip = roc.405.a.tt
+		country_event = {
+			id = roc.406
+			days = 7
+		}
 		ai_chance = {
-			base = 25
+			base = 50
+		}
+	}
+	option = {  ## 选择蓝衣社识之律者接管中枢
+		name = roc.405.b
+		custom_effect_tooltip = roc.405.b.tt
+		country_event = {
+			id = roc.407
+			days = 7
+		}
+		ai_chance = {
+			base = 50
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ## 汤汤入主中枢（清波寨转线）
 	id = roc.406
 	title = roc.406.title
 	desc = roc.406.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Tangtang_win_event
 	option = {
 		name = roc.406.a
-		add_political_power = 10
+		ROC_remove_all_ideas = yes
+		promote_character = {
+			character = ROC_Tangtang
+			ideology = bandit_state_subideology
+		}
+		set_politics = { ruling_party = neutrality }
+		add_ideas = ROC_Mi_Fu_idea
+		set_global_flag = ROC_Whampoa_party_win
+		hidden_effect = {
+			ROC_whampoa_tutelage_recalc_effect = yes
+		}
+		custom_effect_tooltip = new_foucs_is_ready
+		mark_focus_tree_layout_dirty = yes
 		ai_chance = {
-			base = 25
+			base = 100
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ## 识之律者接管中枢（蓝衣社转线）
 	id = roc.407
 	title = roc.407.title
 	desc = roc.407.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Herrscher_of_Sentience_win_event
 	option = {
 		name = roc.407.a
-		add_political_power = 10
+		ROC_remove_all_ideas = yes
+		promote_character = {
+			character = ROC_Herrscher_of_Sentience
+			ideology = digital_fascism
+		}
+		add_popularity = {
+			ideology = fascism
+			popularity = 0.45
+		}
+		set_politics = { ruling_party = fascism }
+		add_ideas = ROC_Sun_Ke_idea
+		set_global_flag = ROC_Whampoa_party_win
+		hidden_effect = {
+			ROC_whampoa_tutelage_recalc_effect = yes
+		}
+		custom_effect_tooltip = new_foucs_is_ready
+		mark_focus_tree_layout_dirty = yes
 		ai_chance = {
-			base = 25
+			base = 100
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民革·宋庆龄
 	id = roc.408
 	title = roc.408.title
 	desc = roc.408.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Songqinling_read_event
 	option = {
 		name = roc.408.a
-		add_political_power = 10
+		add_political_power = 15
+		add_stability = 0.02
+		add_popularity = {
+			ideology = communism
+			popularity = -0.02
+		}
+		every_possible_country = {
+			limit = { has_character = ROC_songqingling }
+			ROC_songqingling = { character_retire = yes }
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.409
+				days = 7
+			}
+		}
+		set_party_name = {
+			ideology = communism
+			name = ban_the_party
+			long_name = ban_the_party
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民革·蒋巾帼
 	id = roc.409
 	title = roc.409.title
 	desc = roc.409.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Jiang_Jinguo_speech_event
+
 	option = {
 		name = roc.409.a
+		add_popularity = {
+			ideology = communism
+			popularity = -0.03
+		}
 		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.410
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民革·邓择笙
 	id = roc.410
 	title = roc.410.title
 	desc = roc.410.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Deng_speech_event
+
 	option = {
 		name = roc.410.a
-		add_political_power = 10
+		add_popularity = {
+			ideology = communism
+			popularity = -0.03
+		}
+		every_possible_country = {
+			limit = { has_character = ROC_Deng_Yanda }
+			ROC_Deng_Yanda = { character_retire = yes }
+		}
+		hidden_effect = {
+			country_event = {
+				id = roc.411
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民宪·宋娇仁
 	id = roc.411
 	title = roc.411.title
 	desc = roc.411.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Song_Jiaoren_write_event
+
 	option = {
 		name = roc.411.a
+		add_popularity = {
+			ideology = democratic
+			popularity = -0.03
+		}
 		add_political_power = 10
+		hidden_effect = {
+			country_event = {
+				id = roc.412
+				days = 7
+			}
+		}
+		set_party_name = {
+			ideology = democratic
+			name = ban_the_party
+			long_name = ban_the_party
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民宪·佩丽卡
 	id = roc.412
 	title = roc.412.title
 	desc = roc.412.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Perlica_write_event
+
 	option = {
 		name = roc.412.a
-		add_political_power = 10
+		add_popularity = {
+			ideology = democratic
+			popularity = -0.02
+		}
+		add_stability = 0.01
+		hidden_effect = {
+			country_event = {
+				id = roc.413
+				days = 7
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：CC系·陈晖洁与陈千语
 	id = roc.413
 	title = roc.413.title
 	desc = roc.413.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_sister_event
+
 	option = {
 		name = roc.413.a
-		add_political_power = 10
+		add_popularity = {
+			ideology = neutrality
+			popularity = 0.03
+		}
+		add_stability = 0.02
+		hidden_effect = {
+			country_event = {
+				id = roc.421
+				days = 7
+			}
+		}
+		set_party_name = {
+			ideology = neutrality
+			name = ROC_KMT_party_long
+			long_name = ROC_KMT_Whampoa_party_long
+		}
+		set_party_name = {
+			ideology = fascism
+			name = ROC_KMT_party_long
+			long_name = ROC_KMT_CNRS_party_long
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
-	id = roc.414
-	title = roc.414.title
-	desc = roc.414.desc
-	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
-	option = {
-		name = roc.414.a
-		add_political_power = 10
-		ai_chance = {
-			base = 25
-		}
-	}
-}
-
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：共产党·毛润芝与川北红军
 	id = roc.415
 	title = roc.415.title
 	desc = roc.415.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Mao_speech_event
+	trigger = {
+		NOT = { has_country_flag = ROC_hu_prc_fate_fired }
+	}
 	option = {
 		name = roc.415.a
+		set_country_flag = ROC_hu_prc_fate_fired
+		add_popularity = {
+			ideology = communism
+			popularity = -0.03
+		}
 		add_political_power = 10
 		ai_chance = {
 			base = 25
@@ -11328,141 +12087,238 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民主进步同盟·农工民主党赤羽
 	id = roc.416
 	title = roc.416.title
 	desc = roc.416.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chiyu_speech_event
+
 	option = {
 		name = roc.416.a
 		add_political_power = 10
+		add_stability = 0.01
+		hidden_effect = {
+			country_event = {
+				id = roc.417
+				days = 10
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民主进步同盟·致公党钟岚珠
 	id = roc.417
 	title = roc.417.title
 	desc = roc.417.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Zhong_Lanzhu_speech_event
+
 	option = {
 		name = roc.417.a
-		add_political_power = 10
+		add_political_power = 20
+		hidden_effect = {
+			country_event = {
+				id = roc.418
+				days = 10
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民主进步同盟·公民自由联盟洛天依
 	id = roc.418
 	title = roc.418.title
 	desc = roc.418.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Luo_Tianyi_speech_event
+
 	option = {
 		name = roc.418.a
-		add_political_power = 10
+		add_stability = 0.02
+		hidden_effect = {
+			country_event = {
+				id = roc.419
+				days = 10
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民主进步同盟·公车党符华
 	id = roc.419
 	title = roc.419.title
 	desc = roc.419.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Fuhua_speech_event
+
 	option = {
 		name = roc.419.a
 		add_political_power = 10
+		add_stability = 0.02
+		hidden_effect = {
+			country_event = {
+				id = roc.420
+				days = 10
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：民主进步同盟·青年党汉阳造88式
 	id = roc.420
 	title = roc.420.title
 	desc = roc.420.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Hanyang_event
+
 	option = {
 		name = roc.420.a
+		if = {
+			limit = { NOT = { has_character = CHI_hanyang } }
+			every_possible_country = {
+				limit = { has_character = CHI_hanyang }
+				CHI_hanyang = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = CHI_liujiangjun } }
+			every_possible_country = {
+				limit = { has_character = CHI_liujiangjun }
+				CHI_liujiangjun = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = CHI_Type_88 } }
+			every_possible_country = {
+				limit = { has_character = CHI_Type_88 }
+				CHI_Type_88 = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = CHI_shenle } }
+			every_possible_country = {
+				limit = { has_character = CHI_shenle }
+				CHI_shenle = { set_nationality = ROOT }
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = CHI_Diana } }
+			every_possible_country = {
+				limit = { has_character = CHI_Diana }
+				CHI_Diana = { set_nationality = ROOT }
+			}
+		}
+		army_experience = 15
 		add_political_power = 10
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = ROC_hu_prc_fate_fired } }
+				country_event = {
+					id = roc.415
+					days = 14
+				}
+			}
+		}
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南中正社线：改组派·汪兆铭
 	id = roc.421
 	title = roc.421.title
 	desc = roc.421.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Wang_imprisoned_event
+
 	option = {
 		name = roc.421.a
-		add_political_power = 10
+		add_popularity = {
+			ideology = fascism
+			popularity = -0.10
+		}
+		every_possible_country = {
+			limit = { has_character = ROC_Wang_Jingwei }
+			ROC_Wang_Jingwei = { character_dead = yes }
+		}
+		set_country_flag = Nanjing_event_over
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：社会主义改革
 	id = roc.422
 	title = roc.422.title
 	desc = roc.422.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_speech_event
 	option = {
 		name = roc.422.a
-		add_political_power = 10
+		add_political_power = 15
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##CC系国策：莫斯科-南京！
 	id = roc.423
 	title = roc.423.title
 	desc = roc.423.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Chen_event3
 	option = {
 		name = roc.423.a
-		add_political_power = 10
+		add_political_power = 15
 		ai_chance = {
 			base = 25
 		}
 	}
+	# option = {
+	# 	name = roc.423.b
+	# 	trigger = {
+	# 		has_completed_focus = ROC_focus_sword_of_heaven_shall_shine_bright
+	# 		has_country_leader_ideology = Monarchical_socialism
+	# 	}
+	# 	set_variable = { end_ui_var = 9 }
+	# 	hidden_effect = { scoped_play_song = "赤刃映尘" }
+	# 	ai_chance = {
+	# 		base = 0
+	# 	}
+	# }
 }
 
-country_event = {  ##
+country_event = {  ##中正社国策：儒家三民主义
 	id = roc.424
 	title = roc.424.title
 	desc = roc.424.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Dai_and_Hu_event
 	option = {
 		name = roc.424.a
 		add_political_power = 10
@@ -11472,13 +12328,13 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社国策：指导性民主
 	id = roc.425
 	title = roc.425.title
 	desc = roc.425.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Dai_Jitao_speech_event
 	option = {
 		name = roc.425.a
 		add_political_power = 10
@@ -11488,45 +12344,45 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社国策：为孙蒋封圣
 	id = roc.426
 	title = roc.426.title
 	desc = roc.426.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_sun_yatsens_mausoleum_event
 	option = {
 		name = roc.426.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南线国策：三民主义最高统帅
 	id = roc.427
 	title = roc.427.title
 	desc = roc.427.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Hu_Zongnan_speech_event
 	option = {
 		name = roc.427.a
-		add_political_power = 10
+		army_experience = 10
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南线国策：提拔黄埔军官
 	id = roc.428
 	title = roc.428.title
 	desc = roc.428.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_ROC_Hu_Zongnan_teacher_event
 	option = {
 		name = roc.428.a
 		add_political_power = 10
@@ -11536,45 +12392,47 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南线国策：镇压共产党
 	id = roc.429
 	title = roc.429.title
 	desc = roc.429.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_NRA_prepara_War_event
 	option = {
 		name = roc.429.a
-		add_political_power = 10
+		add_war_support = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##胡宗南线终章：蒋介石的真正继承人
 	id = roc.430
 	title = roc.430.title
 	desc = roc.430.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Hu_Zongnan_win_event
 	option = {
 		name = roc.430.a
-		add_political_power = 10
+		add_political_power = 25
+		set_variable = { end_ui_var = 5 }
+		hidden_effect = { scoped_play_song = "大哉乾元" }
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##识之律者线国策：幕后之人
 	id = roc.431
 	title = roc.431.title
 	desc = roc.431.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Herrscher_of_Sentience_event
 	option = {
 		name = roc.431.a
 		add_political_power = 10
@@ -11584,13 +12442,13 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##识之律者线国策：全国监视体系
 	id = roc.432
 	title = roc.432.title
 	desc = roc.432.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Herrscher_of_Sentience_write_event
 	option = {
 		name = roc.432.a
 		add_political_power = 10
@@ -11600,45 +12458,47 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##识之律者线国策：清除寄生虫
 	id = roc.433
 	title = roc.433.title
 	desc = roc.433.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Herrscher_of_Sentience_event2
 	option = {
 		name = roc.433.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##识之律者线终章：民国，如常运作
 	id = roc.434
 	title = roc.434.title
 	desc = roc.434.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Herrscher_of_Sentience_win_event
 	option = {
 		name = roc.434.a
-		add_political_power = 10
+		add_political_power = 25
+		set_variable = { end_ui_var = 6 }
+		hidden_effect = { scoped_play_song = "反乌托邦Pt.2" }
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##汤汤线国策：大当家入住
 	id = roc.435
 	title = roc.435.title
 	desc = roc.435.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Tangtang_event
 	option = {
 		name = roc.435.a
 		add_political_power = 10
@@ -11648,93 +12508,95 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##汤汤线国策：人情政府
 	id = roc.436
 	title = roc.436.title
 	desc = roc.436.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Hu_Zongnan_drunk_event
 	option = {
 		name = roc.436.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##汤汤线国策：老胡遗嘱
 	id = roc.437
 	title = roc.437.title
 	desc = roc.437.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Jiang_and_Hu_event
 	option = {
 		name = roc.437.a
-		add_political_power = 10
+		add_war_support = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##汤汤线终章：清波寨的未来
 	id = roc.438
 	title = roc.438.title
 	desc = roc.438.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Tangtang_win_event
 	option = {
 		name = roc.438.a
-		add_political_power = 10
+		add_political_power = 25
+		set_variable = { end_ui_var = 7 }
+		hidden_effect = { scoped_play_song = "我是汤不是唐" }
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社经济线国策：恢复保甲制
 	id = roc.439
 	title = roc.439.title
 	desc = roc.439.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Man_and_cow_event
 	option = {
 		name = roc.439.a
-		add_political_power = 10
+		add_stability = 0.01
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社经济线国策：迈向大同
 	id = roc.440
 	title = roc.440.title
 	desc = roc.440.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Harvest_event
 	option = {
 		name = roc.440.a
-		add_political_power = 10
+		add_stability = 0.02
 		ai_chance = {
 			base = 25
 		}
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社经济线国策：归拢财阀人心
 	id = roc.441
 	title = roc.441.title
 	desc = roc.441.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Broadcast_event
 	option = {
 		name = roc.441.a
 		add_political_power = 10
@@ -11744,15 +12606,16 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社经济线国策：仁治天下
 	id = roc.442
 	title = roc.442.title
 	desc = roc.442.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Country_school_event
 	option = {
 		name = roc.442.a
+		add_stability = 0.02
 		add_political_power = 10
 		ai_chance = {
 			base = 25
@@ -11760,16 +12623,26 @@ country_event = {  ##
 	}
 }
 
-country_event = {  ##
+country_event = {  ##中正社线：处决袁克定
 	id = roc.443
 	title = roc.443.title
 	desc = roc.443.desc
 	is_triggered_only = yes
-	fire_only_once = no
-	picture = GFX_ROC_KMT_event
+	fire_only_once = yes
+	picture = GFX_ROC_Yuan_Keding_imprisoned_event
+	trigger = {
+		OR = {
+			CHI = { has_character = CHI_yuankeding }
+			any_country = { has_character = CHI_yuankeding }
+		}
+	}
 	option = {
 		name = roc.443.a
-		add_political_power = 10
+		every_possible_country = {
+			limit = { has_character = CHI_yuankeding }
+			CHI_yuankeding = { character_dead = yes }
+		}
+		add_political_power = 15
 		ai_chance = {
 			base = 25
 		}
@@ -12461,7 +13334,7 @@ country_event = {
 
 
 #闽系顾问 海军购舰
-country_event = {#[FROM.GetAdj]提议购置潜艇
+country_event = {#[FROM.GetAdjective]提议购置潜艇
 	id = ROC_navy_trade.1
 	title = ROC_navy_trade.1.t
 	desc = ROC_navy_trade.1.d
@@ -12503,7 +13376,7 @@ country_event = {#[FROM.GetAdj]提议购置潜艇
 		}
 	}
 }
-country_event = {#[FROM.GetAdj]提议购置驱逐舰
+country_event = {#[FROM.GetAdjective]提议购置驱逐舰
 	id = ROC_navy_trade.2
 	title = ROC_navy_trade.2.t
 	desc = ROC_navy_trade.2.d
@@ -12546,7 +13419,7 @@ country_event = {#[FROM.GetAdj]提议购置驱逐舰
 	}
 }
 
-country_event = {#[FROM.GetAdj]提议购置轻巡洋舰
+country_event = {#[FROM.GetAdjective]提议购置轻巡洋舰
 	id = ROC_navy_trade.3
 	title = ROC_navy_trade.3.t
 	desc = ROC_navy_trade.3.d
@@ -14706,7 +15579,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -14766,7 +15638,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -14821,7 +15692,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -14876,7 +15746,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -14931,7 +15800,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -14986,7 +15854,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -15041,7 +15908,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -15096,7 +15962,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -15151,7 +16016,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -15235,7 +16099,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -15795,7 +16658,6 @@ news_event = {
 			not = {
 				or = {
 					tag = ROC
-					tag = GXC
 					tag = CHI
 					tag = PRC
 				}
@@ -15877,6 +16739,7 @@ country_event = {
 		drop_cosmetic_tag = yes
 		set_global_flag = ROC_RCKMT_party_win
 		set_global_flag = ROC_jiangjingguo_right
+		set_country_flag = Nanjing_event_over
 		mark_focus_tree_layout_dirty = yes
 		ai_chance = {
 			base = 25
@@ -16376,8 +17239,14 @@ country_event = {
 		}
 	}
 	option = {
-		name = KMT_spnode_shop_goods_array
-		add_to_variable = { ubs_save = 2000 }
+		name = Absolute_monarchy
+		set_portraits = {
+			character = ROC_Chen
+			civilian = {
+				large = "gfx/leaders/ROC/ROC_Chen2.dds"
+			}
+		}
+		set_country_leader_ideology = Absolute_monarchy
 		ai_chance = {
 			base = 25
 		}

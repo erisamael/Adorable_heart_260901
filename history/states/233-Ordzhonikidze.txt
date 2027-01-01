@@ -7,6 +7,8 @@ state = {
 		chromium = 40
 	}
 	history = {
+		set_state_flag = Soviet_union_state_area
+		set_state_flag = is_KUB_state_area
 		owner = SOV
 		add_core_of = SOV
 		set_state_flag = MGUZDQ
@@ -16,7 +18,7 @@ state = {
 		victory_points = {
 			9628
 			1
-		}  ##弗拉季高加索
+		}  ##奥尔忠尼启则
 		buildings = {
 			infrastructure = 2
 		}

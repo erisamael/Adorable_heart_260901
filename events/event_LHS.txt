@@ -3618,6 +3618,7 @@ country_event = {
     }
     is_triggered_only = no
     fire_only_once = no
+    mean_time_to_happen = { days = 2 }
     immediate = {
         set_country_flag = jzgc
         load_focus_tree = {
@@ -10834,7 +10835,7 @@ news_event = {
             }
         }
         hidden_effect = {
-            every_country = {
+            if = {
                 limit = {
                     or = {
                         is_in_faction_with = ELF
@@ -10849,7 +10850,6 @@ news_event = {
                         tag = PAO
                         tag = AHM
                         tag = LFC
-                        tag = LHS
                     }
                 }
                 set_variable = { adorable_heart_super_event_var = 116 }

@@ -2,9 +2,11 @@ state={
 	id=1140
 	name="STATE_1140"
 	provinces={
-		18184 15648
+		9906 15648 18182 18184
 	}
 	history = {
+		set_state_flag = is_BA_state_area
+		set_state_flag = is_KVO_orgin_state_area
 		owner = KVO
 		add_core_of = KVO
 		#add_core_of = AKK

@@ -6,6 +6,8 @@ state = {
 	local_supplies = 10.0
 
 	history = {
+		set_state_flag = is_BLR_state_area
+		set_state_flag = DVL_Eastern_Reichskommissariat
 		owner = ELT
 		add_core_of = ELT
 		set_state_flag = POLZDQ
@@ -26,7 +28,7 @@ state = {
 	}
 
 	provinces = {
-		216 304 331 360 386 3267 3293 6292 11216 11313 11370 14565 14560 11285 14558 14553 14551 14552 14550 14889 11322 14564 14562 215
+		216 304 331 360 386 3267 3293 6292 11216 11313 11370 14565 14560 11285 14558 14553 14551 14552 14550 14889 11322 215
 	}
 }
 

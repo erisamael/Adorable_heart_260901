@@ -1,4 +1,4 @@
-﻿capital = 373
+capital = 373
 oob = "NFA_1936"
 set_naval_oob = "NFA_1936_naval"
 set_research_slots = 4
@@ -331,3 +331,5 @@ if = {
 	}
 	set_air_oob = "NFA_1936_air_bba"
 }
+
+set_variable = { another_country_leader_group = 12 }

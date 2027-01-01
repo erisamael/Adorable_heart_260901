@@ -26,27 +26,6 @@ country_event = {
     }
 }
 
-state_event = {
-    #Generic "Land Granted" event
-    id = annex.2
-    immediate = {
-        log = "[GetDateText]: [Root.GetName]: event annex.2 FROM = [From.GetName]"
-    }
-    title = annex.2.t
-    desc = annex.2.d
-    is_triggered_only = yes
-    option = {
-        name = annex.2.a
-        ROOT = {
-            add_political_power = 5
-            add_opinion_modifier = {
-                target = FROM
-                modifier = KR_approves_of_govt
-            }
-        }
-    }
-}
-
 # Which cores to return?
 country_event = {
     id = annex.3
@@ -613,7 +592,7 @@ country_event = {
             tag_to_release = 55.owner
         }
         51 = {
-            add_core_of_target_and_transfer_if_owned = yes
+            # add_core_of_target_and_transfer_if_owned = yes   # 效果未定义（原本不生效），待补定义
         }
         annexation_event_option_effect = yes
     }
@@ -4051,18 +4030,6 @@ country_event = {
         set_country_flag = MYO_CONQ
         occupy_massive_country = yes
         annexation_event_option_effect = yes
-    }
-}
-
-#南幻想乡的命运
-country_event = {
-    id = annex.1018
-    title = annexation_SOUTH_FRA_CONQ
-    desc = annexation_SOUTH_FRA_CONQ_desc
-    is_triggered_only = yes
-    immediate = {
-        hidden_effect = {
-        }
     }
 }
 
@@ -9855,18 +9822,6 @@ country_event = {
     }
 }
 
-#东卡西米尔的命运
-country_event = {
-    id = annex.1078
-    title = annexation_EAST_POL_CONQ
-    desc = annexation_EAST_POL_CONQ_desc
-    is_triggered_only = yes
-    immediate = {
-        hidden_effect = {
-        }
-    }
-}
-
 #白俄罗斯的命运
 country_event = {
     id = annex.1079
@@ -10411,7 +10366,12 @@ country_event = {
         remove_targeted_core = yes
         every_state = {
             limit = {
-                has_state_flag = is_GEO_state_area
+                OR = {
+                    has_state_flag = is_GEO_state_area
+                    state = 231
+                    state = 585
+                    state = 1080
+                }
             }
             add_core_of = var:tag_to_release
         }
@@ -10929,7 +10889,7 @@ country_event = {
         every_state = {
             limit = {
                 or = {
-                    state = 561
+                    state = 1402
                     state = 657
                     state = 560
                     state = 409
@@ -10956,7 +10916,7 @@ country_event = {
     option = {
         name = annex.1089.c
         trigger = {
-            ountry_exists = EAM
+            country_exists = EAM
             EAM = { is_ally_of_ROOT = yes }
             is_chinese_country = yes
         }
@@ -11076,6 +11036,7 @@ country_event = {
                     state = 585
                     state = 187
                     state = 183
+                    state = 1000
                 }
             }
             add_core_of = TUR
@@ -11141,6 +11102,8 @@ country_event = {
                 or = {
                     state = 350
                     state = 352
+                    state = 417
+                    state = 819
                 }
             }
             add_core_of = KUR
@@ -11443,18 +11406,6 @@ country_event = {
     }
 }
 
-#阿斯特莱雅的命运
-country_event = {
-    id = annex.1096
-    title = annexation_LAN_CONQ
-    desc = annexation_LAN_CONQ_desc
-    is_triggered_only = yes
-    immediate = {
-        hidden_effect = {
-        }
-    }
-}
-
 #南阿拉伯半岛的命运
 country_event = {
     id = annex.1097
@@ -11570,7 +11521,9 @@ country_event = {
         every_state = {
             limit = {
                 has_state_flag = is_whole_Tresen_state_area
-                is_PAK_state_area = no
+                NOT = {
+                    has_state_flag = is_PAK_state_area
+                }
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = TAM
@@ -11725,7 +11678,9 @@ country_event = {
         every_state = {
             limit = {
                 has_state_flag = is_whole_Tresen_state_area
-                is_PAK_state_area = no
+                NOT = {
+                    has_state_flag = is_PAK_state_area
+                }
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = PER
@@ -11874,7 +11829,9 @@ country_event = {
         every_state = {
             limit = {
                 has_state_flag = is_whole_Tresen_state_area
-                is_PAK_state_area = no
+                NOT = {
+                    has_state_flag = is_PAK_state_area
+                }
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = AFG
@@ -11965,8 +11922,7 @@ country_event = {
                 }
             }
             AFG = {
-                remove_ideas = AFG_Matsuda_Arisa_head_of_government
-                remove_ideas = AFG_Shijou_Takane_head_of_government
+                AFG_clr_head_of_government = yes
                 add_country_leader_role = {
 		        	character = AFG_Komiya_Kaho
 		        	promote_leader = yes
@@ -12015,7 +11971,9 @@ country_event = {
         every_owned_state = {
             limit = {
                 has_state_flag = is_whole_Tresen_state_area
-                is_PAK_state_area = no
+                NOT = {
+                    has_state_flag = is_PAK_state_area
+                }
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = TAM
@@ -12034,7 +11992,9 @@ country_event = {
         every_owned_state = {
             limit = {
                 has_state_flag = is_whole_Tresen_state_area
-                is_PAK_state_area = no
+                NOT = {
+                    has_state_flag = is_PAK_state_area
+                }
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = PER
@@ -12053,7 +12013,9 @@ country_event = {
         every_owned_state = {
             limit = {
                 has_state_flag = is_whole_Tresen_state_area
-                is_PAK_state_area = no
+                NOT = {
+                    has_state_flag = is_PAK_state_area
+                }
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = AFG
@@ -12088,6 +12050,48 @@ country_event = {
         }
     }
     option = {
+        name = Unleash_a_loyal_government
+        trigger = {
+            TAM = { is_ally_of_ROOT = no }
+            PER = { is_ally_of_ROOT = no }
+            AFG = { is_ally_of_ROOT = no }
+            RAJ = { is_ally_of_ROOT = no }
+            NOT = { country_exists = PAK }
+        }
+        ai_chance = {
+            base = 100
+        }
+        set_temp_variable = {
+            tag_to_release = PAK
+        }
+        remove_targeted_core = yes
+        every_state = {
+            limit = {
+                OR = {
+                    region = 245
+                    state = 443
+                    state = 1256
+                    state = 1258
+                }
+                has_state_flag = is_PAK_state_area
+                is_claim_or_core_of_ROOT = no
+            }
+            add_core_of = PAK
+        }
+        release_targeted_tag = yes
+        annexation_event_option_effect = yes
+        ####
+        hidden_effect = {
+            PAK = {
+                PAK_Yun_Ru = {
+                    promote_leader = yes
+                }
+            }
+        }
+        
+        ####
+    }
+    option = {
         name = annex.transfer_to_RAJ
         trigger = {
             RAJ = { is_ally_of_ROOT = yes }
@@ -12097,7 +12101,7 @@ country_event = {
         }
         every_owned_state = {
             limit = {
-                is_PAK_state_area = yes
+                has_state_flag = is_PAK_state_area
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = RAJ
@@ -12115,7 +12119,7 @@ country_event = {
         }
         every_owned_state = {
             limit = {
-                is_PAK_state_area = yes
+                has_state_flag = is_PAK_state_area
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = TAM
@@ -12133,7 +12137,7 @@ country_event = {
         }
         every_owned_state = {
             limit = {
-                is_PAK_state_area = yes
+                has_state_flag = is_PAK_state_area
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = PER
@@ -12151,7 +12155,7 @@ country_event = {
         }
         every_owned_state = {
             limit = {
-                is_PAK_state_area = yes
+                has_state_flag = is_PAK_state_area
                 is_claim_or_core_of_ROOT = no
             }
             add_core_of = AFG
@@ -13974,12 +13978,13 @@ country_event = {
         every_state = {
             limit = {
                 or = {
-                    region = 117
+                    region = 279
                     region = 232
-                    region = 231
+                    region = 273
                     region = 121
                     region = 183
-                    state = 472
+                    region = 275
+                    region = 184
                 }
             }
             add_core_of = CAN
@@ -14578,7 +14583,8 @@ country_event = {
         #occupy
         name = annex.occupation
         trigger = {
-            MA = { is_ally_of_ROOT = no }
+            PAN = { is_ally_of_ROOT = no }
+            PAJ = { is_ally_of_ROOT = no }
         }
         ai_chance = {
             base = 0
@@ -15269,6 +15275,7 @@ country_event = {
             add_core_of = ELF
         }
         release_targeted_tag = yes
+        ELF = { set_cosmetic_tag = ELF_union }
         annexation_event_option_effect = yes
     }
     option = {

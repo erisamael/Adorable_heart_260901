@@ -5,6 +5,8 @@ state = {
 	state_category = two
 
 	history = {
+		set_state_flag = is_whole_Tresen_state_area
+		set_state_flag = is_Tresen_state_area
 		owner = PER
 		add_core_of = PER
 		add_core_of = ARM
@@ -19,7 +21,7 @@ state = {
 	}
 
 	provinces = {
-		4660 6642 6997 11708 12450 18472 18465 1636 18793
+		4660 6642 6997 11708 12450 18465 18472
 	}
 }
 

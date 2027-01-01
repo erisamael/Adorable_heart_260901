@@ -1847,6 +1847,19 @@ add_namespace = CHI_ShanXi_auto
 							picture = GFX_CHI_sunchuanfang
 							ideology = oligarchism
 						}
+						set_politics = {
+							ruling_party = neutrality
+							elections_allowed = no
+						}
+						add_popularity = {
+							ideology = neutrality
+							popularity = 0.2
+						}
+						set_party_name = {
+							ideology = neutrality
+							long_name = WUH_neutrality_party
+							name = WUH_neutrality_party
+						}
 					}
 				}
 
@@ -4104,6 +4117,8 @@ add_namespace = CHI_ShanXi_auto
 		is_triggered_only = yes
 		option = {
 			name = China.066.a
+			clr_country_flag = use_era_name
+			custom_effect_tooltip = will_not_use_era_name
 			set_global_flag = CHI_Xian_negotiations_end
 			add_stability = 0.2
 			add_political_power = 100
@@ -4334,14 +4349,14 @@ add_namespace = CHI_ShanXi_auto
 			}
 		}
 		option = {
-			name = China.069.c  ##国民党-汪兆铭
+			name = China.069.c  ##国民党-宋庆龄
 			ai_chance = { base = 10 }
-			trigger = { has_character = ROC_Wang_Jingwei }
-			add_popularity = { ideology = democratic popularity = 0.3 }
+			trigger = { has_character = ROC_songqingling }
+			add_popularity = { ideology = communism popularity = 0.3 }
 			meta_effect = {
 				text = {
 					set_politics = {
-						ruling_party = democratic
+						ruling_party = communism
 						last_election = "[CURRENT_DATE]"
 						election_frequency = 48
 						elections_allowed = yes
@@ -4349,18 +4364,10 @@ add_namespace = CHI_ShanXi_auto
 				}
 				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 			}
-			set_party_name = { ideology = democratic long_name = ROC_democratic_party_long name = ROC_democratic_party }
-			ROC_Wang_Jingwei = {
-				add_country_leader_role = {
-					country_leader = {
-						desc = ""
-						ideology = socialism
-						traits = { political_chameleon the_statist }
-						expire = "1999.1.1.1"
-						id = -1
-					}
-					promote_leader = yes
-				}
+			set_party_name = { ideology = communism long_name = ROC_RCKMT_party_long name = ROC_RCKMT_party }
+			promote_character = {
+				character = ROC_songqingling
+				ideology = Three_Principles_of_the_People_c
 			}
 			hidden_effect = {
 				news_event = {
@@ -4370,9 +4377,9 @@ add_namespace = CHI_ShanXi_auto
 			}
 		}
 		option = {
-			name = China.069.d  ##国民党-蒋介石
+			name = China.069.d  ##国民党-宋教仁
 			ai_chance = { base = 10 }
-			trigger = { has_character = ROC_Chiang_Kaishek }
+			trigger = { has_character = ROC_Song_Jiaoren }
 			add_popularity = { ideology = democratic popularity = 0.3 }
 			meta_effect = {
 				text = {
@@ -4385,18 +4392,10 @@ add_namespace = CHI_ShanXi_auto
 				}
 				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 			}
-			set_party_name = { ideology = democratic long_name = ROC_democratic_party_long name = ROC_democratic_party }
-			ROC_Chiang_Kaishek = {
-				add_country_leader_role = {
-					country_leader = {
-						desc = ""
-						ideology = Three_Principles_of_the_People_d
-						traits = { weicao wuliu }
-						expire = "1999.1.1.1"
-						id = -1
-					}
-					promote_leader = yes
-				}
+			set_party_name = { ideology = democratic long_name = ROC_KMT_Constitutionalists_party_long name = ROC_democratic_party }
+			promote_character = {
+				character = ROC_Song_Jiaoren
+				ideology = Three_Principles_of_the_People_d
 			}
 			hidden_effect = {
 				news_event = {
@@ -6491,6 +6490,8 @@ add_namespace = CHI_ShanXi_auto
 			CHI_remove_all_ideas = yes
 			if = {
 				limit = { has_completed_focus = CHI_focus_promote_YCP }
+				clr_country_flag = use_era_name
+				custom_effect_tooltip = will_not_use_era_name
 				complete_national_focus = CHI_focus_Adolf_of_Eastern
 				set_party_name = { ideology = fascism name = CHI_United_Youth_Party long_name = CHI_United_Youth_Party_long }
 				set_politics = {
@@ -6506,6 +6507,7 @@ add_namespace = CHI_ShanXi_auto
 			}
 			if = {
 				limit = { has_completed_focus = CHI_focus_form_new_party }
+				custom_effect_tooltip = will_use_new_era_name
 				complete_national_focus = CHI_focus_New_Mandate_of_heaven
 				set_party_name = { ideology = neutrality name = CHI_United_Party long_name = CHI_United_Party_long }
 				set_politics = {
@@ -6717,9 +6719,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.801.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 2 }
 			check_variable = { PWDP_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6743,9 +6747,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.802.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 2 }
 			not = { check_variable = { PWDP_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6770,9 +6776,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.803.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 3 }
 			check_variable = { Cadets_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6796,9 +6804,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.804.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 3 }
 			not = { check_variable = { Cadets_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6823,9 +6833,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.805.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 4 }
 			check_variable = { ZhiGong_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6849,9 +6861,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.806.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 4 }
 			not = { check_variable = { ZhiGong_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6876,9 +6890,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.807.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 6 }
 			check_variable = { CLU_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6902,9 +6918,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.808.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 6 }
 			not = { check_variable = { CLU_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6929,9 +6947,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.809.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 7 }
 			check_variable = { GongChe_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6955,9 +6975,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.810.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 7 }
 			not = { check_variable = { GongChe_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -6982,9 +7004,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.811.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 8 }
 			check_variable = { Youth_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7008,9 +7032,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.812.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 8 }
 			not = { check_variable = { Youth_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7035,9 +7061,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.813.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 9 }
 			check_variable = { North_Army_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7061,9 +7089,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.814.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 9 }
 			not = { check_variable = { North_Army_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7088,9 +7118,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.815.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 10 }
 			check_variable = { South_Army_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7114,9 +7146,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.816.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 10 }
 			not = { check_variable = { South_Army_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7141,9 +7175,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.817.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 11 }
 			check_variable = { Honour_Emperor_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7167,9 +7203,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.818.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 11 }
 			not = { check_variable = { Honour_Emperor_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7194,9 +7232,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.819.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_main_party_array = 12 }
 			check_variable = { Innovation_Alliance_faction_seat < 57 }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {
@@ -7220,9 +7260,11 @@ add_namespace = CHI_ShanXi_auto
 		desc = China.820.desc
 		#is_triggered_only = yes
 		trigger = {
+			tag = CHI
 			is_in_array = { CHI_minor_party_array = 12 }
 			not = { check_variable = { Innovation_Alliance_faction_seat < 57 } }
 		}
+		mean_time_to_happen = { days = 2 }
 		immediate = {
 			if = {
 				limit = {

@@ -1571,22 +1571,25 @@ defined_text = {
 }
 
 defined_text = {
-	name = compatible_culture_colour
+	name = get_culture_icon
 	text = {
 		trigger = {
-			controller = {
-				is_in_array = {
-					array = compatible_culture_array
-					value = PREV.state_culture
-				}
-			}
+			has_variable = state_culture
 		}
-		localization_key = G
-	}
-	text = {
-		localization_key = R
+		localization_key = GFX_[?state_culture.GetTokenKey]
 	}
 }
+
+defined_text = {
+	name = Get_state_culture_desc
+	text = {
+		trigger = {
+			has_variable = state_culture
+		}
+		localization_key = [?state_culture.GetTokenKey]_desc
+	}
+}
+
 ### Alerts ###
 defined_text = {
 	name = GetIncomingWarAlertMessage

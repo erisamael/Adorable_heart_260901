@@ -10,6 +10,7 @@ state_category = zero
 	impassable = yes
 
 	history = {
+		set_state_flag = NOR_state_area
 		owner = NOR
 		add_core_of = NOR
 		buildings = {

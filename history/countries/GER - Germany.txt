@@ -1,4 +1,4 @@
-﻿capital = 4
+capital = 4
 #维也纳
 set_convoys = 200
 set_stability = 0.75

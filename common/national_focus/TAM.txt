@@ -73,12 +73,10 @@ focus_tree = {
 			}
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
 			ai_will_do = {
-				base = 100
+				base = 0
 			}
 			allow_branch = {
-				not = {
-					has_country_flag = TAM_bop_end
-				}
+				always = no
 			}
 			completion_reward = {
 				add_ideas = TAM_idea_politics_government
@@ -98,7 +96,7 @@ focus_tree = {
 				focus = TAM_focus_start_1
 			}
 			ai_will_do = {
-				base = 100
+				base = 10
 			}
 			relative_position_id = TAM_focus_start_1
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
@@ -216,7 +214,7 @@ focus_tree = {
 			relative_position_id = TAM_focus_start_1
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
 			ai_will_do = {
-				base = 100
+				base = 10
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
@@ -244,9 +242,6 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_start_1
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
-			ai_will_do = {
-				factor = 0
-			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
 				add_political_power = 50
@@ -310,9 +305,6 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_start_1
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
-			ai_will_do = {
-				factor = 0
-			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
 				add_political_power = 50
@@ -377,7 +369,7 @@ focus_tree = {
 				focus = TAM_focus_start_2
 			}
 			ai_will_do = {
-				base = 100
+				base = 10
 			}
 			relative_position_id = TAM_focus_start_2
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
@@ -417,7 +409,7 @@ focus_tree = {
 			relative_position_id = TAM_focus_start_4
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
 			ai_will_do = {
-				base = 100
+				base = 10
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
@@ -484,9 +476,6 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_start_4
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
-			ai_will_do = {
-				factor = 0
-			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
 				add_political_power = 100
@@ -552,9 +541,6 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_start_6
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
-			ai_will_do = {
-				factor = 0
-			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
 				add_political_power = 100
@@ -597,7 +583,7 @@ focus_tree = {
 			relative_position_id = TAM_focus_start_1
 			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
 			ai_will_do = {
-				base = 100
+				base = 10
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_idea_Debate_Focus_tt
@@ -725,486 +711,7 @@ focus_tree = {
 				}
 				hidden_effect = {
 				#既然政治斗争已经结束，那么就没有必要再留着平衡的特质了
-					TAM_Curren_Chan = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Curren_Chan
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Nishino_Flower = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Nishino_Flower
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Inari_One = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Inari_One
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Rice_Shower = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Rice_Shower
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Mihono_Bourbon = {
-						remove_trait = {
-							slot = army_chief
-							trait = TAM_balance_right_Mihono_Bourbon
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Seiun_Sky = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Seiun_Sky
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Gold_Ship = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_right_Gold_Ship
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_El_Condor_Pasa = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_left_El_Condor_Pasa
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Daiwa_Scarlet = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_right_Daiwa_Scarlet
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Zenno_Rob_Roy = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Zenno_Rob_Roy
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Daitaku_Helios = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Daitaku_Helios
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Ines_Fujin = {
-						remove_trait = {
-							slot = theorist
-							trait = TAM_balance_left_Ines_Fujin
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Cheval_Grand = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Cheval_Grand
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Verxina = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Verxina
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Sweep_Tosho = {
-						remove_trait = {
-							slot = air_chief
-							trait = TAM_balance_right_Sweep_Tosho
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_North_Flight = {
-						remove_trait = {
-							slot = air_chief
-							trait = TAM_balance_left_North_Flight
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Eishin_Flash = {
-						remove_trait = {
-							slot = army_chief
-							trait = TAM_balance_left_Eishin_Flash
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Matikane_fukukitaru = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Matikane_fukukitaru
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Calstone_Light_O = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_left_Calstone_Light_O
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Neo_Universe = {
-						remove_trait = {
-							slot = navy_chief
-							trait = TAM_balance_right_Neo_Universe
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Daiichi_Ruby = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_right_Daiichi_Ruby
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Mejiro_Dober = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Mejiro_Dober
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Chrono_Genesis = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_Chrono_Genesis
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Hishi_Miracle = {
-						remove_trait = {
-							slot = navy_chief
-							trait = TAM_balance_right_Hishi_Miracle
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Tamamo_Cross = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_right_Tamamo_Cross
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Taiki_Shuttle = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_left_Taiki_Shuttle
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Agnes_Tachyon = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Agnes_Tachyon
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Ikuno_Dictus = {
-						remove_trait = {
-							slot = theorist
-							trait = TAM_balance_left_Ikuno_Dictus
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Air_Shakur = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_Air_Shakur
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Air_Groove = {
-						remove_trait = {
-							slot = theorist
-							trait = TAM_balance_left_Air_Groove
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Nice_Nature = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_hard_Nice_Nature
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Silence_Suzuka = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_hard_Silence_Suzuka
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Manhattan_Cafe = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_left_hard_Manhattan_Cafe
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Sakura_Bakushin_O = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_left_hard_Sakura_Bakushin_O
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Fuji_Kiseki = {
-						remove_trait = {
-							slot = theorist
-							trait = TAM_balance_left_hard_Fuji_Kiseki
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Symboli_Rudolf = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_hard_Symboli_Rudolf
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Tokai_Teio = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_hard_Tokai_Teio
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Smart_Falcon = {
-						remove_trait = {
-							slot = political_advisor
-							trait = TAM_balance_right_hard_Smart_Falcon
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Haru_Urara = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_right_hard_Haru_Urara
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
-					TAM_Mayano_Top_Gun = {
-						remove_trait = {
-							slot = high_command
-							trait = TAM_balance_right_hard_Mayano_Top_Gun
-						}
-						if = {
-							limit = { 
-								has_character_flag = TAM_balance_no
-							}
-							clr_character_flag = TAM_balance_no
-						}
-					}
+					TAM_bop_drop_all = yes
 				}
 				mark_focus_tree_layout_dirty = yes
 			}
@@ -1700,7 +1207,7 @@ focus_tree = {
 		focus = {
 			id = TAM_focus_for_civil_war_1
 			icon = GFX_focus_generic_provoke_border_clashes 
-			x = 13
+			x = 7
 			y = 0
 			cost = 1
 			continue_if_invalid = no
@@ -1714,7 +1221,14 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 50
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+				modifier = {
+					
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -1744,7 +1258,11 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 50
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -1758,6 +1276,24 @@ focus_tree = {
 					bonus = 0.25
 					uses = 1
 				}
+				#设置补给中心
+				1265 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 7560
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = 7560
+						instant_build = yes
+					}
+				}
+				build_railway = {
+					path = { 7560 10357 10414 7618 }
+				}
 				division_template = {
 					name = "马娘游击团"
 					regiments = {
@@ -1765,7 +1301,7 @@ focus_tree = {
 						umamusume = { x = 1 y = 0 }
 						umamusume = { x = 2 y = 0 }
 					}
-					 
+					is_locked = yes
 				}
 				capital_scope = {
 					create_unit = {
@@ -1788,6 +1324,13 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_for_civil_war_1
 			}
+			ai_will_do = {
+				base = 50
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+			}
 			#mutually_exclusive = {
 			#	focus = TAM_focus_for_civil_war_2
 			#}
@@ -1802,19 +1345,22 @@ focus_tree = {
 					days = 210
 				}
 				#设置补给中心
-				1042 = {
+				804 = {
 					add_building_construction = {
 						type = supply_node
 						level = 1
-						province = 10417
+						province = 1384
 						instant_build = yes
 					}
 					add_building_construction = {
 						type = bunker
 						level = 2
-						province = 10417
+						province = 1384
 						instant_build = yes
 					}
+				}
+				build_railway = {
+					path = { 1384 18659 18686 18680 1554 }
 				}
 				division_template = {
 					name = "国民民兵"
@@ -1823,7 +1369,7 @@ focus_tree = {
 						irregular_infantry = { x = 1 y = 0 }
 						irregular_infantry = { x = 2 y = 0 }
 					}
-					 
+					is_locked = yes
 				}
 				capital_scope = {
 					create_unit = {
@@ -1850,7 +1396,11 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 49
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -1884,7 +1434,11 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 49
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -1952,6 +1506,13 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
+			ai_will_do = {
+				base = 49
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+			}
 			completion_reward = {
 				modify_timed_idea = {
 					idea = TAM_idea_timed_defence
@@ -1985,6 +1546,13 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
+			ai_will_do = {
+				base = 49
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+			}
 			completion_reward = {
 				modify_timed_idea = {
 					idea = TAM_idea_timed_defence
@@ -2018,7 +1586,11 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 48
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -2058,7 +1630,11 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 48
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -2066,8 +1642,22 @@ focus_tree = {
 					idea = TAM_idea_timed_attack
 					days = 31
 				}
+				1042 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 15970
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 3
+						province = 15970
+						instant_build = yes
+					}
+				}
 				build_railway = {
-					path = { 12465 1493 7635 7563 }
+					path = { 15970 18656 4467 15540 12581 18621 18674 18685 11687 }
 				}
 				420 = {
 					add_dynamic_modifier = {
@@ -2107,6 +1697,13 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
+			ai_will_do = {
+				base = 48
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+			}
 			completion_reward = {
 				modify_timed_idea = {
 					idea = TAM_idea_timed_defence
@@ -2150,24 +1747,31 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
+			ai_will_do = {
+				base = 48
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+			}
 			completion_reward = {
 				modify_timed_idea = {
 					idea = TAM_idea_timed_defence
 					days = 31
 				}
-				1265 = {
+				1266 = {
 					add_building_construction = {
 						type = supply_node
 						level = 1
-						province = 7560
+						province = 10742
 						instant_build = yes
 					}
 					build_railway = {
-						path = { 10742 4482 7560 }
+						path = { 10742 18673 18684 1554 }
 					}
 					add_building_construction = {
 						type = bunker
-						province = 7560
+						province = 4549
 						level = 3
 						instant_build = yes
 					}
@@ -2193,7 +1797,11 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			ai_will_do = {
-				base = 15
+				base = 47
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -2208,7 +1816,7 @@ focus_tree = {
 						umamusume = { x = 1 y = 0 }
 						umamusume = { x = 2 y = 0 }
 					}
-					 
+					is_locked = yes
 				}
 				capital_scope = {
 					create_unit = {
@@ -2238,6 +1846,13 @@ focus_tree = {
 				has_global_flag = Tresen_civil_war_has_end
 			}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
+			ai_will_do = {
+				base = 47
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
+			}
 			completion_reward = {
 				modify_timed_idea = {
 					idea = TAM_idea_timed_defence
@@ -2250,7 +1865,7 @@ focus_tree = {
 						irregular_infantry = { x = 1 y = 0 }
 						irregular_infantry = { x = 2 y = 0 }
 					}
-					 
+					is_locked = yes
 				}
 				capital_scope = {
 					create_unit = {
@@ -2278,7 +1893,11 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_RESEARCH}
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
 			ai_will_do = {
-				base = 1500
+				base = 200
+				modifier = {
+					has_war = yes
+					add = 2000
+				}
 			}
 			completion_reward = {
 				if = {
@@ -2316,12 +1935,13 @@ focus_tree = {
 						mot_artillery_brigade = { x = 3 y = 0 }
 						light_armor = { x = 4 y = 0 }
 					}
+					is_locked = yes
 				}
 				capital_scope = {
 					create_unit = {
 						division = "name = \"马娘攻击师\" division_template = \"马娘攻击师\" start_experience_factor = 1 start_manpower_factor = 1 start_equipment_factor = 1"
-							owner = TAM
-							count = 2
+						owner = TAM
+						count = 2
 					}
 				}
 			}
@@ -2331,7 +1951,7 @@ focus_tree = {
 			id = TAM_focus_Magic_Research_Restart_1
 			icon = GFX_focus_generic_improve_the_administration
 			x = 7
-			y = 12
+			y = 23
 			cost = 5
 			continue_if_invalid = no
 			cancel_if_invalid = yes
@@ -2356,6 +1976,12 @@ focus_tree = {
             	    remove_dynamic_modifier = {
             	        modifier = TAM_state_danger_originium_left
             	    }
+					add_building_construction = {
+						type = nuclear_facility
+						level = 1
+						province = 12465
+						instant_build = yes
+					}
             	}
 				add_resource = {
 					type = originium
@@ -3213,6 +2839,9 @@ focus_tree = {
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
+			ai_will_do = {
+				base = 90
+			}
 			prerequisite = {
 				focus = TAM_focus_Magic_Research_Restart_24
 				focus = TAM_focus_Magic_Research_Restart_25
@@ -3229,8 +2858,8 @@ focus_tree = {
 		focus = {
 			id = TAM_focus_Army_1
 			icon = GFX_focus_generic_advanced_military_studies
-			x = 38
-			y = 5
+			x = 45
+			y = 3
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
@@ -3303,7 +2932,7 @@ focus_tree = {
 			relative_position_id = TAM_focus_Army_1
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			ai_will_do = {
-				base = 33
+				base = 15
 			}
 			completion_reward = {
 				army_experience = 25
@@ -3321,6 +2950,9 @@ focus_tree = {
 						instant_build = yes
 					}
 				}
+				set_technology = {
+					motorised_infantry = 1
+				}
 			}
 		}
 	#陆军坦克和坦克衍生车辆
@@ -3336,7 +2968,7 @@ focus_tree = {
 				focus = TAM_focus_Army_1
 			}
 			ai_will_do = {
-				base = 77
+				base = 15
 			}
 			relative_position_id = TAM_focus_Army_1
 			search_filters = {FOCUS_FILTER_ARMY_XP}
@@ -3357,57 +2989,50 @@ focus_tree = {
 						instant_build = yes
 					}
 				}
-				#hidden_effect = {
-				#	if = {
-				#		limit = { 
-				#			is_ai = yes
-				#		}
-						create_equipment_variant = {
-							name = "特雷森巡航者"
-							type = medium_tank_chassis_1
-							design_team = mio:Tresen_medium_tank_organization
-							parent_version = 0
-							modules = {
-								main_armament_slot = tank_medium_cannon
-								turret_type_slot = tank_medium_two_man_tank_turret
-								suspension_type_slot = tank_bogie_suspension
-								armor_type_slot = tank_riveted_armor
-								engine_type_slot = tank_diesel_engine
-								special_type_slot_1 = empty
-								special_type_slot_2 = empty
-								special_type_slot_3 = empty
-								special_type_slot_4 = empty
-							}
-							upgrades = {
-								tank_nsb_engine_upgrade = 0
-								tank_nsb_armor_upgrade = 0
-							}
-							icon = "GFX_SOV_improved_medium_tank_medium"
-						}
-						create_equipment_variant = {
-							name = "特雷森竞速者"
-							type = medium_tank_chassis_2
-							design_team = mio:Tresen_medium_tank_organization
-							parent_version = 0
-							modules = {
-								main_armament_slot = tank_medium_cannon
-								turret_type_slot = tank_medium_two_man_tank_turret
-								suspension_type_slot = tank_bogie_suspension
-								armor_type_slot = tank_riveted_armor
-								engine_type_slot = tank_diesel_engine
-								special_type_slot_1 = additional_machine_guns
-								special_type_slot_2 = empty
-								special_type_slot_3 = empty
-								special_type_slot_4 = empty
-							}
-							upgrades = {
-								tank_nsb_engine_upgrade = 2
-								tank_nsb_armor_upgrade = 4
-							}
-							icon = "GFX_SOV_improved_medium_tank_medium"
-						}
-					#}
-				#}
+				create_equipment_variant = {
+					name = "特雷森巡航者"
+					type = medium_tank_chassis_1
+					design_team = mio:Tresen_medium_tank_organization
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_medium_cannon
+						turret_type_slot = tank_medium_two_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_riveted_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = empty
+						special_type_slot_2 = empty
+						special_type_slot_3 = empty
+						special_type_slot_4 = empty
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 0
+						tank_nsb_armor_upgrade = 0
+					}
+					icon = "GFX_SOV_improved_medium_tank_medium"
+				}
+				create_equipment_variant = {
+					name = "特雷森竞速者"
+					type = medium_tank_chassis_2
+					design_team = mio:Tresen_medium_tank_organization
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_medium_cannon
+						turret_type_slot = tank_medium_two_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_riveted_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = additional_machine_guns
+						special_type_slot_2 = empty
+						special_type_slot_3 = empty
+						special_type_slot_4 = empty
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 2
+						tank_nsb_armor_upgrade = 4
+					}
+					icon = "GFX_SOV_improved_medium_tank_medium"
+				}
 			}
 		}
 		focus = {
@@ -3425,12 +3050,19 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			ai_will_do = {
 				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			completion_reward = {
 				add_ideas = TAM_idea_Army_Infantry_02
 				add_equipment_to_stockpile = {
 					type = infantry_equipment
 					amount = 2500
+				}
+				set_technology = {
+					tech_maintenance_company = 1
 				}
 			}
 		}
@@ -3449,12 +3081,19 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			ai_will_do = {
 				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			completion_reward = {
 				add_ideas = TAM_idea_Army_Infantry_03
 				add_equipment_to_stockpile = {
 					type = artillery_equipment
 					amount = 150
+				}
+				set_technology = {
+					interwar_antitank = 1
 				}
 			}
 		}
@@ -3473,6 +3112,10 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			ai_will_do = {
 				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			completion_reward = {
 				add_ideas = TAM_idea_Army_Infantry_04
@@ -3497,6 +3140,10 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			ai_will_do = {
 				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			completion_reward = {
 				add_ideas = TAM_idea_Army_Infantry_05
@@ -3526,9 +3173,14 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			ai_will_do = {
 				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			completion_reward = {
 				add_mastery_bonus = {
+					name = infantry
 					track = infantry
 					bonus = 0.15
 					days = 365
@@ -3561,6 +3213,13 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_Army_4
 			}
+			ai_will_do = {
+				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
+			}
 			relative_position_id = TAM_focus_Army_4
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			completion_reward = {
@@ -3578,6 +3237,9 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_Army_4
 			}
+			ai_will_do = {
+				base = 15
+			}
 			relative_position_id = TAM_focus_Army_4
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			#bypass = {
@@ -3585,11 +3247,8 @@ focus_tree = {
 			#}
 			completion_reward = {
 				add_ideas = TAM_idea_Army_Cavalry_03
-				add_tech_bonus = {
-					name = motorized_bonus
-					bonus = 1
-					uses = 1
-					technology = motorised_infantry
+				set_technology = {
+					tech_field_hospital = 1
 				}
 			}
 		}
@@ -3608,6 +3267,9 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			completion_reward = {
 				add_ideas = TAM_idea_Army_Cavalry_04
+				set_technology = {
+					tech_logistics_company = 1
+				}
 			}
 		}
 		focus = {
@@ -3631,6 +3293,15 @@ focus_tree = {
 					uses = 1
 					category = motorized_equipment
 				}
+				hidden_effect = {
+					if = {
+						limit = {
+							is_ai = yes
+						}
+						set_sub_doctrine = mission_type_tactics
+						army_experience = -100
+					}
+				}
 			}
 		}
 		focus = {
@@ -3651,6 +3322,7 @@ focus_tree = {
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			completion_reward = {
 				add_mastery_bonus = {
+					name = combat_support
 					track = combat_support
 					bonus = 0.15
 					days = 365
@@ -3684,6 +3356,13 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_Army_5
 			}
+			ai_will_do = {
+				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
+			}
 			relative_position_id = TAM_focus_Army_5
 			search_filters = {FOCUS_FILTER_ARMY_XP}
 			completion_reward = {
@@ -3706,6 +3385,13 @@ focus_tree = {
 			cancel_if_invalid = yes
 			prerequisite = {
 				focus = TAM_focus_Army_5
+			}
+			ai_will_do = {
+				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			relative_position_id = TAM_focus_Army_5
 			search_filters = {FOCUS_FILTER_ARMY_XP}
@@ -3826,6 +3512,13 @@ focus_tree = {
 			}
 			prerequisite = {
 				focus = TAM_focus_Army_Inf_7
+			}
+			ai_will_do = {
+				base = 15
+				modifier = {
+					has_war = no
+					add = -14
+				}
 			}
 			relative_position_id = TAM_focus_Army_1
 			search_filters = {FOCUS_FILTER_ARMY_XP}
@@ -3988,13 +3681,7 @@ focus_tree = {
 
 				hidden_effect = {
 					set_technology = {TAM_umamusume_technology = 1}
-					remove_ideas = TAM_Nice_Nature_head_of_government #去掉副领袖
-					remove_ideas = TAM_Nice_Nature_head_of_government_0
-					remove_ideas = TAM_Symboli_Rudolf_head_of_government 
-					remove_ideas = TAM_Air_Groove_head_of_government
-					remove_ideas = TAM_Nishino_Flower_head_of_government
-					remove_ideas = TAM_Neo_Universe_head_of_government
-					remove_ideas = TAM_Silence_Suzuka_head_of_government
+					TAM_clr_head_of_government = yes
 					set_party_name = {
 						ideology = neutrality
 						long_name = TAM_Messiah_neutrality
@@ -4085,9 +3772,9 @@ focus_tree = {
 	###马娘部队
 		focus = {
 			id = TAM_focus_UmaMusume_1
-			icon = GFX_goal_SOV_youjun_girl
-			x = 45
-			y = 0
+			icon = GFX_focus_TAM_icon
+			x = 36
+			y = 12
 			cost = 3
 			continue_if_invalid = no
 			cancel_if_invalid = yes
@@ -4097,9 +3784,10 @@ focus_tree = {
 				base = 0
 				modifier = {
 					date > 1939.1.1
-					add = 100
+					add = 99
 				}
 			}
+			search_filters = {FOCUS_FILTER_ARMY_XP}
 			completion_reward = {
 				army_experience = 50
 				add_ideas = TAM_idea_Army_umamusume
@@ -4107,8 +3795,8 @@ focus_tree = {
 		}
 		focus = {
 			id = TAM_focus_UmaMusume_2
-			icon = GFX_focus_generic_horse_studs
-			x = 0
+			icon = "GFX_TAM_goal_championship_hero_2"
+			x = -2
 			y = 1
 			cost = 3
 			continue_if_invalid = no
@@ -4118,7 +3806,11 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_UmaMusume_1
 			ai_will_do = {
-				base = 10
+				base = 1
+				modifier = {
+					date > 1939.4.1
+					add = 99
+				}
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_tt_umamusume_focus_level_up
@@ -4126,7 +3818,7 @@ focus_tree = {
 		}
 		focus = {
 			id = TAM_focus_UmaMusume_3
-			icon = GFX_focus_generic_military_academy
+			icon = "GFX_TAM_goal_championship_hero_3"
 			x = 0
 			y = 2
 			cost = 3
@@ -4137,7 +3829,11 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_UmaMusume_1
 			ai_will_do = {
-				base = 10
+				base = 1
+				modifier = {
+					date > 1939.7.1
+					add = 99
+				}
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_tt_umamusume_focus_level_up
@@ -4145,8 +3841,8 @@ focus_tree = {
 		}
 		focus = {
 			id = TAM_focus_UmaMusume_4
-			icon = GFX_focus_PER_modern_cataphract
-			x = 0
+			icon = "GFX_TAM_goal_championship_hero_4"
+			x = -2
 			y = 3
 			cost = 3
 			continue_if_invalid = no
@@ -4156,7 +3852,11 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_UmaMusume_1
 			ai_will_do = {
-				base = 10
+				base = 1
+				modifier = {
+					date > 1939.10.1
+					add = 99
+				}
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_tt_umamusume_focus_level_up
@@ -4164,7 +3864,7 @@ focus_tree = {
 		}
 		focus = {
 			id = TAM_focus_UmaMusume_5
-			icon = GFX_goal_generic_cavalry
+			icon = "GFX_TAM_goal_championship_hero_5"
 			x = 0
 			y = 4
 			cost = 3
@@ -4175,16 +3875,20 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_UmaMusume_1
 			ai_will_do = {
-				base = 10
+				base = 1
+				modifier = {
+					date > 1940.1.1
+					add = 99
+				}
 			}
 			completion_reward = {
 				custom_effect_tooltip = TAM_tt_umamusume_focus_level_up
 			}
 		}
 		focus = {
-			id = TAM_focus_UmaMusume_10
-			icon = GFX_focus_TAM_icon
-			x = 0
+			id = TAM_focus_UmaMusume_6
+			icon = GFX_TAM_goal_championship_hero_1
+			x = -2
 			y = 5
 			cost = 3
 			continue_if_invalid = no
@@ -4194,7 +3898,11 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_UmaMusume_1
 			ai_will_do = {
-				base = 10
+				base = 1
+				modifier = {
+					date > 1940.7.1
+					add = 99
+				}
 			}
 			completion_reward = {
 				add_ideas = TAM_idea_champion_money
@@ -4322,7 +4030,7 @@ focus_tree = {
 		}
 		focus = {
 			id = TAM_focus_civil_war_3
-			icon = GFX_focus_generic_advanced_military_studies
+			icon = GFX_focus_generic_provoke_border_clashes
 			x = 1
 			y = 1
 			cost = 1
@@ -5000,9 +4708,9 @@ focus_tree = {
 		}
 		focus = {
 			id = TAM_focus_civil_war_16
-			icon = GFX_focus_AFG_defender_of_central_asia
+			icon = GFX_TAM_goal_championship_hero_6
 			x = 0
-			y = 5
+			y = 7
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
@@ -5021,6 +4729,7 @@ focus_tree = {
 			relative_position_id = TAM_focus_civil_war_1
 			search_filters = {FOCUS_FILTER_CONSOLIDATION_FACTION_GOAL_FILTER}
 			available = {
+				is_subject = no
 				OR = { 
 					PER = { is_ally_with = ROOT }
 					PER = { exists = no }
@@ -5062,7 +4771,53 @@ focus_tree = {
 				#custom_effect_tooltip = Tresen_civil_war_has_end
 				add_stability = -1
 				add_war_support = -1
+				custom_effect_tooltip = TAM_delete_civil_unit_tt
 				hidden_effect = {
+					if = {
+						limit = {
+							has_template = "马娘攻击师"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "马娘攻击师"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "国民游击队"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "国民游击队"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "马娘保安团"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "马娘保安团"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "国民民兵"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "国民民兵"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "马娘游击团"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "马娘游击团"
+                	        disband = yes
+                	    }
+					}
 					every_state = {
 						limit = {
 							has_dynamic_modifier = TAM_state_modifier_guerrilla
@@ -5125,8 +4880,53 @@ focus_tree = {
 					set_cosmetic_tag = Tresen_Federation
 				}
 				custom_effect_tooltip = Tresen_civil_war_has_end
-				
+				custom_effect_tooltip = TAM_delete_civil_unit_tt
 				hidden_effect = {
+					if = {
+						limit = {
+							has_template = "马娘攻击师"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "马娘攻击师"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "国民游击队"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "国民游击队"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "马娘保安团"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "马娘保安团"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "国民民兵"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "国民民兵"
+                	        disband = yes
+                	    }
+					}
+					if = {
+						limit = {
+							has_template = "马娘游击团"
+						}
+						delete_unit_template_and_units = {
+                	        division_template = "马娘游击团"
+                	        disband = yes
+                	    }
+					}
 					every_controlled_state = {
 						limit = {
 							has_dynamic_modifier = TAM_state_modifier_guerrilla
@@ -5213,8 +5013,8 @@ focus_tree = {
 			id = TAM_focus_civil_war_24
 			icon = GFX_focus_generic_truck
 			cost = 2
-			x = -2
-			y = 0
+			x = -1
+			y = -2
 			relative_position_id = TAM_focus_civil_war_16
 			ai_will_do = {
 				base = 0
@@ -5258,7 +5058,7 @@ focus_tree = {
 					}
 				}
 				build_railway = {
-					path = { 4893 13617 7990 10890 }
+					path = { 4893 13617 18799 10890 }
 				}
 			}
 		}
@@ -5266,8 +5066,8 @@ focus_tree = {
 			id = TAM_focus_civil_war_25
 			icon = GFX_focus_renounce_the_treaty_of_trianon
 			cost = 2
-			x = 2
-			y = 0
+			x = 1
+			y = -2
 			relative_position_id = TAM_focus_civil_war_16
 			ai_will_do = {
 				base = 0
@@ -5346,8 +5146,8 @@ focus_tree = {
 			id = TAM_focus_civil_war_26
 			icon = GFX_focus_ITA_corpo_volontari_della_liberta
 			cost = 2
-			x = 0
-			y = 1
+			x = 2
+			y = -1
 			relative_position_id = TAM_focus_civil_war_16
 			ai_will_do = {
 				base = 0
@@ -5377,7 +5177,23 @@ focus_tree = {
 				set_cosmetic_tag = Tresen_Federation
 				every_state = {
 					limit = {
-						is_tresen_tag = yes
+						OR = {
+							AND = {
+								region = 136
+								owner = {
+									NOT = {
+										tag = SOV
+									}
+								}
+							}
+							region = 162
+							region = 116
+							state = 413
+							state = 998
+							state = 417
+							state = 421
+							state = 1247
+						}
 					}
 					add_core_of = ROOT
 				}
@@ -5397,8 +5213,8 @@ focus_tree = {
 			id = TAM_focus_civil_war_27
 			icon = GFX_focus_ITA_corpo_volontari_della_liberta
 			cost = 4
-			x = -8
-			y = -5
+			x = -13
+			y = -7
 			relative_position_id = TAM_focus_civil_war_16
 			ai_will_do = {
 				base = 2000
@@ -5474,6 +5290,9 @@ focus_tree = {
 						modifier = TAM_state_non_war_zone
 					}
 				}
+				hidden_effect = {
+					set_country_flag = TAM_flag_local_war
+				}
 			}
 		}
 		focus = {
@@ -5497,6 +5316,15 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_civil_war_27
 			}
+			completion_reward = {
+				hidden_effect = {
+					AFG = {
+						set_country_flag = AFG_flag_win_small_war
+						country_event = AFG.2
+					}
+					clr_country_flag = TAM_flag_local_war
+				}
+			}
 		}
 		focus = {
 			id = TAM_focus_civil_war_18
@@ -5518,6 +5346,14 @@ focus_tree = {
 			#}
 			prerequisite = {
 				focus = TAM_focus_civil_war_27
+			}
+			completion_reward = {
+				hidden_effect = {
+					AFG = {
+						set_country_flag = AFG_flag_lose_small_war
+					}
+				}
+				clr_country_flag = TAM_flag_local_war
 			}
 		}
 		focus = {
@@ -5607,6 +5443,11 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_civil_war_18
 			}
+			bypass = {
+				AFG = {
+					has_government = communism
+				}
+			}
 			completion_reward = {
 				add_manpower = -10000
 				add_equipment_to_stockpile = {
@@ -5638,10 +5479,10 @@ focus_tree = {
 			}
 			ai_will_do = {
 				base = 0
-				modifier = {
-					date > 1941.1.1
-					add = 100
-				}
+				#modifier = {
+				#	date > 1941.1.1
+				#	add = 100
+				#}
 			}
 			search_filters = {FOCUS_FILTER_CONSOLIDATION_FACTION_GOAL_FILTER}
 			completion_reward = {
@@ -5742,7 +5583,7 @@ focus_tree = {
 					has_idea = TAM_Symboli_Rudolf_head_of_government
 				}
 				SOV = {
-					is_ai = NO
+					is_ai = no
 				}
 				has_global_flag = Tresen_civil_war_has_end
 				has_country_flag = TAM_flag_agree_integrate
@@ -5781,6 +5622,59 @@ focus_tree = {
 				}
 			}
 		}
+		focus = {
+			id = TAM_focus_civil_war_29
+			icon = GFX_focus_generic_supply_line
+			cost = 2
+			x = -1
+			y = 1
+			relative_position_id = TAM_focus_civil_war_24
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_war_with = PER
+					add = 100
+				}
+				modifier = {
+					has_war_with = AFG
+					add = 100
+				}
+			}
+			available = {
+				1233 = {
+					controller = {
+						OR = {
+							tag = TAM
+							is_ally_with = TAM
+						}
+					}
+				}
+				1235 = {
+					controller = {
+						OR = {
+							tag = TAM
+							is_ally_with = TAM
+						}
+					}
+				}
+			}
+			prerequisite = {
+				focus = TAM_focus_civil_war_24
+			}
+			completion_reward = { 
+				add_stability = -0.10
+				1234 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 5073
+					}
+				}
+				build_railway = {
+					path = { 5073 1957 5029 18749 12333 }
+				}
+			}
+		}
 
 	###工业线（给科研槽）
 
@@ -5790,6 +5684,15 @@ focus_tree = {
 			x = 17
 			y = 6
 			cost = 1
+			ai_will_do = {
+				base = 15
+			}
+			available = {
+				always = no
+			}
+			allow_branch = {
+				always = no
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -5797,6 +5700,11 @@ focus_tree = {
 				custom_effect_tooltip = TAM_tt_IC_cate_start
 				set_country_flag = TAM_start_prospect_for_resources
 				add_ideas = TAM_idea_IC
+				build_railway = {
+					path = { 
+						4224 18650 18657 18645 7706 14297 12640 12340 12397 10366
+					}
+				}
 			}
 		}
 
@@ -5806,6 +5714,9 @@ focus_tree = {
 			x = -2
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 4
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -5854,6 +5765,9 @@ focus_tree = {
 			x = 2
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -5940,6 +5854,9 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_build_2
 			}
+			ai_will_do = {
+				base = 4
+			}
 			relative_position_id = TAM_focus_build_2
 			search_filters = {FOCUS_FILTER_INDUSTRY}
 			completion_reward = {
@@ -5986,6 +5903,9 @@ focus_tree = {
 			cancel_if_invalid = yes
 			prerequisite = {
 				focus = TAM_focus_build_2
+			}
+			ai_will_do = {
+				base = 4
 			}
 			relative_position_id = TAM_focus_build_2
 			search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -6055,6 +5975,9 @@ focus_tree = {
 			x = -1
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6102,6 +6025,9 @@ focus_tree = {
 			x = 1
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6154,6 +6080,9 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_build_4
 			}
+			ai_will_do = {
+				base = 4
+			}
 			relative_position_id = TAM_focus_build_4
 			search_filters = {FOCUS_FILTER_INDUSTRY}
 			completion_reward = {
@@ -6197,6 +6126,9 @@ focus_tree = {
 			cancel_if_invalid = yes
 			prerequisite = {
 				focus = TAM_focus_build_5
+			}
+			ai_will_do = {
+				base = 4
 			}
 			relative_position_id = TAM_focus_build_5
 			search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -6317,6 +6249,9 @@ focus_tree = {
 			x = 0
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6342,6 +6277,9 @@ focus_tree = {
 			x = 0
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6378,6 +6316,9 @@ focus_tree = {
 			cancel_if_invalid = yes
 			prerequisite = {
 				focus = TAM_focus_build_8
+			}
+			ai_will_do = {
+				base = 4
 			}
 			relative_position_id = TAM_focus_build_8
 			search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -6457,6 +6398,9 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_build_9
 			}
+			ai_will_do = {
+				base = 4
+			}
 			relative_position_id = TAM_focus_build_9
 			search_filters = {FOCUS_FILTER_INDUSTRY}
 			completion_reward = {
@@ -6494,6 +6438,9 @@ focus_tree = {
 			x = 0
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6518,6 +6465,9 @@ focus_tree = {
 			x = 0
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6541,6 +6491,9 @@ focus_tree = {
 			cancel_if_invalid = yes
 			prerequisite = {
 				focus = TAM_focus_build_12
+			}
+			ai_will_do = {
+				base = 4
 			}
 			relative_position_id = TAM_focus_build_12
 			search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -6622,6 +6575,9 @@ focus_tree = {
 			prerequisite = {
 				focus = TAM_focus_build_13
 			}
+			ai_will_do = {
+				base = 4
+			}
 			relative_position_id = TAM_focus_build_13
 			search_filters = {FOCUS_FILTER_INDUSTRY}
 			completion_reward = {
@@ -6635,6 +6591,9 @@ focus_tree = {
 			x = 0
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6681,6 +6640,9 @@ focus_tree = {
 			x = 0
 			y = 1
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -6705,6 +6667,9 @@ focus_tree = {
 			}
 			prerequisite = {
 				focus = TAM_focus_build_17
+			}
+			ai_will_do = {
+				base = 4
 			}
 			relative_position_id = TAM_focus_build_2
 			search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -6732,6 +6697,9 @@ focus_tree = {
 			x = 0
 			y = 5
 			cost = 4
+			ai_will_do = {
+				base = 5
+			}
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			prerequisite = {
@@ -7502,6 +7470,9 @@ focus_tree = {
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
+			ai_will_do = {
+				base = 99
+			}
 			prerequisite = {
 				focus = TAM_focus_build_21
 			}
@@ -7559,12 +7530,15 @@ focus_tree = {
 		focus = {
 			id = TAM_focus_national_defense_1
 			icon = GFX_goal_generic_more_territorial_claims
-			x = 42
-			y = 12
+			x = 35
+			y = 7
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
 			search_filters = {FOCUS_FILTER_WAR_SUPPORT_FACTION_GOAL_FILTER}
+			ai_will_do = {
+				base = 10
+			}
 			available = {
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
@@ -7708,8 +7682,8 @@ focus_tree = {
 			id = TAM_focus_Navy_1
 			#icon = GFX_goal_generic_construct_naval_dockyard
 			icon = GFX_focus_PER_the_peoples_navy
-			x = 33
-			y = 12
+			x = 45
+			y = 17
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
@@ -8054,8 +8028,8 @@ focus_tree = {
 			id = TAM_focus_Air_1
 			icon = GFX_focus_PER_the_peoples_airforce
 			#icon = GFX_goal_generic_build_airforce
-			x = 29
-			y = 8
+			x = 45
+			y = 10
 			cost = 1
 			continue_if_invalid = no
 			cancel_if_invalid = yes
@@ -8414,12 +8388,15 @@ focus_tree = {
 			id = TAM_focus_dip_1
 			icon = GFX_focus_hol_the_foundations_of_defense
 			cost = 1
-			x = 22
-			y = 15
+			x = 34
+			y = 22
 			available = {
 				OR = {
-					#has_global_flag = second_weltkrieg_has_started
-					has_global_flag = Tresen_civil_war_has_end
+					OR = {
+						#has_global_flag = second_weltkrieg_has_started
+						has_global_flag = Tresen_civil_war_has_end
+						date > 1939.1.1
+					}
 					date > 1941.1.1
 				}
 				is_subject = no
@@ -8440,11 +8417,21 @@ focus_tree = {
 			available = {
 				is_in_faction = no
 				is_subject = no
-				has_war = no
+				OR = {
+					date > 1941.7.1
+					has_war = no
+				}
+				has_completed_focus = TAM_focus_bop_1
+				NOT = {
+					has_country_flag = TAM_flag_bop_will_end
+				}
 				SOV = {
 					exists = yes
 					is_faction_leader = yes
 					has_government = ROOT
+					not = {
+						has_war_with = ROOT
+					}
 				}
 				has_country_flag = Reunit_Tresen_country
 				not = {
@@ -8460,12 +8447,18 @@ focus_tree = {
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
 				base = 0
+				#modifier = {
+				#	has_global_flag = second_weltkrieg_has_started
+				#	add = 5000
+				#}
 				modifier = {
-					has_global_flag = second_weltkrieg_has_started
+					date > 1941.1.1
 					add = 5000
 				}
 				modifier = {
-					date > 1940.1.1
+					SOV = {
+						has_completed_focus = SOV_Construct_Tresen_Front
+					}
 					add = 5000
 				}
 			}
@@ -8496,6 +8489,15 @@ focus_tree = {
 			select_effect = {
 				set_country_flag = FACTION_ASKING
 				clr_country_flag = SOV_is_Watching_YOU
+				SOV = {
+					every_controlled_state = {
+						limit = {
+							is_core_of = SOV
+							is_claimed_by = TAM
+						}
+						remove_claim_by = TAM
+					}
+				}
 			}
 			completion_reward = { 
 				SOV = {
@@ -8533,24 +8535,17 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
-				base = 1
+				base = 2
 			}
 			completion_reward = { 
-				SOV = {
-					every_controlled_state = {
-						limit = {
-							is_core_of = SOV
-							is_claimed_by = TAM
-						}
-						hidden_effect = {
-							add_core_of = KAZ
-						}
-						remove_claim_by = TAM
+				build_railway = {
+					path = { 
+						7350 10161 10653 12635 10680 12529 10619 7795 4224
 					}
 				}
 				build_railway = {
 					path = { 
-						12594 10584 10218 10161 10292 7407 4250 4389 4595 12385 4773 4224 1591 
+						4250 4389 4595 20012 12385 4773 10146 4224
 					}
 				}
 				404 = {
@@ -8563,6 +8558,11 @@ focus_tree = {
 					add_building_construction = {
 						type = industrial_complex
 						level = 1
+					}
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 4250
 					}
 				}
 				810 = {
@@ -8629,7 +8629,7 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
-				base = 1
+				base = 2
 			}
 			completion_reward = {
 				build_railway = {
@@ -8706,7 +8706,7 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
-				base = 1
+				base = 2
 			}
 			completion_reward = { 
 				add_ideas = TAM_idea_oil_money
@@ -8743,7 +8743,7 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
-				base = 1
+				base = 3
 			}
 			completion_reward = { 
 				add_war_support = 0.10
@@ -8765,7 +8765,7 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
-				base = 1
+				base = 3
 			}
 			completion_reward = { 
 				add_stability = 0.10
@@ -8786,6 +8786,7 @@ focus_tree = {
 				has_army_manpower = {
 					size > 300000
 				}
+				is_subject = no
 			}
 			prerequisite = {
 				focus = TAM_focus_dip_1
@@ -8799,6 +8800,23 @@ focus_tree = {
 				add_timed_idea = {
 					idea = TAM_idea_attack_to_IRQ_LAN_SYR
 					days = 180
+				}
+				421 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 12773
+					}
+				}
+				build_railway = {
+					path = { 
+						12773 5098 18773 5050 2065 
+					}
+				}
+				build_railway = {
+					path = { 
+						5005 18702 
+					}
 				}
 				every_state = {
 					limit = {
@@ -8868,6 +8886,7 @@ focus_tree = {
 			x = -4
 			y = 3
 			available = {
+				is_subject = no
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
 					is_in_faction = no
@@ -8999,6 +9018,7 @@ focus_tree = {
 			x = -6
 			y = 2
 			available = {
+				is_subject = no
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
 					is_in_faction = no
@@ -9029,6 +9049,26 @@ focus_tree = {
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
 				base = 0
+				modifier = {
+					any_country = {
+						controls_state = 49
+						OR = {
+							AND = {
+								is_ally_with = DVL
+								NOT = {
+									is_ally_with = TAM
+								}
+							}
+							AND = {
+								is_ally_with = GER
+								NOT = {
+									is_ally_with = TAM
+								}
+							}
+						}
+					}
+					add = 16
+				}
 			}
 			completion_reward = {
 				998 = {
@@ -9057,12 +9097,17 @@ focus_tree = {
 				}
 				build_railway = {
 					path = { 
-						7604 4755 1896 12793 4553 4609 4637
+						7604 1822 12861 1896 18771 18793 18472 6997
 					}
 				}
 				build_railway = {
 					path = {
-						18776 10768 10385 7602 10351 12333
+						4637 18804 18752 15150 12793 18803 1896
+					}
+				}
+				build_railway = {
+					path = {
+						4637 18776 18808 18810 10837
 					}
 				}
 			}
@@ -9074,6 +9119,7 @@ focus_tree = {
 			x = -6
 			y = 3
 			available = {
+				is_subject = no
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
 					is_in_faction = no
@@ -9087,7 +9133,7 @@ focus_tree = {
 			}
 			relative_position_id = TAM_focus_dip_1
 			ai_will_do = {
-				base = 100
+				base = 0
 			}
 			search_filters = {FOCUS_FILTER_CONSOLIDATION_FACTION_GOAL_FILTER}
 			bypass = {
@@ -9164,6 +9210,7 @@ focus_tree = {
 			x = 6
 			y = 2
 			available = {
+				is_subject = no
 				has_global_flag = second_weltkrieg_has_started
 				has_army_manpower = {
 					size > 600000
@@ -9200,6 +9247,7 @@ focus_tree = {
 			x = 4
 			y = 2
 			available = {
+				is_subject = no
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
 					is_in_faction = no
@@ -9226,13 +9274,13 @@ focus_tree = {
 				every_state = {
 					limit = {
 						OR = {
-							is_core_of = KAZ
-							AND = {
-								not = {
-									is_core_of = TAM
-								}
-								region = 136
-							}
+							region = 136
+							state = 581
+							state = 583
+							state = 588
+						}
+						NOT = {
+							is_core_of = TAM
 						}
 					}
 					add_claim_by_ROOT_if_has_no_core = yes
@@ -9247,6 +9295,7 @@ focus_tree = {
 			x = 4
 			y = 3
 			available = {
+				is_subject = no
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
 					is_in_faction = no
@@ -9285,6 +9334,7 @@ focus_tree = {
 			x = 6
 			y = 3
 			available = {
+				is_subject = no
 				OR = {
 					has_global_flag = second_weltkrieg_has_started
 					is_in_faction = no
@@ -9323,7 +9373,10 @@ focus_tree = {
 				puppet = PAK
 				PAK = {
 					if = {
-						limit = { has_character = PAK_Yun_Ru }
+						limit = { 
+							exists = yes
+							has_character = PAK_Yun_Ru 
+						}
 						promote_character = PAK_Yun_Ru
 					}
 					inherit_technology = TAM
@@ -9352,6 +9405,7 @@ focus_tree = {
 			x = -4
 			y = 4
 			available = {
+				is_subject = no
 				POL = {
 					has_completed_focus = POL_exile_of_Manna
 				}
@@ -9394,6 +9448,7 @@ focus_tree = {
 			x = -2
 			y = 4
 			available = {
+				is_subject = no
 				has_global_flag = second_weltkrieg_has_started
 				has_army_manpower = {
 					size > 600000
@@ -9446,6 +9501,7 @@ focus_tree = {
 			x = -6
 			y = 4
 			available = {
+				is_subject = no
 				has_global_flag = second_weltkrieg_has_started
 				has_army_manpower = {
 					size > 600000
@@ -9492,6 +9548,4591 @@ focus_tree = {
 				}
 			}
 			
+		}
+
+	### 修改的BOP
+		#党内辩经
+		focus = {
+			id = TAM_focus_bop_0
+			icon = GFX_goal_generic_neutrality_focus
+			x = 19
+			y = 8
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 100
+			}
+			allow_branch = {
+				#is_debug = yes
+			}
+			available = {
+				#always = no
+				has_war = no
+			}
+			completion_reward = {
+				add_political_power = 150
+				add_ideas = TAM_idea_politics_government
+				hidden_effect = {
+					country_event = TAM.130
+				}
+			}
+		}
+		#小栗帽方案
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_0
+			icon = GFX_goal_generic_neutrality_focus
+			x = 19
+			y = 10
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			available = {
+				always = no
+			}
+			bypass = {
+				is_ai = no
+				OR = {
+					has_completed_focus = TAM_focus_bop_Nice_Nature_16
+					has_completed_focus = TAM_focus_bop_Oguri_Cap_16
+					has_completed_focus = TAM_focus_bop_Symboli_Rudolf_16
+				}
+			}
+			allow_branch = {
+			}
+			prerequisite = { focus = TAM_focus_bop_0 }
+			completion_reward = {
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					add_ideas = TAM_Hishi_Akebono_head_of_government
+				}
+			}
+		}
+		#优秀素质方案
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_0
+			icon = GFX_goal_generic_neutrality_focus
+			x = 12
+			y = 10
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			available = {
+				always = no
+			}
+			bypass = {
+				is_ai = no
+				OR = {
+					has_completed_focus = TAM_focus_bop_Nice_Nature_16
+					has_completed_focus = TAM_focus_bop_Oguri_Cap_16
+					has_completed_focus = TAM_focus_bop_Symboli_Rudolf_16
+				}
+			}
+			allow_branch = {
+			}
+			prerequisite = { focus = TAM_focus_bop_0 }
+			completion_reward = {
+				add_timed_idea = {
+					idea = TAM_bop_SOV_move
+					days = 90
+				}
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					add_ideas = TAM_Nice_Nature_head_of_government
+				}
+			}
+		}
+		#鲁道夫象征方案
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_0
+			icon = GFX_goal_generic_neutrality_focus
+			x = 26
+			y = 10
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			available = {
+				always = no
+			}
+			bypass = {
+				is_ai = no
+				OR = {
+					has_completed_focus = TAM_focus_bop_Nice_Nature_16
+					has_completed_focus = TAM_focus_bop_Oguri_Cap_16
+					has_completed_focus = TAM_focus_bop_Symboli_Rudolf_16
+				}
+			}
+			allow_branch = {
+			}
+			prerequisite = { focus = TAM_focus_bop_0 }
+			completion_reward = {
+				add_timed_idea = {
+					idea = TAM_bop_local_move
+					days = 90
+				}
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					add_ideas = TAM_Symboli_Rudolf_head_of_government
+				}
+			}
+		}
+		#优秀素质的改革方案s
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_1
+			icon = GFX_focus_generic_military_industry
+			x = 10
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				any_controlled_state = {
+					TAM_TAM_407_zone = yes
+				}
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Nice_Nature_0 }
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_6 
+					cost = 14 
+				}
+				every_controlled_state = {
+					limit = {
+						TAM_TAM_407_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_2
+			icon = GFX_focus_chi_mission_to_the_soviet_union
+			x = 12
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				#country_exists = SOV
+				NOT = {
+					has_war_with = SOV
+				}
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Nice_Nature_0 }
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_6 
+					cost = 14 
+				}
+				add_political_power = -50
+				if = {
+					limit = {
+						has_idea = TAM_idea_economic_cooperation_from_sovit
+					}
+					swap_ideas = {
+						remove_idea = TAM_idea_economic_cooperation_from_sovit
+						add_idea = TAM_idea_deepen_cooperation_from_SOV
+					}
+				}
+				add_ideas = free_trade
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				custom_effect_tooltip = TAM_tt_Nice_Nature_line_buy_food
+				add_timed_idea = {
+					idea = TAM_idea_food_from_SOV
+					days = 60
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_3
+			icon = GFX_goal_generic_positive_trade_relations
+			x = 14
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			prerequisite = { focus = TAM_focus_bop_Nice_Nature_0 }
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_6 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Nice_Nature_ic_1
+				random_owned_state = {
+					limit = {
+						state_has_any_resource = yes
+						OR = {
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+							TAM_TAM_589_zone = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_4
+			icon = GFX_focus_ARG_develop_the_electricity_sector
+			x = 10
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_1
+				focus = TAM_focus_bop_Nice_Nature_2
+				focus = TAM_focus_bop_Nice_Nature_3
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_9 
+					cost = 14 
+				}
+				every_controlled_state = {
+					limit = {
+						TAM_TAM_405_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_5
+			icon = GFX_goal_generic_befriend_afghanistan
+			x = 12
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				#country_exists = AFG
+				NOT = {
+					has_war_with = AFG
+				}
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_1
+				focus = TAM_focus_bop_Nice_Nature_2
+				focus = TAM_focus_bop_Nice_Nature_3
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_9 
+					cost = 14 
+				}
+				add_political_power = -50
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				custom_effect_tooltip = TAM_tt_Nice_Nature_line_buy_food
+				add_timed_idea = {
+					idea = TAM_idea_food_from_AFG
+					days = 60
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_6
+			icon = GFX_SOV_transformation_of_nature_ccp_2d_sov_compatibility
+			x = 14
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_1
+				focus = TAM_focus_bop_Nice_Nature_2
+				focus = TAM_focus_bop_Nice_Nature_3
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_9 
+					cost = 14 
+				}
+				random_owned_state = {
+					limit = {
+						OR = {
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+							TAM_TAM_589_zone = yes
+						}
+						state_has_any_resource = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						OR = {
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+							TAM_TAM_589_zone = yes
+						}
+						state_has_any_resource = yes
+					}
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+					add_resource = {
+						type = coal
+						amount = 8
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_7
+			icon = GFX_focus_POL_develop_polish_shipbuilding
+			x = 10
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_4
+				focus = TAM_focus_bop_Nice_Nature_5
+				focus = TAM_focus_bop_Nice_Nature_6
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_11 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_12 
+					cost = 14 
+				}
+				every_controlled_state = {
+					limit = {
+						TAM_TAM_584_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_8
+			icon = GFX_focus_generic_befriend_iran
+			x = 12
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				#country_exists = PER
+				NOT = {
+					has_war_with = PER
+				}
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_4
+				focus = TAM_focus_bop_Nice_Nature_5
+				focus = TAM_focus_bop_Nice_Nature_6
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_11 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_12 
+					cost = 14 
+				}
+				add_political_power = -50
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				custom_effect_tooltip = TAM_tt_Nice_Nature_line_buy_food
+				add_timed_idea = {
+					idea = TAM_idea_food_from_PER
+					days = 60
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_9
+			icon = GFX_goal_generic_construction
+			x = 14
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_4
+				focus = TAM_focus_bop_Nice_Nature_5
+				focus = TAM_focus_bop_Nice_Nature_6
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_11 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_12 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Nice_Nature_ic_2
+				random_owned_state = {
+					limit = {
+						OR = {
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+							TAM_TAM_589_zone = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_10
+			icon = GFX_focus_usa_guarantee_the_american_dream
+			x = 10
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_7
+				focus = TAM_focus_bop_Nice_Nature_8
+				focus = TAM_focus_bop_Nice_Nature_9
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_14 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_15 
+					cost = 14 
+				}
+				every_controlled_state = {
+					limit = {
+						TAM_TAM_589_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_11
+			icon = GFX_focus_generic_befriend_sinkiang
+			x = 12
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				#country_exists = SIK
+				NOT = {
+					has_war_with = SIK
+				}
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_7
+				focus = TAM_focus_bop_Nice_Nature_8
+				focus = TAM_focus_bop_Nice_Nature_9
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_14 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_15 
+					cost = 14 
+				}
+				add_political_power = -50
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				custom_effect_tooltip = TAM_tt_Nice_Nature_line_buy_food
+				add_timed_idea = {
+					idea = TAM_idea_food_from_SIK
+					days = 60
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_12
+			icon = GFX_focus_SOV_organize_wreckers
+			x = 14
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_7
+				focus = TAM_focus_bop_Nice_Nature_8
+				focus = TAM_focus_bop_Nice_Nature_9
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_14 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_15 
+					cost = 14 
+				}
+				random_owned_state = {
+					limit = {
+						OR = {
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+							TAM_TAM_589_zone = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_13
+			icon = GFX_focus_generic_low_cost_housing
+			x = 10
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_10
+				focus = TAM_focus_bop_Nice_Nature_11
+				focus = TAM_focus_bop_Nice_Nature_12
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_2 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_3 
+					cost = 14 
+				}
+				every_state = {
+					limit = {
+						OR = {
+							TAM_TAM_589_zone = yes
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+						}
+					}
+					increase_state_category_by_one_level = yes
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_hub_city
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_14
+			icon = GFX_focus_RAJ_the_dominion_of_india
+			x = 12
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				NOT = {
+					has_war_with = RAJ
+				}
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_10
+				focus = TAM_focus_bop_Nice_Nature_11
+				focus = TAM_focus_bop_Nice_Nature_12
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_2 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_3 
+					cost = 14 
+				}
+				add_political_power = -50
+				random_owned_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				custom_effect_tooltip = TAM_tt_Nice_Nature_line_buy_food
+				add_timed_idea = {
+					idea = TAM_idea_food_from_RAJ
+					days = 60
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_15
+			icon = GFX_focus_PER_feat_of_engineering
+			x = 14
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_10
+				focus = TAM_focus_bop_Nice_Nature_11
+				focus = TAM_focus_bop_Nice_Nature_12
+			}
+			completion_reward = {
+				TAM_bop_left_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_2 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Nice_Nature_3 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Nice_Nature_ic_3
+				random_owned_state = {
+					limit = {
+						OR = {
+							TAM_TAM_407_zone = yes
+							TAM_TAM_405_zone = yes
+							TAM_TAM_584_zone = yes
+							TAM_TAM_589_zone = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 3
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 4
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Nice_Nature_16
+			icon = GFX_goal_generic_neutrality_focus
+			x = 12
+			y = 17
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			allow_branch = {
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_13
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_14
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Nice_Nature_15
+			}
+			completion_reward = {
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = TAM_flag_bop_Nice_Nature
+								has_country_flag = TAM_flag_bop_Oguri_Cap
+								has_country_flag = TAM_flag_bop_Symboli_Rudolf
+							}
+						}
+						set_country_flag = TAM_flag_bop_Nice_Nature
+					}
+				}
+				every_owned_state = {
+					if = {
+						limit = {
+							TAM_TAM_zone = yes
+							OR = {
+								has_state_category = zero_island
+								has_state_category = one_island
+								has_state_category = wasteland
+								has_state_category = zero
+								has_state_category = one
+								has_state_category = two
+								has_state_category = three
+								has_state_category = four
+							}
+						}
+						increase_state_category_by_one_level = yes
+					}
+					else_if = {
+						limit = {
+							TAM_TAM_zone = yes
+						}
+						add_extra_state_shared_building_slots = 1
+					}
+				}
+				add_ideas = TAM_idea_Nice_Nature_ic_4
+			}
+		}
+		#小栗帽的改革方案s
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_1
+			icon = GFX_focus_generic_land_reclamation
+			x = 17
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Oguri_Cap_0 }
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_6 
+					cost = 14 
+				}
+				every_owned_state = {
+					limit = {
+						OR = {
+							TAM_TAM_east_zone = yes
+							TAM_TAM_north_zone = yes
+							TAM_TAM_south_zone = yes
+							TAM_TAM_west_zone = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_2
+			icon = GFX_focus_ROM_appease_the_farmers
+			x = 19
+			y = 11
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Oguri_Cap_0 }
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_6 
+					cost = 14 
+				}
+				add_war_support = -0.10
+				custom_effect_tooltip = TAM_tt_Oguri_Cap_line_change_environment
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_3
+			icon = GFX_focus_generic_farmland
+			x = 21
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Oguri_Cap_0 }
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_6 
+					cost = 14 
+				}
+				add_manpower = 50000
+				add_ideas = TAM_idea_Oguri_Cap_ic_1
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_4
+			icon = GFX_focus_AFG_sugar_factory
+			x = 17
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_1
+				focus = TAM_focus_bop_Oguri_Cap_2
+				focus = TAM_focus_bop_Oguri_Cap_3
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_9 
+					cost = 14 
+				}
+				every_state = {
+					limit = {
+						TAM_TAM_south_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+							
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_5
+			icon = GFX_focus_generic_hydroelectric_energy
+			x = 19
+			y = 12
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_1
+				focus = TAM_focus_bop_Oguri_Cap_2
+				focus = TAM_focus_bop_Oguri_Cap_3
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_9 
+					cost = 14 
+				}
+				add_war_support = -0.10
+				custom_effect_tooltip = TAM_tt_Oguri_Cap_line_change_environment
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_6
+			icon = GFX_focus_generic_resource_extraction
+			x = 21
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_1
+				focus = TAM_focus_bop_Oguri_Cap_2
+				focus = TAM_focus_bop_Oguri_Cap_3
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_9 
+					cost = 14 
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+					add_resource = {
+						type = tungsten
+						amount = 4
+					}
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_resource = {
+						type = aluminium
+						amount = 5
+					}
+					add_resource = {
+						type = coal
+						amount = 4
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_7
+			icon = GFX_focus_JAP_remove_the_weeds_from_the_crop
+			x = 17
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_4
+				focus = TAM_focus_bop_Oguri_Cap_5
+				focus = TAM_focus_bop_Oguri_Cap_6
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_11 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_12 
+					cost = 14 
+				}
+				every_state = {
+					limit = {
+						TAM_TAM_east_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+							
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_8
+			icon = GFX_focus_SWE_beneath_sticks_and_stone
+			x = 19
+			y = 13
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_4
+				focus = TAM_focus_bop_Oguri_Cap_5
+				focus = TAM_focus_bop_Oguri_Cap_6
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_11 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_12 
+					cost = 14 
+				}
+				add_war_support = -0.10
+				custom_effect_tooltip = TAM_tt_Oguri_Cap_line_change_environment
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_9
+			icon = GFX_focus_PHI_open_borders
+			x = 21
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_4
+				focus = TAM_focus_bop_Oguri_Cap_5
+				focus = TAM_focus_bop_Oguri_Cap_6
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_11 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_12 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Oguri_Cap_ic_2
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_10
+			icon = GFX_focus_ROM_focus_on_traditional_crops
+			x = 17
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_7
+				focus = TAM_focus_bop_Oguri_Cap_8
+				focus = TAM_focus_bop_Oguri_Cap_9
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_14 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_15 
+					cost = 14 
+				}
+				every_state = {
+					limit = {
+						TAM_TAM_west_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+							
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_11
+			icon = GFX_focus_generic_mountain_training
+			x = 19
+			y = 14
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_7
+				focus = TAM_focus_bop_Oguri_Cap_8
+				focus = TAM_focus_bop_Oguri_Cap_9
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_14 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_15 
+					cost = 14 
+				}
+				add_war_support = -0.10
+				custom_effect_tooltip = TAM_tt_Oguri_Cap_line_change_environment
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_12
+			icon = GFX_focus_generic_immigration
+			x = 21
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_7
+				focus = TAM_focus_bop_Oguri_Cap_8
+				focus = TAM_focus_bop_Oguri_Cap_9
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_14 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_15 
+					cost = 14 
+				}
+				add_stability = 0.10
+				add_political_power = 50
+				if = {
+					limit = {
+						has_idea = TAM_idea_economic_cooperation_from_sovit
+					}
+					swap_ideas = {
+						remove_idea = TAM_idea_economic_cooperation_from_sovit
+						add_idea = TAM_idea_leave_cooperation_from_SOV
+					}
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				every_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+					}
+					add_manpower = 20000
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_13
+			icon = GFX_focus_IRQ_construct_the_kut_barrage
+			x = 17
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_10
+				focus = TAM_focus_bop_Oguri_Cap_11
+				focus = TAM_focus_bop_Oguri_Cap_12
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_2
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_3 
+					cost = 14 
+				}
+				every_state = {
+					limit = {
+						TAM_TAM_north_zone = yes
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+							
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_14
+			icon = GFX_focus_SIA_thai_rice_company
+			x = 19
+			y = 15
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_10
+				focus = TAM_focus_bop_Oguri_Cap_11
+				focus = TAM_focus_bop_Oguri_Cap_12
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_2
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_3 
+					cost = 14 
+				}
+				add_war_support = -0.10
+				custom_effect_tooltip = TAM_tt_Oguri_Cap_line_change_environment
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_change_environment
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_change_environment
+					}
+					increase_state_category_by_one_level = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					random_list = {
+						3 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						2 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}	
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_15
+			icon = GFX_focus_SOV_builder_of_the_red_army
+			x = 21
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_10
+				focus = TAM_focus_bop_Oguri_Cap_11
+				focus = TAM_focus_bop_Oguri_Cap_12
+			}
+			completion_reward = {
+				TAM_bop_mid_focus = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_2
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Oguri_Cap_3 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Oguri_Cap_ic_3
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Oguri_Cap_16
+			icon = GFX_goal_generic_neutrality_focus
+			x = 19
+			y = 17
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_13
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_14
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_15
+			}
+			completion_reward = {
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = TAM_flag_bop_Nice_Nature
+								has_country_flag = TAM_flag_bop_Oguri_Cap
+								has_country_flag = TAM_flag_bop_Symboli_Rudolf
+							}
+						}
+						set_country_flag = TAM_flag_bop_Oguri_Cap
+					}
+				}
+				every_owned_state = {
+					if = {
+						limit = {
+							TAM_TAM_zone = yes
+							OR = {
+								has_state_category = zero_island
+								has_state_category = one_island
+								has_state_category = wasteland
+								has_state_category = zero
+								has_state_category = one
+								has_state_category = two
+								has_state_category = three
+								has_state_category = four
+							}
+						}
+						increase_state_category_by_one_level = yes
+					}
+					else_if = {
+						limit = {
+							TAM_TAM_zone = yes
+						}
+						add_extra_state_shared_building_slots = 1
+					}
+				}
+				add_ideas = TAM_idea_Oguri_Cap_ic_4
+			}
+		}
+		#鲁道夫的改革方案s
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_1
+			icon = GFX_focus_generic_railroad
+			x = 24
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Symboli_Rudolf_0 }
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_6 
+					cost = 14 
+				}
+				build_railway = {
+					path = { 
+						10366 4686 12640 10603 4773 1591 4224 
+					}
+					level = 1
+				}
+				589 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				1242 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_2
+			icon = GFX_focus_CHL_focus_on_cattle_and_wool
+			x = 26
+			y = 11
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Symboli_Rudolf_0 }
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_6 
+					cost = 14 
+				}
+				add_stability = -0.10
+				custom_effect_tooltip = TAM_tt_Symboli_Rudolf_line_manage_ranch
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_manage_ranch
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_manage_ranch
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_3
+			icon = GFX_focus_SWI_issue_war_bonds
+			x = 28
+			y = 11
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { focus = TAM_focus_bop_Symboli_Rudolf_0 }
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_4 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_5 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_6 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Symboli_Rudolf_ic_1
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_4
+			icon = GFX_focus_AFG_develop_turkmenistan
+			x = 24
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_1
+				focus = TAM_focus_bop_Symboli_Rudolf_2
+				focus = TAM_focus_bop_Symboli_Rudolf_3
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_9 
+					cost = 14 
+				}
+				build_railway = {
+					path = { 
+						7635 13207 12474 12454 14323 1614 14259 12465 1649
+					}
+					level = 1
+				}
+				584 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				1244 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_5
+			icon = GFX_focus_generic_horse_studs
+			x = 26
+			y = 12
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_1
+				focus = TAM_focus_bop_Symboli_Rudolf_2
+				focus = TAM_focus_bop_Symboli_Rudolf_3
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_9 
+					cost = 14 
+				}
+				add_stability = -0.10
+				custom_effect_tooltip = TAM_tt_Symboli_Rudolf_line_manage_ranch
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_manage_ranch
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_manage_ranch
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = {
+						has_idea = TAM_idea_nomadic_tradition
+					}
+					swap_ideas = {
+						remove_idea = TAM_idea_nomadic_tradition
+						add_idea = TAM_idea_nomadic_tradition_1
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_6
+			icon = GFX_focus_DEN_no_regulations
+			x = 28
+			y = 12
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_1
+				focus = TAM_focus_bop_Symboli_Rudolf_2
+				focus = TAM_focus_bop_Symboli_Rudolf_3
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_7 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_8 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_9 
+					cost = 14 
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				capital_scope = {
+					add_resource = {
+						type = coal
+						amount = 6
+					}
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+					add_resource = {
+						type = tungsten
+						amount = 7
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_7
+			icon = GFX_focus_AFG_develop_uzbekistan
+			x = 24
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_4
+				focus = TAM_focus_bop_Symboli_Rudolf_5
+				focus = TAM_focus_bop_Symboli_Rudolf_6
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_11
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_12 
+					cost = 14 
+				}
+				build_railway = {
+					path = { 
+						12465 18620 4618 14265 7486 4638 7243 
+					}
+					level = 1
+				}
+				861 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				712 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_8
+			icon = GFX_focus_generic_population_growth
+			x = 26
+			y = 13
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_4
+				focus = TAM_focus_bop_Symboli_Rudolf_5
+				focus = TAM_focus_bop_Symboli_Rudolf_6
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_11
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_12 
+					cost = 14 
+				}
+				add_stability = -0.10
+				custom_effect_tooltip = TAM_tt_Symboli_Rudolf_line_manage_ranch
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_manage_ranch
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_manage_ranch
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_9
+			icon = GFX_focus_ARG_no_gods_no_masters
+			x = 28
+			y = 13
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_4
+				focus = TAM_focus_bop_Symboli_Rudolf_5
+				focus = TAM_focus_bop_Symboli_Rudolf_6
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_10 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_11
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_12 
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Symboli_Rudolf_ic_2
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_10
+			icon = GFX_focus_AFG_develop_tajikistan
+			x = 24
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_7
+				focus = TAM_focus_bop_Symboli_Rudolf_8
+				focus = TAM_focus_bop_Symboli_Rudolf_9
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_14
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_15 
+					cost = 14 
+				}
+				build_railway = {
+					path = { 
+						1554 7639 9605 10742 4482 7560 10357 10414 7618 
+					}
+					level = 1
+				}
+				1265 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				1266 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_11
+			icon = GFX_focus_PER_modern_cataphract
+			x = 26
+			y = 14
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_7
+				focus = TAM_focus_bop_Symboli_Rudolf_8
+				focus = TAM_focus_bop_Symboli_Rudolf_9
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_14
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_15 
+					cost = 14 
+				}
+				add_stability = -0.10
+				custom_effect_tooltip = TAM_tt_Symboli_Rudolf_line_manage_ranch
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_manage_ranch
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_manage_ranch
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_12
+			icon = GFX_focus_FIN_socialist_welfare
+			x = 28
+			y = 14
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_7
+				focus = TAM_focus_bop_Symboli_Rudolf_8
+				focus = TAM_focus_bop_Symboli_Rudolf_9
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_13 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_14
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_15 
+					cost = 14 
+				}
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_13
+			icon = GFX_focus_GRE_a_land_of_mountains
+			x = 24
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_10
+				focus = TAM_focus_bop_Symboli_Rudolf_11
+				focus = TAM_focus_bop_Symboli_Rudolf_12
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_2
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_3
+					cost = 14 
+				}
+				build_railway = {
+					path = { 
+						11687 18685 18674 18621 12581 2058 18672 1483 18698 4316 18695 1675 12511 18697 4224 
+					}
+					level = 1
+				}
+				586 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				1240 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 2
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_14
+			icon = GFX_focus_ITA_peasants_rise
+			x = 26
+			y = 15
+			cost = 10
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_10
+				focus = TAM_focus_bop_Symboli_Rudolf_11
+				focus = TAM_focus_bop_Symboli_Rudolf_12
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_2
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_3
+					cost = 14 
+				}
+				add_stability = -0.10
+				custom_effect_tooltip = TAM_tt_Symboli_Rudolf_line_manage_ranch
+				TAM_Famine_down = yes
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						NOT = {
+							has_dynamic_modifier = TAM_state_modifier_manage_ranch
+						}
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TAM_state_modifier_manage_ranch
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_15
+			icon = GFX_focus_CHL_revise_the_social_classes
+			x = 28
+			y = 15
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_10
+				focus = TAM_focus_bop_Symboli_Rudolf_11
+				focus = TAM_focus_bop_Symboli_Rudolf_12
+			}
+			completion_reward = {
+				TAM_bop_right_timed = yes
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_1 
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_2
+					cost = 14 
+				}
+				reduce_focus_completion_cost = { 
+					focus = TAM_focus_bop_Symboli_Rudolf_3
+					cost = 14 
+				}
+				add_ideas = TAM_idea_Symboli_Rudolf_ic_3
+				random_owned_state = {
+					limit = {
+						TAM_TAM_zone = yes
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_Symboli_Rudolf_16
+			icon = GFX_goal_generic_neutrality_focus
+			x = 26
+			y = 17
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			ai_will_do = {
+				base = 10
+			}
+			allow_branch = {
+			}
+			available = {
+				hidden_trigger = {
+					NOT = {
+						has_country_flag = TAM_flag_bop_will_end
+					}
+				}
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_13
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_14
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_Symboli_Rudolf_15
+			}
+			completion_reward = {
+				hidden_effect = {
+					if = {
+						limit = {
+							NOT = {
+								has_country_flag = TAM_flag_bop_Nice_Nature
+								has_country_flag = TAM_flag_bop_Oguri_Cap
+								has_country_flag = TAM_flag_bop_Symboli_Rudolf
+							}
+						}
+						set_country_flag = TAM_flag_bop_Oguri_Cap
+					}
+				}
+				every_owned_state = {
+					if = {
+						limit = {
+							TAM_TAM_zone = yes
+							OR = {
+								has_state_category = zero_island
+								has_state_category = one_island
+								has_state_category = wasteland
+								has_state_category = zero
+								has_state_category = one
+								has_state_category = two
+								has_state_category = three
+								has_state_category = four
+							}
+						}
+						increase_state_category_by_one_level = yes
+					}
+					else_if = {
+						limit = {
+							TAM_TAM_zone = yes
+						}
+						add_extra_state_shared_building_slots = 1
+					}
+				}
+				add_ideas = TAM_idea_Symboli_Rudolf_ic_4
+			}
+		}
+
+		
+		focus = {
+			id = TAM_focus_bop_1
+			icon = GFX_goal_generic_neutrality_focus
+			x = 19
+			y = 19
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			search_filters = {FOCUS_FILTER_RESEARCH}
+			prerequisite = { 
+				focus = TAM_focus_bop_Oguri_Cap_16
+				focus = TAM_focus_bop_Nice_Nature_16
+				focus = TAM_focus_bop_Symboli_Rudolf_16
+			}
+			select_effect = {
+
+			}
+			completion_reward = {
+				hidden_effect = {
+					set_country_flag = TAM_flag_bop_will_end
+					TAM_bop_end_road = yes
+				}
+				if = {
+					limit = {
+						has_idea = TAM_idea_politics_government
+					}
+					swap_ideas = {
+						remove_idea = TAM_idea_politics_government
+						add_idea = TAM_idea_politics_government_1
+					}
+				}
+				remove_ideas = TAM_idea_Debate_0
+				TAM_champion_slot_unlock = yes
+				add_research_slot = 1
+				remove_power_balance = {
+					id = TAM_communism_bop
+				}
+				hidden_effect = {
+					TAM_bop_drop_all = yes
+					country_event = {
+						id = TAM.131
+						days = 30
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_2
+			icon = GFX_goal_generic_neutrality_focus
+			x = 16
+			y = 21
+			cost = 5
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			prerequisite = { 
+				focus = TAM_focus_bop_1
+			}
+			mutually_exclusive = { 
+				focus = TAM_focus_bop_3 
+				focus = TAM_focus_bop_4 
+			}
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+				has_country_flag = TAM_flag_SOV_road
+			}
+			completion_reward = {
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					clr_country_flag = TAM_flag_bop_will_end
+					add_ideas = TAM_Nice_Nature_head_of_government_0
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_3
+			icon = GFX_goal_generic_neutrality_focus
+			x = 19
+			y = 21
+			cost = 5
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			prerequisite = { 
+				focus = TAM_focus_bop_1
+			}
+			mutually_exclusive = { 
+				focus = TAM_focus_bop_2 
+				focus = TAM_focus_bop_4 
+			}
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+				has_country_flag = TAM_flag_mid_road
+			}
+			completion_reward = {
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					clr_country_flag = TAM_flag_bop_will_end
+					add_ideas = TAM_Nice_Nature_head_of_government_0
+					TAM_Oguri_Cap = {
+						add_country_leader_trait = TAM_Unity_is_strength
+					}
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_4
+			icon = GFX_goal_generic_neutrality_focus
+			x = 22
+			y = 21
+			cost = 5
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			prerequisite = { 
+				focus = TAM_focus_bop_1
+			}
+			mutually_exclusive = { 
+				focus = TAM_focus_bop_2 
+				focus = TAM_focus_bop_3 
+			}
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+				has_country_flag = TAM_flag_local_road
+			}
+			completion_reward = {
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					clr_country_flag = TAM_flag_bop_will_end
+					add_ideas = TAM_Symboli_Rudolf_head_of_government
+					promote_character = TAM_Tokai_Teio
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_5
+			icon = GFX_goal_generic_neutrality_focus
+			x = 24
+			y = 20
+			cost = 5
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			#prerequisite = { 
+			#	focus = TAM_focus_bop_Symboli_Rudolf_16
+			#}
+			allow_branch = {
+				#always = no
+				has_country_flag = TAM_flag_white_rise
+			}
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+				has_country_flag = TAM_flag_white_rise
+			}
+			prerequisite = { 
+				focus = TAM_focus_bop_1
+			}
+			completion_reward = {
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					clr_country_flag = TAM_flag_bop_will_end
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_6
+			icon = GFX_goal_generic_neutrality_focus
+			x = 14
+			y = 20
+			cost = 5
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			allow_branch = {
+				#always = no
+				has_country_flag = TAM_flag_blue_rise
+			}
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+				has_country_flag = TAM_flag_blue_rise
+			}
+			#prerequisite = { 
+			#	focus = TAM_focus_bop_Nice_Nature_16
+			#}
+			prerequisite = { 
+				focus = TAM_focus_bop_1
+			}
+			completion_reward = {
+				hidden_effect = {
+					TAM_clr_head_of_government = yes
+					clr_country_flag = TAM_flag_bop_will_end
+				}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_7
+			icon = GFX_focus_ETH_scavenging_tactics
+			x = 26
+			y = 21
+			cost = 8
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			prerequisite = { 
+				focus = TAM_focus_bop_5
+			}
+			completion_reward = {
+				TAM_clr_head_of_government = yes
+				#hidden_effect = {
+					set_capital = {
+						state = 405
+					}
+					set_politics = {
+						ruling_party = neutrality
+                        elections_allowed = no
+					}
+					add_country_leader_role = {
+						character = TAM_Daring_Tact
+		    			promote_leader = yes
+		    			country_leader = {
+		    				ideology = bandit_state_subideology
+		    				expire = "1989.1.1.1"
+							traits = {
+								TAM_trait_Bear_Power
+            	            }
+							desc = TAM_Daring_Tact_desc_leader
+		    			}
+					}
+                	set_popularities = {
+						democratic = 10
+						neutrality = 70
+						fascism = 10
+						communism = 10
+					}
+					add_ideas = TAM_Forever_Young_head_of_government
+					drop_cosmetic_tag = yes
+					set_cosmetic_tag = TAM_cosmetic_Timurid_Dynasty
+					set_party_name = {
+						ideology = neutrality
+						long_name = TAM_party_Khan_of_TAM
+						name = TAM_party_Khan_of_TAM
+					}
+					every_state = {
+						limit = {
+							OR = {
+								region = 116
+								region = 162
+								region = 136
+								region = 245
+								state = 1258
+								state = 443
+								state = 1408
+								state = 441
+								state = 1256
+								state = 581
+								state = 402
+								state = 404
+								state = 406
+								state = 583
+								state = 588
+								state = 590
+								state = 810
+								state = 1171
+								state = 1406
+							}
+						}
+						add_claim_by_ROOT_if_has_no_core = yes
+						enable_state_integration_50_compliance = yes
+					}
+					every_state = {
+						limit = {
+							OR = {
+								region = 134
+								region = 129
+								region = 252
+								region = 239
+								region = 153
+								state = 1298
+								state = 814
+								state = 890
+							}
+							NOT = {
+								state = 1258
+								state = 443
+							}
+						}
+						add_claim_by_ROOT_if_has_no_core = yes
+						enable_state_integration_80_compliance = yes
+					}
+				#}
+			}
+		}
+		focus = {
+			id = TAM_focus_bop_8
+			icon = GFX_goal_continuous_boost_freedom
+			x = 12
+			y = 21
+			cost = 5
+			continue_if_invalid = yes
+			cancel_if_invalid = no
+			cancelable = no
+			search_filters = {FOCUS_FILTER_BALANCE_OF_POWER}
+			search_filters = {FOCUS_FILTER_INDUSTRY}
+			prerequisite = { 
+				focus = TAM_focus_bop_6
+			}
+			completion_reward = {
+				TAM_clr_head_of_government = yes
+				hidden_effect = {
+					set_capital = {
+						state = 1246
+					}
+					1246 = {
+						remove_dynamic_modifier = {
+							modifier = TAM_state_danger_originium_left
+						}
+						add_dynamic_modifier = {
+							modifier = TAM_state_modifier_Mejiro_city
+						}
+					}
+					set_politics = {
+						ruling_party = democratic
+                        elections_allowed = no
+					}
+                	set_popularities = {
+						democratic = 70
+						neutrality = 10
+						fascism = 10
+						communism = 10
+					}
+                    add_country_leader_role = {
+                        character = TAM_Almond_Eye
+                        promote_leader = yes
+                        country_leader = { 
+                            ideology = conservatism
+                            expire = "9999.1.1"
+                            traits = {
+                                GER_staunch_social_democrat
+                                TAM_trait_legend_9_champion
+                            }
+                        }
+                    }
+					add_ideas = TAM_Mejiro_McQueen_head_of_government
+					drop_cosmetic_tag = yes
+					set_cosmetic_tag = TAM_cosmetic_Prairie_Utopia
+					set_party_name = {
+						ideology = democratic
+						long_name = TAM_party_Prairie_Freedom
+						name = TAM_party_Prairie_Freedom
+					}
+					
+				}
+			}
 		}
 	
 }

@@ -1,4 +1,4 @@
-﻿capital = 1044
+capital = 1044
 oob = "FUJ_1936"
 set_grand_doctrine = new_fleet_in_being
 set_grand_doctrine = mass_assault

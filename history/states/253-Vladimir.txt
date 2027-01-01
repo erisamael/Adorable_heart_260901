@@ -4,6 +4,8 @@ state = {
 	manpower = 2685987
 	state_category = four
 	history = {
+		set_state_flag = Soviet_union_state_area
+		set_state_flag = is_RUS_state_area
 		owner = SOV
 		add_core_of = SOV
 		set_state_flag = MGUZDQ
@@ -16,7 +18,7 @@ state = {
 		victory_points = {
 			357
 			1
-		}  ##伊万诺沃-沃兹涅先斯克
+		}  ##伊万诺沃
 		victory_points = {
 			378
 			4

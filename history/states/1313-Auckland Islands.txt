@@ -6,10 +6,20 @@ state = {
 
 
 	history = {
+		set_state_flag = is_AST_state
 		owner = AST
 		add_core_of = AST
 			buildings = {
 				infrastructure = 1
+				16385 = {
+					naval_base = 1
+				}
+				16458 = {
+					naval_base = 1
+				}
+				824 = {
+					naval_base = 1
+				}
 		}
 
 		victory_points = { 16385 1 }

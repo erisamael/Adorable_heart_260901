@@ -180,13 +180,13 @@ GER_BACK = {
 	}
 	every_state = {
 		limit = {
-			is_claim_by = DVL
+			is_claimed_by = DVL
 		}
 		remove_claim_by = DVL
 	}
 	every_state = {
 		limit = {
-			is_claim_by = GER
+			is_claimed_by = GER
 			is_core_of = GER
 		}
 		remove_claim_by = GER
@@ -1694,7 +1694,7 @@ Rose_International_effect = {
 }
 
 ###  改进核弹  ###
-GER_bathe_in_hellfire_nuclear = {
+bathe_in_hellfire_nuclear = {
     if = {
         limit = {
             has_event_target = nuclear_gandhi_actor_country
@@ -1726,7 +1726,7 @@ GER_bathe_in_hellfire_nuclear = {
         }
     }
 }
-GER_bathe_in_hellfire_thermonuclear = {
+bathe_in_hellfire_thermonuclear = {
     if = {
         limit = {
             has_event_target = nuclear_gandhi_actor_country

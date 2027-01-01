@@ -42,9 +42,10 @@ add_ideas = {
 	TAM_idea_nomadic_tradition
 	TAM_idea_Third_international
 	TAM_Nice_Nature_head_of_government
+	#TAM_Hishi_Akebono_head_of_government
 	TAM_idea_before_Apocalypse
 	TAM_idea_Debate_0
-	TAM_idea_Famine_1
+	TAM_idea_Famine_4
 	TAM_idea_magic_banner
 }
 add_timed_idea = { 
@@ -98,7 +99,7 @@ recruit_character = TAM_Gold_Ship #黄金船
 recruit_character = TAM_Aston_Machan #真弓快车  
 recruit_character = TAM_Mayano_Top_Gun #重炮  
 recruit_character = TAM_El_Condor_Pasa #神鹰  
-recruit_character = TAM_Vodka #伏特加  
+#recruit_character = TAM_Vodka #伏特加  #给苏联
 recruit_character = TAM_Kawakami_Princess #川上公主  
 recruit_character = TAM_Daiwa_Scarlet #大和赤骥  
 recruit_character = TAM_Zenno_Rob_Roy #荒漠英雄  
@@ -212,13 +213,14 @@ recruit_character = TAM_Tosen_Jordan    # 东瀛佐敦
 recruit_character = TAM_Tsurumaru_Tsuyoshi    # 鹤丸刚志
 recruit_character = TAM_Victoire_Pisa    # 比萨胜驹
 recruit_character = TAM_Win_Variation    # 凯旋芭蕾
-recruit_character = TAM_Romantic_Warrior	#浪漫勇士
+#recruit_character = TAM_Romantic_Warrior	#浪漫勇士	#给特区
 recruit_character = TAM_Haiseiko	#海赛克
 recruit_character = TAM_Speed_Symboli	#速度象征
 recruit_character = TAM_St_Lite	#圣列特
 recruit_character = TAM_Darley_Arabian	#达利阿拉伯
 recruit_character = TAM_Godolphin_Arabian	#高多芬阿拉伯
 recruit_character = TAM_Byerley_Turk	#拜耶尔土耳其
+recruit_character = TAM_Forever_Young	#青春永驻
 
 every_other_country = {
 	limit = {

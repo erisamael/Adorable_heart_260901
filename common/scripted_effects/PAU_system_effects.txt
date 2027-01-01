@@ -1,175 +1,317 @@
-#PAU 系统效果总表：本文件定义资源结算、动态修正刷新、剧情推进与旧存档变量兜底等 scripted_effects。
-#=====================================================================
-
-
-#PAU_news_south_america：触发南美统一新闻 PAU_news.1
+#PAU系统效果
 PAU_news_south_america = {
     news_event = { id = PAU_news.1  hours = 6}
 }
 
-
-#PAU_end_settlement：结档结算：设置白夜同盟党名与结算提示
 PAU_end_settlement = {
     set_party_name = {
         ideology = neutrality
         name = PAU_white_night_party
         long_name = PAU_white_night_party_long
     }
-    custom_effect_tooltip = PAU_end_settlement_tt
+    set_party_name = {
+        ideology = communism
+        name = PAU_white_night_party
+        long_name = PAU_white_night_party_long
+    }
+    set_party_name = {
+        ideology = democratic
+        name = PAU_white_night_party
+        long_name = PAU_white_night_party_long
+    }
 }
 
-#PAU_refresh_mil_reform_tiers：刷新军事改革：按总进度重算动态修正层级与派系解锁旗标
+PAU_sync_desk_plum_frame = {
+    set_temp_variable = { PAU_plum_total = 0 }
+    if = {
+        limit = { has_variable = PAU_mil_reform_progress }
+        add_to_temp_variable = { PAU_plum_total = PAU_mil_reform_progress }
+    }
+    if = {
+        limit = { has_variable = PAU_eco_reform_progress }
+        add_to_temp_variable = { PAU_plum_total = PAU_eco_reform_progress }
+    }
+    set_variable = { PAU_desk_plum_frame = 1 }
+    if = {
+        limit = { check_variable = { PAU_plum_total > 49 } }
+        set_variable = { PAU_desk_plum_frame = 5 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_plum_total > 29 } }
+        set_variable = { PAU_desk_plum_frame = 4 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_plum_total > 13 } }
+        set_variable = { PAU_desk_plum_frame = 3 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_plum_total > 0 } }
+        set_variable = { PAU_desk_plum_frame = 2 }
+    }
+}
+
+PAU_trigger_desk_stamp_burst = {
+    set_country_flag = PAU_desk_stamp_armed
+    if = {
+        limit = { has_country_flag = PAU_desk_stamp_parity }
+        clr_country_flag = PAU_desk_stamp_parity
+    }
+    else = {
+        set_country_flag = PAU_desk_stamp_parity
+    }
+}
+
+PAU_trigger_nb_stamp_burst = {
+    set_country_flag = PAU_nb_stamp_armed
+    if = {
+        limit = { has_country_flag = PAU_nb_stamp_parity }
+        clr_country_flag = PAU_nb_stamp_parity
+    }
+    else = {
+        set_country_flag = PAU_nb_stamp_parity
+    }
+}
+
 PAU_refresh_mil_reform_tiers = {
-    if = { limit = { NOT = { has_dynamic_modifier = { modifier = PAU_mil_reform } } check_variable = { PAU_mil_reform_progress > 0 } } add_dynamic_modifier = { modifier = PAU_mil_reform } } #军事改革总进度：决定 PAU_mil_reform 动态修正层级
-    if = { limit = { check_variable = { PAU_axia_mil > 0 } } set_country_flag = PAU_army_reform_axia_unlocked } #阿夏系军事改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xfxy_mil > 0 } } set_country_flag = PAU_army_reform_xfxy_unlocked } #晓枫雪伊系军事改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xiaoyao_mil > 0 } } set_country_flag = PAU_army_reform_xiaoyao_unlocked } #小遥系军事改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_axia_eco > 0 } } set_country_flag = PAU_economy_reform_axia_unlocked } #阿夏系经济改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xfxy_eco > 0 } } set_country_flag = PAU_economy_reform_xfxy_unlocked } #晓枫雪伊系经济改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xiaoyao_eco > 0 } } set_country_flag = PAU_economy_reform_xiaoyao_unlocked } #小遥系经济改革点：国策+10，改革决议-10
-    set_variable = { PAU_mil_reform_org = PAU_mil_reform_progress } #军事改革结算值：陆军组织度（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_org = 0.005 } #军事改革结算值：陆军组织度（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_org = PAU_mil_reform_bonus_org } #军事改革结算值：陆军组织度（进度+购买加成）
-    set_variable = { PAU_mil_reform_planning = PAU_mil_reform_progress } #军事改革结算值：计划速度（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_planning = 0.005 } #军事改革结算值：计划速度（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_planning = PAU_mil_reform_bonus_planning } #军事改革结算值：计划速度（进度+购买加成）
-    set_variable = { PAU_mil_reform_breakthrough = PAU_mil_reform_progress } #军事改革结算值：突破（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_breakthrough = 0.005 } #军事改革结算值：突破（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_breakthrough = PAU_mil_reform_bonus_breakthrough } #军事改革结算值：突破（进度+购买加成）
-    set_variable = { PAU_mil_reform_coordination = PAU_mil_reform_progress } #军事改革结算值：协调（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_coordination = 0.005 } #军事改革结算值：协调（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_coordination = PAU_mil_reform_bonus_coordination } #军事改革结算值：协调（进度+购买加成）
-    set_variable = { PAU_mil_reform_initiative = PAU_mil_reform_progress } #军事改革结算值：主动性（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_initiative = 0.005 } #军事改革结算值：主动性（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_initiative = PAU_mil_reform_bonus_initiative } #军事改革结算值：主动性（进度+购买加成）
-    set_variable = { PAU_mil_reform_recon = PAU_mil_reform_progress } #军事改革结算值：侦察（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_recon = 0.005 } #军事改革结算值：侦察（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_recon = PAU_mil_reform_bonus_recon } #军事改革结算值：侦察（进度+购买加成）
-    set_variable = { PAU_mil_reform_morale = PAU_mil_reform_progress } #军事改革结算值：士气（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_morale = 0.005 } #军事改革结算值：士气（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_morale = PAU_mil_reform_bonus_morale } #军事改革结算值：士气（进度+购买加成）
-    set_variable = { PAU_mil_reform_speed = PAU_mil_reform_progress } #军事改革结算值：速度（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_speed = 0.005 } #军事改革结算值：速度（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_speed = PAU_mil_reform_bonus_speed } #军事改革结算值：速度（进度+购买加成）
-    set_variable = { PAU_mil_reform_naval_coordination = PAU_mil_reform_progress } #军事改革结算值：海军协同（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_naval_coordination = 0.005 } #军事改革结算值：海军协同（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_naval_coordination = PAU_mil_reform_bonus_naval_coordination } #军事改革结算值：海军协同（进度+购买加成）
-    set_variable = { PAU_mil_reform_ship_recovery = PAU_mil_reform_progress } #军事改革结算值：舰船修复（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_ship_recovery = 0.005 } #军事改革结算值：舰船修复（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_ship_recovery = PAU_mil_reform_bonus_ship_recovery } #军事改革结算值：舰船修复（进度+购买加成）
-    set_variable = { PAU_mil_reform_supply = PAU_mil_reform_progress } #军事改革结算值：补给消耗（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_supply = -0.005 } #军事改革结算值：补给消耗（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_supply = PAU_mil_reform_bonus_supply } #军事改革结算值：补给消耗（进度+购买加成）
-    set_variable = { PAU_mil_reform_out_of_supply = PAU_mil_reform_progress } #军事改革结算值：断补惩罚（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_out_of_supply = -0.005 } #军事改革结算值：断补惩罚（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_out_of_supply = PAU_mil_reform_bonus_out_of_supply } #军事改革结算值：断补惩罚（进度+购买加成）
-    set_variable = { PAU_mil_reform_attrition = PAU_mil_reform_progress } #军事改革结算值：损耗（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_attrition = -0.005 } #军事改革结算值：损耗（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_attrition = PAU_mil_reform_bonus_attrition } #军事改革结算值：损耗（进度+购买加成）
-    set_variable = { PAU_mil_reform_training = PAU_mil_reform_progress } #军事改革结算值：训练时间（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_training = -0.005 } #军事改革结算值：训练时间（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_training = PAU_mil_reform_bonus_training } #军事改革结算值：训练时间（进度+购买加成）
-    set_variable = { PAU_mil_reform_naval_penalty = PAU_mil_reform_progress } #军事改革结算值：登陆惩罚（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_naval_penalty = -0.005 } #军事改革结算值：登陆惩罚（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_naval_penalty = PAU_mil_reform_bonus_naval_penalty } #军事改革结算值：登陆惩罚（进度+购买加成）
-    set_variable = { PAU_mil_reform_invasion_prep = PAU_mil_reform_progress } #军事改革结算值：登陆准备（进度+购买加成）
-    multiply_variable = { PAU_mil_reform_invasion_prep = -0.005 } #军事改革结算值：登陆准备（进度+购买加成）
-    add_to_variable = { PAU_mil_reform_invasion_prep = PAU_mil_reform_bonus_invasion_prep } #军事改革结算值：登陆准备（进度+购买加成）
-    set_variable = { PAU_mil_reform_attack = PAU_mil_reform_bonus_attack } #军事改革结算值：攻击（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_org min = 0 max = 0.15 } #军事改革结算值：陆军组织度（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_planning min = 0 max = 0.15 } #军事改革结算值：计划速度（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_breakthrough min = 0 max = 0.15 } #军事改革结算值：突破（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_coordination min = 0 max = 0.15 } #军事改革结算值：协调（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_initiative min = 0 max = 0.15 } #军事改革结算值：主动性（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_recon min = 0 max = 0.10 } #军事改革结算值：侦察（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_morale min = 0 max = 0.10 } #军事改革结算值：士气（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_speed min = 0 max = 0.10 } #军事改革结算值：速度（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_naval_coordination min = 0 max = 0.15 } #军事改革结算值：海军协同（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_ship_recovery min = 0 max = 0.15 } #军事改革结算值：舰船修复（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_supply min = -0.15 max = 0 } #军事改革结算值：补给消耗（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_out_of_supply min = -0.15 max = 0 } #军事改革结算值：断补惩罚（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_attrition min = -0.15 max = 0 } #军事改革结算值：损耗（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_training min = -0.15 max = 0 } #军事改革结算值：训练时间（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_naval_penalty min = -0.15 max = 0 } #军事改革结算值：登陆惩罚（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_invasion_prep min = -0.2 max = 0 } #军事改革结算值：登陆准备（进度+购买加成）
-    clamp_variable = { var = PAU_mil_reform_attack min = 0 max = 0.1 } #军事改革结算值：攻击（进度+购买加成）
+    if = {
+        limit = { NOT = { has_country_flag = PAU_reform_reset_initialized } }
+        set_country_flag = PAU_reform_reset_initialized
+        set_variable = { PAU_reform_reset_count = 1 }
+    }
+    clamp_variable = { var = PAU_mil_reform_progress min = 0 max = 36 }
+    if = {
+        limit = {
+            check_variable = { PAU_mil_reform_progress > 35 }
+            NOT = { has_country_flag = PAU_mil_reform_cap_reward_claimed }
+        }
+        set_country_flag = PAU_mil_reform_cap_reward_claimed
+        add_to_variable = { PAU_reform_reset_count = 1 }
+        country_event = { id = PAU.701 hours = 1 }
+    }
+    set_variable = { PAU_mil_reform_progress_frame = 0 }
+    if = {
+        limit = { check_variable = { PAU_mil_reform_progress > 0 } }
+        set_variable = { PAU_mil_reform_progress_frame = PAU_mil_reform_progress }
+        divide_variable = { PAU_mil_reform_progress_frame = 36 }
+        multiply_variable = { PAU_mil_reform_progress_frame = 100 }
+    }
+    if = {
+        limit = {
+            NOT = { has_dynamic_modifier = { modifier = PAU_mil_reform } }
+            OR = {
+                check_variable = { PAU_mil_reform_progress > 0 }
+                check_variable = { PAU_axia_mil > 0 }
+                check_variable = { PAU_xfxy_mil > 0 }
+                check_variable = { PAU_xiaoyao_mil > 0 }
+            }
+        }
+        add_dynamic_modifier = { modifier = PAU_mil_reform }
+    }
+    if = { limit = { check_variable = { PAU_axia_mil > 0 } } set_country_flag = PAU_army_reform_axia_unlocked }
+    if = { limit = { check_variable = { PAU_xfxy_mil > 0 } } set_country_flag = PAU_army_reform_xfxy_unlocked }
+    if = { limit = { check_variable = { PAU_xiaoyao_mil > 0 } } set_country_flag = PAU_army_reform_xiaoyao_unlocked }
+    if = { limit = { check_variable = { PAU_axia_eco > 0 } } set_country_flag = PAU_economy_reform_axia_unlocked }
+    if = { limit = { check_variable = { PAU_xfxy_eco > 0 } } set_country_flag = PAU_economy_reform_xfxy_unlocked }
+    if = { limit = { check_variable = { PAU_xiaoyao_eco > 0 } } set_country_flag = PAU_economy_reform_xiaoyao_unlocked }
+
+    #军事改革总进度基础加成
+    set_variable = { PAU_mil_base_val = 0 }
+    if = {
+        limit = { check_variable = { PAU_mil_reform_progress > 31 } }
+        set_variable = { PAU_mil_base_val = 0.125 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_mil_reform_progress > 23 } }
+        set_variable = { PAU_mil_base_val = 0.10 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_mil_reform_progress > 15 } }
+        set_variable = { PAU_mil_base_val = 0.075 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_mil_reform_progress > 7 } }
+        set_variable = { PAU_mil_base_val = 0.05 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_mil_reform_progress > 0 } }
+        set_variable = { PAU_mil_base_val = 0.025 }
+    }
+    set_variable = { PAU_mil_base_neg = PAU_mil_base_val }
+    multiply_variable = { PAU_mil_base_neg = -1 }
+
+    set_variable = { PAU_mil_reform_org = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_org = PAU_mil_reform_bonus_org }
+
+    set_variable = { PAU_mil_reform_planning = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_planning = PAU_mil_reform_bonus_planning }
+
+    set_variable = { PAU_mil_reform_breakthrough = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_breakthrough = PAU_mil_reform_bonus_breakthrough }
+
+    set_variable = { PAU_mil_reform_coordination = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_coordination = PAU_mil_reform_bonus_coordination }
+
+    set_variable = { PAU_mil_reform_initiative = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_initiative = PAU_mil_reform_bonus_initiative }
+
+    set_variable = { PAU_mil_reform_recon = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_recon = PAU_mil_reform_bonus_recon }
+
+    set_variable = { PAU_mil_reform_morale = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_morale = PAU_mil_reform_bonus_morale }
+
+    set_variable = { PAU_mil_reform_speed = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_speed = PAU_mil_reform_bonus_speed }
+
+    set_variable = { PAU_mil_reform_naval_coordination = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_naval_coordination = PAU_mil_reform_bonus_naval_coordination }
+
+    set_variable = { PAU_mil_reform_ship_recovery = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_ship_recovery = PAU_mil_reform_bonus_ship_recovery }
+
+    set_variable = { PAU_mil_reform_invasion_prep = PAU_mil_base_neg }
+    add_to_variable = { PAU_mil_reform_invasion_prep = PAU_mil_reform_bonus_invasion_prep }
+
+    set_variable = { PAU_mil_reform_naval_penalty = PAU_mil_base_neg }
+    add_to_variable = { PAU_mil_reform_naval_penalty = PAU_mil_reform_bonus_naval_penalty }
+
+    set_variable = { PAU_mil_reform_supply = PAU_mil_base_neg }
+    add_to_variable = { PAU_mil_reform_supply = PAU_mil_reform_bonus_supply }
+
+    set_variable = { PAU_mil_reform_out_of_supply = PAU_mil_base_neg }
+    add_to_variable = { PAU_mil_reform_out_of_supply = PAU_mil_reform_bonus_out_of_supply }
+
+    set_variable = { PAU_mil_reform_attrition = PAU_mil_base_neg }
+    add_to_variable = { PAU_mil_reform_attrition = PAU_mil_reform_bonus_attrition }
+
+    set_variable = { PAU_mil_reform_training = PAU_mil_base_neg }
+    add_to_variable = { PAU_mil_reform_training = PAU_mil_reform_bonus_training }
+
+    set_variable = { PAU_mil_reform_attack = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_attack = PAU_mil_reform_bonus_attack }
+
+    set_variable = { PAU_mil_reform_defence = PAU_mil_base_val }
+    add_to_variable = { PAU_mil_reform_defence = PAU_mil_reform_bonus_defence }
+    PAU_sync_desk_plum_frame = yes
 }
 
-#PAU_refresh_eco_reform_tiers：刷新经济改革：按总进度重算动态修正层级与派系解锁旗标
 PAU_refresh_eco_reform_tiers = {
-    if = { limit = { NOT = { has_dynamic_modifier = { modifier = PAU_eco_reform } } check_variable = { PAU_eco_reform_progress > 0 } } add_dynamic_modifier = { modifier = PAU_eco_reform } } #经济改革总进度：决定 PAU_eco_reform 动态修正层级
-    if = { limit = { check_variable = { PAU_axia_mil > 0 } } set_country_flag = PAU_army_reform_axia_unlocked } #阿夏系军事改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xfxy_mil > 0 } } set_country_flag = PAU_army_reform_xfxy_unlocked } #晓枫雪伊系军事改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xiaoyao_mil > 0 } } set_country_flag = PAU_army_reform_xiaoyao_unlocked } #小遥系军事改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_axia_eco > 0 } } set_country_flag = PAU_economy_reform_axia_unlocked } #阿夏系经济改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xfxy_eco > 0 } } set_country_flag = PAU_economy_reform_xfxy_unlocked } #晓枫雪伊系经济改革点：国策+10，改革决议-10
-    if = { limit = { check_variable = { PAU_xiaoyao_eco > 0 } } set_country_flag = PAU_economy_reform_xiaoyao_unlocked } #小遥系经济改革点：国策+10，改革决议-10
-    set_variable = { PAU_eco_reform_industry = PAU_eco_reform_progress } #经济改革结算值：工业产出（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_industry = 0.005 } #经济改革结算值：工业产出（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_industry = PAU_eco_reform_bonus_industry } #经济改革结算值：工业产出（进度+购买加成）
-    set_variable = { PAU_eco_reform_construction = PAU_eco_reform_progress } #经济改革结算值：建造速度（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_construction = 0.005 } #经济改革结算值：建造速度（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_construction = PAU_eco_reform_bonus_construction } #经济改革结算值：建造速度（进度+购买加成）
-    set_variable = { PAU_eco_reform_arms = PAU_eco_reform_progress } #经济改革结算值：军工厂建造（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_arms = 0.005 } #经济改革结算值：军工厂建造（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_arms = PAU_eco_reform_bonus_arms } #经济改革结算值：军工厂建造（进度+购买加成）
-    set_variable = { PAU_eco_reform_buildings = PAU_eco_reform_progress } #经济改革结算值：建筑建造（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_buildings = 0.005 } #经济改革结算值：建筑建造（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_buildings = PAU_eco_reform_bonus_buildings } #经济改革结算值：建筑建造（进度+购买加成）
-    set_variable = { PAU_eco_reform_dockyard = PAU_eco_reform_progress } #经济改革结算值：船坞建造（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_dockyard = 0.005 } #经济改革结算值：船坞建造（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_dockyard = PAU_eco_reform_bonus_dockyard } #经济改革结算值：船坞建造（进度+购买加成）
-    set_variable = { PAU_eco_reform_shipyard = PAU_eco_reform_progress } #经济改革结算值：船厂产出（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_shipyard = 0.005 } #经济改革结算值：船厂产出（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_shipyard = PAU_eco_reform_bonus_shipyard } #经济改革结算值：船厂产出（进度+购买加成）
-    set_variable = { PAU_eco_reform_political = PAU_eco_reform_progress } #经济改革结算值：政治点获取（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_political = 0.005 } #经济改革结算值：政治点获取（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_political = PAU_eco_reform_bonus_political } #经济改革结算值：政治点获取（进度+购买加成）
-    set_variable = { PAU_eco_reform_research = PAU_eco_reform_progress } #经济改革结算值：科研速度（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_research = 0.005 } #经济改革结算值：科研速度（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_research = PAU_eco_reform_bonus_research } #经济改革结算值：科研速度（进度+购买加成）
-    set_variable = { PAU_eco_reform_fuel = PAU_eco_reform_progress } #经济改革结算值：燃料获取（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_fuel = 0.005 } #经济改革结算值：燃料获取（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_fuel = PAU_eco_reform_bonus_fuel } #经济改革结算值：燃料获取（进度+购买加成）
-    set_variable = { PAU_eco_reform_efficiency = PAU_eco_reform_progress } #经济改革结算值：生产效率（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_efficiency = 0.005 } #经济改革结算值：生产效率（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_efficiency = PAU_eco_reform_bonus_efficiency } #经济改革结算值：生产效率（进度+购买加成）
-    set_variable = { PAU_eco_reform_trade = PAU_eco_reform_progress } #经济改革结算值：贸易好感（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_trade = 0.005 } #经济改革结算值：贸易好感（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_trade = PAU_eco_reform_bonus_trade } #经济改革结算值：贸易好感（进度+购买加成）
-    set_variable = { PAU_eco_reform_morale = PAU_eco_reform_progress } #经济改革结算值：陆军士气（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_morale = 0.005 } #经济改革结算值：陆军士气（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_morale = PAU_eco_reform_bonus_morale } #经济改革结算值：陆军士气（进度+购买加成）
-    set_variable = { PAU_eco_reform_consumer = PAU_eco_reform_progress } #经济改革结算值：消费品工厂（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_consumer = -0.005 } #经济改革结算值：消费品工厂（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_consumer = PAU_eco_reform_bonus_consumer } #经济改革结算值：消费品工厂（进度+购买加成）
-    set_variable = { PAU_eco_reform_supply = PAU_eco_reform_progress } #经济改革结算值：补给消耗（进度+购买加成）
-    multiply_variable = { PAU_eco_reform_supply = -0.005 } #经济改革结算值：补给消耗（进度+购买加成）
-    add_to_variable = { PAU_eco_reform_supply = PAU_eco_reform_bonus_supply } #经济改革结算值：补给消耗（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_industry min = 0 max = 0.15 } #经济改革结算值：工业产出（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_construction min = 0 max = 0.15 } #经济改革结算值：建造速度（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_arms min = 0 max = 0.15 } #经济改革结算值：军工厂建造（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_buildings min = 0 max = 0.15 } #经济改革结算值：建筑建造（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_dockyard min = 0 max = 0.15 } #经济改革结算值：船坞建造（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_shipyard min = 0 max = 0.15 } #经济改革结算值：船厂产出（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_political min = 0 max = 0.15 } #经济改革结算值：政治点获取（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_research min = 0 max = 0.15 } #经济改革结算值：科研速度（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_fuel min = 0 max = 0.15 } #经济改革结算值：燃料获取（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_efficiency min = 0 max = 0.15 } #经济改革结算值：生产效率（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_trade min = 0 max = 0.15 } #经济改革结算值：贸易好感（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_morale min = 0 max = 0.10 } #经济改革结算值：陆军士气（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_consumer min = -0.15 max = 0 } #经济改革结算值：消费品工厂（进度+购买加成）
-    clamp_variable = { var = PAU_eco_reform_supply min = -0.15 max = 0 } #经济改革结算值：补给消耗（进度+购买加成）
-}
+    if = {
+        limit = { NOT = { has_country_flag = PAU_reform_reset_initialized } }
+        set_country_flag = PAU_reform_reset_initialized
+        set_variable = { PAU_reform_reset_count = 1 }
+    }
+    clamp_variable = { var = PAU_eco_reform_progress min = 0 max = 36 }
+    if = {
+        limit = {
+            check_variable = { PAU_eco_reform_progress > 35 }
+            NOT = { has_country_flag = PAU_eco_reform_cap_reward_claimed }
+        }
+        set_country_flag = PAU_eco_reform_cap_reward_claimed
+        add_to_variable = { PAU_reform_reset_count = 1 }
+        country_event = { id = PAU.702 hours = 1 }
+    }
+    set_variable = { PAU_eco_reform_progress_frame = 0 }
+    if = {
+        limit = { check_variable = { PAU_eco_reform_progress > 0 } }
+        set_variable = { PAU_eco_reform_progress_frame = PAU_eco_reform_progress }
+        divide_variable = { PAU_eco_reform_progress_frame = 36 }
+        multiply_variable = { PAU_eco_reform_progress_frame = 100 }
+    }
+    if = {
+        limit = {
+            NOT = { has_dynamic_modifier = { modifier = PAU_eco_reform } }
+            OR = {
+                check_variable = { PAU_eco_reform_progress > 0 }
+                check_variable = { PAU_axia_eco > 0 }
+                check_variable = { PAU_xfxy_eco > 0 }
+                check_variable = { PAU_xiaoyao_eco > 0 }
+            }
+        }
+        add_dynamic_modifier = { modifier = PAU_eco_reform }
+    }
+    if = { limit = { check_variable = { PAU_axia_mil > 0 } } set_country_flag = PAU_army_reform_axia_unlocked }
+    if = { limit = { check_variable = { PAU_xfxy_mil > 0 } } set_country_flag = PAU_army_reform_xfxy_unlocked }
+    if = { limit = { check_variable = { PAU_xiaoyao_mil > 0 } } set_country_flag = PAU_army_reform_xiaoyao_unlocked }
+    if = { limit = { check_variable = { PAU_axia_eco > 0 } } set_country_flag = PAU_economy_reform_axia_unlocked }
+    if = { limit = { check_variable = { PAU_xfxy_eco > 0 } } set_country_flag = PAU_economy_reform_xfxy_unlocked }
+    if = { limit = { check_variable = { PAU_xiaoyao_eco > 0 } } set_country_flag = PAU_economy_reform_xiaoyao_unlocked }
 
-#PAU_refresh_harbor_spillover_states：刷新避风港辐射：按避风港数量切换外围州增益层级
+    #经济改革总进度基础加成
+    set_variable = { PAU_eco_base_val = 0 }
+    if = {
+        limit = { check_variable = { PAU_eco_reform_progress > 31 } }
+        set_variable = { PAU_eco_base_val = 0.125 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_eco_reform_progress > 23 } }
+        set_variable = { PAU_eco_base_val = 0.10 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_eco_reform_progress > 15 } }
+        set_variable = { PAU_eco_base_val = 0.075 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_eco_reform_progress > 7 } }
+        set_variable = { PAU_eco_base_val = 0.05 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_eco_reform_progress > 0 } }
+        set_variable = { PAU_eco_base_val = 0.025 }
+    }
+    set_variable = { PAU_eco_base_neg = PAU_eco_base_val }
+    multiply_variable = { PAU_eco_base_neg = -1 }
+
+    set_variable = { PAU_eco_reform_industry = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_industry = PAU_eco_reform_bonus_industry }
+
+    set_variable = { PAU_eco_reform_construction = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_construction = PAU_eco_reform_bonus_construction }
+
+    set_variable = { PAU_eco_reform_arms = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_arms = PAU_eco_reform_bonus_arms }
+
+    set_variable = { PAU_eco_reform_buildings = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_buildings = PAU_eco_reform_bonus_buildings }
+
+    set_variable = { PAU_eco_reform_dockyard = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_dockyard = PAU_eco_reform_bonus_dockyard }
+
+    set_variable = { PAU_eco_reform_shipyard = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_shipyard = PAU_eco_reform_bonus_shipyard }
+
+    set_variable = { PAU_eco_reform_political = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_political = PAU_eco_reform_bonus_political }
+
+    set_variable = { PAU_eco_reform_research = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_research = PAU_eco_reform_bonus_research }
+
+    set_variable = { PAU_eco_reform_fuel = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_fuel = PAU_eco_reform_bonus_fuel }
+
+    set_variable = { PAU_eco_reform_efficiency = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_efficiency = PAU_eco_reform_bonus_efficiency }
+
+    set_variable = { PAU_eco_reform_trade = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_trade = PAU_eco_reform_bonus_trade }
+
+    set_variable = { PAU_eco_reform_morale = PAU_eco_base_val }
+    add_to_variable = { PAU_eco_reform_morale = PAU_eco_reform_bonus_morale }
+
+    set_variable = { PAU_eco_reform_consumer = PAU_eco_base_neg }
+    add_to_variable = { PAU_eco_reform_consumer = PAU_eco_reform_bonus_consumer }
+
+    set_variable = { PAU_eco_reform_supply = PAU_eco_base_neg }
+    add_to_variable = { PAU_eco_reform_supply = PAU_eco_reform_bonus_supply }
+    PAU_sync_desk_plum_frame = yes
+}
 PAU_refresh_harbor_spillover_states = {
     if = {
-        limit = { NOT = { has_variable = PAU_harbor_dev } } #避风港发展度：扩建避风港积累值
-        set_variable = { PAU_harbor_dev = 0 } #避风港发展度：扩建避风港积累值
+        limit = { NOT = { has_variable = PAU_harbor_dev } }
+        set_variable = { PAU_harbor_dev = 0 }  #避风港发展度=每次扩建+1，上限6
     }
     every_controlled_state = {
-        limit = { has_state_flag = PAU_safe_harbor }
+        limit = { has_state_flag = PAU_safe_harbor }  #州已指定为避风港标记
         if = {
             limit = { has_dynamic_modifier = { modifier = PAU_harbor_spillover_1 } }
             remove_dynamic_modifier = { modifier = PAU_harbor_spillover_1 }
@@ -187,28 +329,25 @@ PAU_refresh_harbor_spillover_states = {
             remove_dynamic_modifier = { modifier = PAU_harbor_spillover_4 }
         }
         if = {
-            limit = { check_variable = { PAU_harbor_dev > 5 } } # 6级：全境辐射
+            limit = { check_variable = { PAU_harbor_dev > 5 } }
             add_dynamic_modifier = { modifier = PAU_harbor_spillover_4 }
         }
         else_if = {
-            limit = { check_variable = { PAU_harbor_dev > 3 } } # 4-5级：沿线工坊
+            limit = { check_variable = { PAU_harbor_dev > 3 } }
             add_dynamic_modifier = { modifier = PAU_harbor_spillover_3 }
         }
         else_if = {
-            limit = { check_variable = { PAU_harbor_dev > 1 } } # 2-3级：内陆交通
+            limit = { check_variable = { PAU_harbor_dev > 1 } }
             add_dynamic_modifier = { modifier = PAU_harbor_spillover_2 }
         }
         else_if = {
-            limit = { check_variable = { PAU_harbor_dev > 0 } } # 1级：港区初具规模
+            limit = { check_variable = { PAU_harbor_dev > 0 } }
             add_dynamic_modifier = { modifier = PAU_harbor_spillover_1 }
         }
     }
 }
 
-
-#PAU_pull_into_white_night_faction：把目标国拉入白夜同盟阵营
 PAU_pull_into_white_night_faction = {
-    #确保白夜同盟存在；普通阵营可整块带入，轴心/魔导/圣杯/苏联主导阵营只接收直接目标国
     PAU = {
         if = {
             limit = { NOT = { is_in_faction = yes } }
@@ -226,18 +365,30 @@ PAU_pull_into_white_night_faction = {
             if = {
                 limit = {
                     ROOT = {
-                        NOT = { has_country_flag = PAU_allow_major_faction_pull }
                         OR = {
-                            faction_leader = { OR = { tag = GER tag = DVL tag = ENG tag = SOV } }
-                            has_faction_template = faction_template_axis
-                            has_faction_template = faction_template_allies
-                            has_faction_template = faction_template_comintern
+                            has_country_flag = PAU_pull_single_country_only
+                            tag = MGU
+                            tag = LFC
+                            AND = {
+                                NOT = { has_country_flag = PAU_allow_major_faction_pull }
+                                OR = {
+                                    faction_leader = { OR = { tag = GER tag = DVL tag = ENG tag = SOV } }
+                                    has_faction_template = faction_template_axis
+                                    has_faction_template = faction_template_allies
+                                    has_faction_template = faction_template_comintern
+                                }
+                            }
                         }
                     }
                 }
-                #轴心国/魔导国/圣杯/苏联的主导阵营只接收被直接点名的目标国，不整块拖拽
+                hidden_effect = {
+                    ROOT = { set_country_flag = leave_faction_happily_flag }
+                }
                 ROOT = { leave_faction = yes }
                 PAU = { faction_leader = { add_to_faction = ROOT } }
+                hidden_effect = {
+                    ROOT = { clr_country_flag = leave_faction_happily_flag }
+                }
             }
             else = {
                 ROOT = {
@@ -246,7 +397,6 @@ PAU_pull_into_white_night_faction = {
                         leave_faction = yes
                         PAU = {
                             faction_leader = {
-                                #PREV 是 PAU，PREV.PREV 是当前阵营成员
                                 add_to_faction = PREV.PREV
                             }
                         }
@@ -258,427 +408,2368 @@ PAU_pull_into_white_night_faction = {
             PAU = { faction_leader = { add_to_faction = ROOT } }
         }
     }
-    ROOT = { clr_country_flag = PAU_allow_major_faction_pull }
+    ROOT = {
+        clr_country_flag = PAU_allow_major_faction_pull
+        clr_country_flag = PAU_pull_single_country_only
+    }
 }
 
 
-#PAU_refresh_south_america_members：刷新南美联合成员数
-PAU_refresh_south_america_members = {
+#同步发展度与南美大陆共识
+PAU_sync_south_america_all = {
+    PAU = {
+        clamp_variable = { var = PAU_south_america_development min = 0 max = 100 }
+        if = {
+            limit = { NOT = {
+                tag = PAU
+                has_dynamic_modifier = { modifier = PAU_south_america_unity }
+            }
+        }
+        add_dynamic_modifier = { modifier = PAU_south_america_unity }
+    }
     if = {
-        limit = { has_country_flag = PAU_south_america_super_fired }
-        set_variable = { PAU_south_america_members = 0 } #南美联合成员数：阵营内南美成员数量
+        limit = { is_in_faction = yes }
         every_faction_member = {
             limit = {
                 NOT = { tag = PAU }
                 capital_scope = { is_on_continent = south_america }
             }
-            ROOT = { add_to_variable = { PAU_south_america_members = 1 } } #南美联合成员数：阵营内南美成员数量
+            if = {
+                limit = { NOT = {
+                    tag = PAU
+                    has_dynamic_modifier = { modifier = PAU_south_america_unity }
+                }
+            }
+            add_dynamic_modifier = { modifier = PAU_south_america_unity }
         }
+        if = {
+            limit = {
+                PAU = { has_dynamic_modifier = { modifier = PAU_state_council_tier } }
+                NOT = { has_dynamic_modifier = { modifier = PAU_state_council_tier } }
+            }
+            add_dynamic_modifier = { modifier = PAU_state_council_tier }
+        }
+        set_variable = { PAU_south_america_development = PAU.PAU_south_america_development }
+
+        set_variable = { PAU_sc_political = PAU.PAU_sc_political }
+        set_variable = { PAU_sc_improve_relations = PAU.PAU_sc_improve_relations }
+        set_variable = { PAU_sc_industry = PAU.PAU_sc_industry }
+        set_variable = { PAU_sc_research = PAU.PAU_sc_research }
+        set_variable = { PAU_sc_buildings = PAU.PAU_sc_buildings }
+        set_variable = { PAU_sc_consumer = PAU.PAU_sc_consumer }
+        set_variable = { PAU_sc_trade = PAU.PAU_sc_trade }
+
+        set_variable = { pau_unity_production_speed_industrial_complex_factor = PAU.pau_unity_production_speed_industrial_complex_factor }
+        set_variable = { pau_unity_production_speed_arms_factory_factor = PAU.pau_unity_production_speed_arms_factory_factor }
+        set_variable = { pau_unity_production_speed_infrastructure_factor = PAU.pau_unity_production_speed_infrastructure_factor }
+        set_variable = { pau_unity_production_speed_rail_way_factor = PAU.pau_unity_production_speed_rail_way_factor }
+        set_variable = { pau_unity_production_speed_supply_node_factor = PAU.pau_unity_production_speed_supply_node_factor }
+        set_variable = { pau_unity_production_speed_naval_base_factor = PAU.pau_unity_production_speed_naval_base_factor }
+        set_variable = { pau_unity_cic_construction_boost = PAU.pau_unity_cic_construction_boost }
+        set_variable = { pau_unity_cic_construction_boost_factor = PAU.pau_unity_cic_construction_boost_factor }
+        set_variable = { pau_unity_experience_loss_factor = PAU.pau_unity_experience_loss_factor }
+        set_variable = { pau_unity_casualty_trickleback = PAU.pau_unity_casualty_trickleback }
+        set_variable = { pau_unity_training_time_factor = PAU.pau_unity_training_time_factor }
+        set_variable = { pau_unity_weekly_manpower = PAU.pau_unity_weekly_manpower }
+        set_variable = { pau_unity_consumer_goods_factor = PAU.pau_unity_consumer_goods_factor }
+        set_variable = { pau_unity_industrial_capacity_factory = PAU.pau_unity_industrial_capacity_factory }
+        set_variable = { pau_unity_hcp_income_factor_monthly = PAU.pau_unity_hcp_income_factor_monthly }
+        set_variable = { pau_unity_research_speed_factor = PAU.pau_unity_research_speed_factor }
+    }
     }
 }
+}
 
-#PAU_refresh_south_america_development：按发展度刷新南美发展动态修正层级
 PAU_refresh_south_america_development = {
-    if = {
-        limit = { has_country_flag = PAU_south_america_super_fired }
+    PAU = {
+        clamp_variable = { var = PAU_south_america_development min = 0 max = 100 }
         if = {
-            limit = { has_dynamic_modifier = { modifier = PAU_south_america_development_tier1 } }
-            remove_dynamic_modifier = { modifier = PAU_south_america_development_tier1 }
-        }
-        if = {
-            limit = { has_dynamic_modifier = { modifier = PAU_south_america_development_tier2 } }
-            remove_dynamic_modifier = { modifier = PAU_south_america_development_tier2 }
-        }
-        if = {
-            limit = { has_dynamic_modifier = { modifier = PAU_south_america_development_tier3 } }
-            remove_dynamic_modifier = { modifier = PAU_south_america_development_tier3 }
-        }
-        if = {
-            limit = { check_variable = { PAU_south_america_development > 8 } } #南美联合发展度：联合发展计划推进值
-            add_dynamic_modifier = { modifier = PAU_south_america_development_tier3 }
-        }
-        else = {
+            limit = { has_country_flag = PAU_south_america_super_fired }
+            #按发展度刷新委员会等级修正
             if = {
-                limit = { check_variable = { PAU_south_america_development > 4 } } #南美联合发展度：联合发展计划推进值
-                add_dynamic_modifier = { modifier = PAU_south_america_development_tier2 }
+                limit = {
+                    check_variable = { PAU_south_america_development > 24 }
+                    NOT = { has_dynamic_modifier = { modifier = PAU_state_council_tier } }
+                }
+                add_dynamic_modifier = { modifier = PAU_state_council_tier }
             }
-            else = {
+            if = {
+                limit = { check_variable = { PAU_south_america_development > 99 } }
+                set_variable = { PAU_sc_political = 0.10 }
+                set_variable = { PAU_sc_improve_relations = -0.05 }
+                set_variable = { PAU_sc_industry = 0.10 }
+                set_variable = { PAU_sc_research = 0.10 }
+                set_variable = { PAU_sc_buildings = 0.10 }
+                set_variable = { PAU_sc_consumer = -0.20 }
+                set_variable = { PAU_sc_trade = 0.25 }
+            }
+            else_if = {
+                limit = { check_variable = { PAU_south_america_development > 49 } }
+                set_variable = { PAU_sc_political = 0.10 }
+                set_variable = { PAU_sc_improve_relations = -0.05 }
+                set_variable = { PAU_sc_industry = 0.10 }
+                set_variable = { PAU_sc_research = 0.10 }
+                set_variable = { PAU_sc_buildings = 0 }
+                set_variable = { PAU_sc_consumer = -0.10 }
+                set_variable = { PAU_sc_trade = 0.15 }
+            }
+            else_if = {
+                limit = { check_variable = { PAU_south_america_development > 24 } }
+                set_variable = { PAU_sc_political = 0.10 }
+                set_variable = { PAU_sc_improve_relations = -0.05 }
+                set_variable = { PAU_sc_industry = 0 }
+                set_variable = { PAU_sc_research = 0 }
+                set_variable = { PAU_sc_buildings = 0 }
+                set_variable = { PAU_sc_consumer = 0 }
+                set_variable = { PAU_sc_trade = 0.15 }
+            }
+        }
+    }
+    PAU_sync_south_america_all = yes
+}
+
+PAU_refresh_south_america_members = { PAU_refresh_south_america_development = yes }
+PAU_call_state_council_missions = { PAU_refresh_south_america_development = yes }
+PAU_refresh_state_council = { PAU_refresh_south_america_development = yes }
+
+#清除联合发展计划轮值精神
+PAU_clear_dev_program_ideas = {
+    remove_ideas = PAU_south_america_development_program_ideaPAU
+    remove_ideas = PAU_south_america_development_program_ideaPA1
+    remove_ideas = PAU_south_america_development_program_ideaPAQ
+    remove_ideas = PAU_south_america_development_program_ideaELF
+    remove_ideas = PAU_south_america_development_program_ideaLFC
+    remove_ideas = PAU_south_america_development_program_ideaMGU
+    remove_ideas = PAU_south_america_development_program_ideaPGM
+    remove_ideas = PAU_south_america_development_program_ideaAHM
+}
+
+#分发联合发展计划轮值精神
+PAU_distribute_dev_program_idea_from_scope = {
+    if = {
+        limit = { is_in_faction = yes }
+        if = {
+            limit = { tag = PAU }
+            every_faction_member = {
+                limit = {
+                    not = { tag = PAU }
+                    capital_scope = { is_on_continent = south_america }
+                }
                 if = {
-                    limit = { check_variable = { PAU_south_america_development > 0 } } #南美联合发展度：联合发展计划推进值
-                    add_dynamic_modifier = { modifier = PAU_south_america_development_tier1 }
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaPAU } }
+                    add_ideas = PAU_south_america_development_program_ideaPAU
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = PA1 }
+            every_faction_member = {
+                limit = {
+                    not = { tag = PA1 }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaPA1 } }
+                    add_ideas = PAU_south_america_development_program_ideaPA1
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = PAQ }
+            every_faction_member = {
+                limit = {
+                    not = { tag = PAQ }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaPAQ } }
+                    add_ideas = PAU_south_america_development_program_ideaPAQ
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = ELF }
+            every_faction_member = {
+                limit = {
+                    not = { tag = ELF }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaELF } }
+                    add_ideas = PAU_south_america_development_program_ideaELF
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = LFC }
+            every_faction_member = {
+                limit = {
+                    not = { tag = LFC }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaLFC } }
+                    add_ideas = PAU_south_america_development_program_ideaLFC
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = MGU }
+            every_faction_member = {
+                limit = {
+                    not = { tag = MGU }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaMGU } }
+                    add_ideas = PAU_south_america_development_program_ideaMGU
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = PGM }
+            every_faction_member = {
+                limit = {
+                    not = { tag = PGM }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaPGM } }
+                    add_ideas = PAU_south_america_development_program_ideaPGM
+                }
+            }
+        }
+        else_if = {
+            limit = { tag = AHM }
+            every_faction_member = {
+                limit = {
+                    not = { tag = AHM }
+                    capital_scope = { is_on_continent = south_america }
+                }
+                if = {
+                    limit = { NOT = { has_idea = PAU_south_america_development_program_ideaAHM } }
+                    add_ideas = PAU_south_america_development_program_ideaAHM
                 }
             }
         }
     }
 }
 
-#PAU_refresh_late_networks：按革命/贸易/岸防数值刷新战后网络动态修正层级
-PAU_refresh_late_networks = {
-    if = {
-        limit = {
-            OR = {
-                has_country_flag = PAU_revolution_network_active
-                has_country_flag = PAU_world_revolution
-            }
-        }
-        set_country_flag = PAU_revolution_network_active #革命输出网络已激活
+#切换阵营保持联合发展计划
+PAU_recover_dev_program_loop = {
+    PAU = {
         if = {
-            limit = { check_variable = { PAU_export_successes > 4 } } #革命输出成果：决定革命网络等级与接受率
-            if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_revolution_network_3 > 0 } } } PAU_ml_add_PAU_revolution_network_3 = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-            hidden_effect = { PAU_ml_remove_PAU_revolution_network_2 = yes }
-            hidden_effect = { PAU_ml_remove_PAU_revolution_network = yes }
-        }
-        else = {
+            limit = {
+                has_country_flag = PAU_south_america_super_fired
+                has_country_flag = PAU_dev_program_auto_loop
+                is_subject = no
+            }
             if = {
-                limit = { check_variable = { PAU_export_successes > 2 } } #革命输出成果：决定革命网络等级与接受率
-                if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_revolution_network_2 > 0 } } } PAU_ml_add_PAU_revolution_network_2 = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-                hidden_effect = { PAU_ml_remove_PAU_revolution_network = yes }
-                hidden_effect = { PAU_ml_remove_PAU_revolution_network_3 = yes }
+                limit = { NOT = { has_active_mission = PAU_south_america_development_program_loop } }
+                activate_mission = PAU_south_america_development_program_loop
             }
-            else = {
-                if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_revolution_network > 0 } } } PAU_ml_add_PAU_revolution_network = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-                hidden_effect = { PAU_ml_remove_PAU_revolution_network_2 = yes }
-                hidden_effect = { PAU_ml_remove_PAU_revolution_network_3 = yes }
-            }
-        }
-    }
-    if = {
-        limit = {
-            OR = {
-                has_country_flag = PAU_trade_network_active
-                has_country_flag = PAU_peaceful_coexistence
-            }
-        }
-        set_country_flag = PAU_trade_network_active #和平贸易网络已激活
-        if = {
-            limit = { check_variable = { PAU_trade_partners > 4 } } #贸易伙伴数：决定和平贸易网络等级
-            if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_trade_network_3 > 0 } } } PAU_ml_add_PAU_trade_network_3 = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-            hidden_effect = { PAU_ml_remove_PAU_trade_network_2 = yes }
-            hidden_effect = { PAU_ml_remove_PAU_trade_network = yes }
-        }
-        else = {
             if = {
-                limit = { check_variable = { PAU_trade_partners > 2 } } #贸易伙伴数：决定和平贸易网络等级
-                if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_trade_network_2 > 0 } } } PAU_ml_add_PAU_trade_network_2 = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-                hidden_effect = { PAU_ml_remove_PAU_trade_network = yes }
-                hidden_effect = { PAU_ml_remove_PAU_trade_network_3 = yes }
-            }
-            else = {
-                if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_trade_network > 0 } } } PAU_ml_add_PAU_trade_network = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-                hidden_effect = { PAU_ml_remove_PAU_trade_network_2 = yes }
-                hidden_effect = { PAU_ml_remove_PAU_trade_network_3 = yes }
-            }
-        }
-    }
-    if = {
-        limit = {
-            OR = {
-                has_country_flag = PAU_coastal_network_active
-                has_country_flag = PAU_armed_neutrality
-            }
-        }
-        set_country_flag = PAU_coastal_network_active #岸防网络已激活
-        if = {
-            limit = { check_variable = { PAU_coastal_defenses > 4 } } #岸防建设值：决定武装中立岸防网络等级
-            if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_coastal_network_3 > 0 } } } PAU_ml_add_PAU_coastal_network_3 = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-            hidden_effect = { PAU_ml_remove_PAU_coastal_network_2 = yes }
-            hidden_effect = { PAU_ml_remove_PAU_coastal_network = yes }
-        }
-        else = {
-            if = {
-                limit = { check_variable = { PAU_coastal_defenses > 2 } } #岸防建设值：决定武装中立岸防网络等级
-                if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_coastal_network_2 > 0 } } } PAU_ml_add_PAU_coastal_network_2 = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-                hidden_effect = { PAU_ml_remove_PAU_coastal_network = yes }
-                hidden_effect = { PAU_ml_remove_PAU_coastal_network_3 = yes }
-            }
-            else = {
-                if = { limit = { NOT = { check_variable = { PAU_ml_count_PAU_coastal_network > 0 } } } PAU_ml_add_PAU_coastal_network = yes } #主线动态修正计数：控制对应修正启停，避免重复叠加
-                hidden_effect = { PAU_ml_remove_PAU_coastal_network_2 = yes }
-                hidden_effect = { PAU_ml_remove_PAU_coastal_network_3 = yes }
+                limit = { is_in_faction = yes }
+                if = {
+                    limit = { has_variable = PAU_dev_program_current_leader }
+                    var:PAU.PAU_dev_program_current_leader = {
+                        if = {
+                            limit = {
+                                exists = yes
+                                OR = {
+                                    tag = PAU
+                                    is_in_faction_with = PAU
+                                }
+                            }
+                            PAU_distribute_dev_program_idea_from_scope = yes
+                        }
+                        else = {
+                            PAU = {
+                                set_variable = { PAU_dev_program_current_leader = PAU }
+                                PAU_distribute_dev_program_idea_from_scope = yes
+                            }
+                        }
+                    }
+                }
+                else_if = {
+                    limit = {
+                        NOT = {
+                            any_other_country = {
+                                is_in_faction_with = PAU
+                                capital_scope = { is_on_continent = south_america }
+                                OR = {
+                                    has_idea = PAU_south_america_development_program_ideaPAU
+                                    has_idea = PAU_south_america_development_program_ideaPA1
+                                    has_idea = PAU_south_america_development_program_ideaPAQ
+                                    has_idea = PAU_south_america_development_program_ideaELF
+                                    has_idea = PAU_south_america_development_program_ideaLFC
+                                    has_idea = PAU_south_america_development_program_ideaMGU
+                                    has_idea = PAU_south_america_development_program_ideaPGM
+                                    has_idea = PAU_south_america_development_program_ideaAHM
+                                }
+                            }
+                        }
+                    }
+                    set_country_flag = pau_development_program_leader
+                    set_variable = { PAU_dev_program_current_leader = PAU }
+                    PAU_distribute_dev_program_idea_from_scope = yes
+                }
             }
         }
     }
 }
 
-#PAU_call_state_council_missions：国务委员会任务结算：按领域任务刷新委员会加成
-PAU_call_state_council_missions = {
-    PAU_refresh_south_america_members = yes
-        hidden_effect = { PAU_refresh_state_council = yes }
-}
-
-#PAU_refresh_state_council：刷新国务委员会：按领域发展值切换等级修正
-PAU_refresh_state_council = {
-    set_variable = { PAU_sa_state_tier = 0 } #联合国务委员会等级
-    if = {
-        limit = {
-            check_variable = { PAU_sa_state_industry > 2 } #国务委员会工业发展值
-            check_variable = { PAU_sa_state_infrastructure > 2 } #国务委员会基建发展值
-            check_variable = { PAU_sa_state_trade > 2 } #国务委员会贸易发展值
-            check_variable = { PAU_sa_state_welfare > 2 } #国务委员会民生发展值
-            check_variable = { PAU_sa_state_mobilization > 2 } #国务委员会动员发展值
-        }
-        custom_effect_tooltip = PAU_state_council_tier_tt
-        add_to_variable = {
-            var = PAU_eco_reform_buildings
-            value = 0.10
-            tooltip = industrial_capacity_factory_tt
-        }
-        add_to_variable = {
-            var = PAU_eco_reform_consumer
-            value = -0.10
-            tooltip = consumer_goods_factor_tt
-        }
-        add_to_variable = {
-            var = PAU_eco_reform_trade
-            value = 0.10
-            tooltip = research_speed_factor_tt
-        }
-        set_variable = { PAU_sa_state_tier = 3 } #联合国务委员会等级
-    }
-    else_if = {
-        limit = {
-            check_variable = { PAU_sa_state_industry > 1 } #国务委员会工业发展值
-            check_variable = { PAU_sa_state_infrastructure > 1 } #国务委员会基建发展值
-            check_variable = { PAU_sa_state_trade > 1 } #国务委员会贸易发展值
-            check_variable = { PAU_sa_state_welfare > 1 } #国务委员会民生发展值
-            check_variable = { PAU_sa_state_mobilization > 1 } #国务委员会动员发展值
-        }
-        custom_effect_tooltip = PAU_state_council_tier_tt
-        add_to_variable = {
-            var = PAU_eco_reform_industry
-            value = 0.10
-            tooltip = industrial_capacity_factory_tt
-        }
-        add_to_variable = {
-            var = PAU_eco_reform_research
-            value = 0.10
-            tooltip = research_speed_factor_tt
-        }
-        add_to_variable = {
-            var = PAU_eco_reform_consumer
-            value = -0.10
-            tooltip = consumer_goods_factor_tt
-        }
-        set_variable = { PAU_sa_state_tier = 2 } #联合国务委员会等级
-    }
-    else_if = {
-        limit = {
-            check_variable = { PAU_sa_state_industry > 0 } #国务委员会工业发展值
-            check_variable = { PAU_sa_state_infrastructure > 0 } #国务委员会基建发展值
-            check_variable = { PAU_sa_state_trade > 0 } #国务委员会贸易发展值
-            check_variable = { PAU_sa_state_welfare > 0 } #国务委员会民生发展值
-            check_variable = { PAU_sa_state_mobilization > 0 } #国务委员会动员发展值
-        }
-        add_dynamic_modifier = { modifier = PAU_state_council_tier }
-        set_variable = { PAU_sa_state_tier = 1 } #联合国务委员会等级
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-#PAU_advance_baiye_story：白夜巡游推进：计数+1，在1/2/3/4触发剧情事件
 PAU_advance_baiye_story = {
-    #每巡游一个地块计数一次；在第 1、2、3、4 个地块后依次触发白夜小事件
-    if = { limit = { NOT = { has_variable = PAU_baiye_patrol_count } } set_variable = { PAU_baiye_patrol_count = 0 } } #白夜巡游计数：每巡游1州+1，1/2/3/4触发剧情
-    if = { limit = { NOT = { has_variable = PAU_baiye_story_stage } } set_variable = { PAU_baiye_story_stage = 0 } } #白夜巡游剧情阶段：1-4依次推进小事件
+    if = { limit = { NOT = { has_variable = PAU_baiye_patrol_count } } set_variable = { PAU_baiye_patrol_count = 0 } }  #白夜巡游计数=每巡游一个州+1
+    if = { limit = { NOT = { has_variable = PAU_baiye_story_stage } } set_variable = { PAU_baiye_story_stage = 0 } }  #白夜巡游剧情阶段=巡游计数到1/2/3/4时依次+1
+    add_to_variable = { PAU_baiye_patrol_count = 1 }
+    PAU_check_baiye_story_progression = yes
+}
+
+PAU_check_baiye_story_progression = {
+    if = { limit = { NOT = { has_variable = PAU_baiye_patrol_count } } set_variable = { PAU_baiye_patrol_count = 0 } }
+    if = { limit = { NOT = { has_variable = PAU_baiye_story_stage } } set_variable = { PAU_baiye_story_stage = 0 } }
     if = {
         limit = {
-            has_country_flag = PAU_undead_defeated #亡灵战争已经结束
-            NOT = { check_variable = { PAU_baiye_story_stage > 4 } } #白夜巡游剧情阶段：1-4依次推进小事件
+            check_variable = { PAU_baiye_story_stage < 1 }
+            NOT = { has_country_flag = PAU_7001 }
+            OR = {
+                has_completed_focus = PAU_ddjr
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
+            OR = {
+                check_variable = { PAU_baiye_patrol_count > 0 }
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
         }
-        set_variable = { PAU_baiye_story_stage = 5 } #白夜巡游剧情阶段：5=战后直接收束，不再补播旧事件
+        set_variable = { PAU_baiye_story_stage = 1 }
+        if = {
+            limit = {
+                OR = {
+                    has_country_flag = PAU_pending_emma_rescue
+                    has_country_flag = PAU_undead_defeated
+                }
+            }
+            country_event = { id = PAU.7001 hours = 6 }
+        }
+        else = {
+            country_event = { id = PAU.7001 days = 6 }
+        }
     }
-    add_to_variable = { PAU_baiye_patrol_count = 1 } #白夜巡游计数：每巡游1州+1，1/2/3/4触发剧情
-    if = {
+    else_if = {
         limit = {
-            check_variable = { PAU_baiye_patrol_count > 0 } #白夜巡游计数：每巡游1州+1，1/2/3/4触发剧情
-            NOT = { check_variable = { PAU_baiye_story_stage > 0 } } #白夜巡游剧情阶段：1-4依次推进小事件
+            check_variable = { PAU_baiye_story_stage < 2 }
+            has_country_flag = PAU_7001
+            NOT = { has_country_flag = PAU_7002 }
+            OR = {
+                has_completed_focus = PAU_jmyx
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
+            OR = {
+                check_variable = { PAU_baiye_patrol_count > 1 }
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
         }
-        set_variable = { PAU_baiye_story_stage = 1 } #白夜巡游剧情阶段：1-4依次推进小事件
-        country_event = { id = PAU.7001 hours = 6 }
+        set_variable = { PAU_baiye_story_stage = 2 }
+        if = {
+            limit = {
+                OR = {
+                    has_country_flag = PAU_pending_emma_rescue
+                    has_country_flag = PAU_undead_defeated
+                }
+            }
+            country_event = { id = PAU.7002 hours = 6 }
+        }
+        else = {
+            country_event = { id = PAU.7002 days = 6 }
+        }
     }
-    if = {
+    else_if = {
         limit = {
-            check_variable = { PAU_baiye_patrol_count > 1 } #白夜巡游计数：每巡游1州+1，1/2/3/4触发剧情
-            NOT = { check_variable = { PAU_baiye_story_stage > 1 } } #白夜巡游剧情阶段：1-4依次推进小事件
+            check_variable = { PAU_baiye_story_stage < 3 }
+            has_country_flag = PAU_7002
+            NOT = { has_country_flag = PAU_7003 }
+            OR = {
+                has_completed_focus = PAU_zmxx
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
+            OR = {
+                check_variable = { PAU_baiye_patrol_count > 2 }
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
         }
-        set_variable = { PAU_baiye_story_stage = 2 } #白夜巡游剧情阶段：1-4依次推进小事件
-        country_event = { id = PAU.7002 hours = 6 }
-    }
-    if = {
-        limit = {
-            check_variable = { PAU_baiye_patrol_count > 2 } #白夜巡游计数：每巡游1州+1，1/2/3/4触发剧情
-            NOT = { check_variable = { PAU_baiye_story_stage > 2 } } #白夜巡游剧情阶段：1-4依次推进小事件
-        }
-        set_variable = { PAU_baiye_story_stage = 3 } #白夜巡游剧情阶段：1-4依次推进小事件
+        set_variable = { PAU_baiye_story_stage = 3 }
         country_event = { id = PAU.7003 hours = 6 }
     }
-    if = {
+    else_if = {
         limit = {
-            check_variable = { PAU_baiye_patrol_count > 3 } #白夜巡游计数：每巡游1州+1，1/2/3/4触发剧情
-            NOT = { check_variable = { PAU_baiye_story_stage > 3 } } #白夜巡游剧情阶段：1-4依次推进小事件
+            check_variable = { PAU_baiye_story_stage < 4 }
+            has_country_flag = PAU_7003
+            NOT = { has_country_flag = PAU_7004 }
+            OR = {
+                has_completed_focus = PAU_wcka
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
+            OR = {
+                check_variable = { PAU_baiye_patrol_count > 3 }
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
         }
-        set_variable = { PAU_baiye_story_stage = 4 } #白夜巡游剧情阶段：1-4依次推进小事件
+        set_variable = { PAU_baiye_story_stage = 4 }
         country_event = { id = PAU.7004 hours = 6 }
     }
+    else_if = {
+        limit = {
+            check_variable = { PAU_baiye_story_stage < 5 }
+            has_country_flag = PAU_7004
+            NOT = { has_country_flag = PAU_7005_fired }
+            OR = {
+                has_country_flag = PAU_pending_emma_rescue
+                has_country_flag = PAU_undead_defeated
+            }
+        }
+        set_variable = { PAU_baiye_story_stage = 5 }
+        set_country_flag = PAU_7005_fired
+        country_event = { id = PAU.7005 hours = 6 }
+    }
+    PAU_sync_baiye_gui_vars = yes
 }
 
-# PAU_ml_add_PAU_revolution_network：革命网络第一级：建立联络点（计数+1，避免重复叠加）
-PAU_ml_add_PAU_revolution_network = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_revolution_network < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_revolution_network = 1 }
-        add_to_variable = { PAU_ml_raw_political_power_factor = 0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-        add_to_variable = { PAU_ml_raw_improve_relations_maintain_cost_factor = -0.05 } # 革命网络：改善关系维持成本-5%
+#消耗重置次数重置当前所选改革分支
+PAU_reset_current_reform_branch = {
+    add_to_variable = { var = PAU_reform_reset_count value = -1 tooltip = PAU_reform_reset_count_tt }
+    if = {
+        limit = { check_variable = { PAU_gui_mode = 1 } }
+        custom_effect_tooltip = PAU_reset_eco_reform_effect_tt
+        hidden_effect = {
+            set_temp_variable = { PAU_refund_axia_eco = PAU_cnt_axia_granary }
+            add_to_temp_variable = { PAU_refund_axia_eco = PAU_cnt_axia_workshop }
+            add_to_temp_variable = { PAU_refund_axia_eco = PAU_cnt_axia_trade }
+            multiply_temp_variable = { PAU_refund_axia_eco = 20 }
+            add_to_variable = { PAU_axia_eco = PAU_refund_axia_eco }
+
+            set_temp_variable = { PAU_refund_xfxy_eco = PAU_cnt_xfxy_audit }
+            add_to_temp_variable = { PAU_refund_xfxy_eco = PAU_cnt_xfxy_wages }
+            add_to_temp_variable = { PAU_refund_xfxy_eco = PAU_cnt_xfxy_currency }
+            add_to_temp_variable = { PAU_refund_xfxy_eco = PAU_cnt_xfxy_procurement }
+            multiply_temp_variable = { PAU_refund_xfxy_eco = 20 }
+            add_to_variable = { PAU_xfxy_eco = PAU_refund_xfxy_eco }
+
+            set_temp_variable = { PAU_refund_xy_eco = PAU_cnt_xy_market }
+            add_to_temp_variable = { PAU_refund_xy_eco = PAU_cnt_xy_land }
+            add_to_temp_variable = { PAU_refund_xy_eco = PAU_cnt_xy_food }
+            multiply_temp_variable = { PAU_refund_xy_eco = 20 }
+            add_to_variable = { PAU_xiaoyao_eco = PAU_refund_xy_eco }
+
+            set_variable = { PAU_cnt_axia_granary = 0 }
+            set_variable = { PAU_cnt_axia_workshop = 0 }
+            set_variable = { PAU_cnt_axia_trade = 0 }
+            set_variable = { PAU_cnt_xfxy_audit = 0 }
+            set_variable = { PAU_cnt_xfxy_wages = 0 }
+            set_variable = { PAU_cnt_xfxy_currency = 0 }
+            set_variable = { PAU_cnt_xfxy_procurement = 0 }
+            set_variable = { PAU_cnt_xy_market = 0 }
+            set_variable = { PAU_cnt_xy_land = 0 }
+            set_variable = { PAU_cnt_xy_food = 0 }
+
+            set_variable = { PAU_eco_reform_bonus_industry = 0 }
+            set_variable = { PAU_eco_reform_bonus_construction = 0 }
+            set_variable = { PAU_eco_reform_bonus_arms = 0 }
+            set_variable = { PAU_eco_reform_bonus_buildings = 0 }
+            set_variable = { PAU_eco_reform_bonus_dockyard = 0 }
+            set_variable = { PAU_eco_reform_bonus_shipyard = 0 }
+            set_variable = { PAU_eco_reform_bonus_political = 0 }
+            set_variable = { PAU_eco_reform_bonus_research = 0 }
+            set_variable = { PAU_eco_reform_bonus_fuel = 0 }
+            set_variable = { PAU_eco_reform_bonus_efficiency = 0 }
+            set_variable = { PAU_eco_reform_bonus_trade = 0 }
+            set_variable = { PAU_eco_reform_bonus_morale = 0 }
+            set_variable = { PAU_eco_reform_bonus_consumer = 0 }
+            set_variable = { PAU_eco_reform_bonus_supply = 0 }
+
+            set_variable = { PAU_eco_reform_stability = 0 }
+            set_variable = { PAU_eco_reform_line_change = 0 }
+            set_variable = { PAU_eco_reform_conversion_speed = 0 }
+            set_variable = { PAU_eco_reform_repair = 0 }
+            set_variable = { PAU_eco_reform_resources = 0 }
+            set_variable = { PAU_eco_reform_efficiency_gain = 0 }
+            set_variable = { PAU_eco_reform_hcp_income = 0 }
+            set_variable = { PAU_eco_reform_conscription = 0 }
+            set_variable = { PAU_eco_reform_no_supply_grace = 0 }
+            set_variable = { PAU_eco_reform_out_of_supply = 0 }
+
+            set_variable = { PAU_eco_reform_progress = 0 }
+            PAU_refresh_eco_reform_tiers = yes
+        }
     }
-}
-# PAU_ml_remove_PAU_revolution_network：革命网络第一级：建立联络点（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_revolution_network = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_revolution_network > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_revolution_network = 1 }
-        subtract_from_variable = { PAU_ml_raw_political_power_factor = 0.05 } # 革命网络：政治点获取+5%
-        subtract_from_variable = { PAU_ml_raw_improve_relations_maintain_cost_factor = -0.05 } # 革命网络：改善关系维持成本-5%
-    }
-}
-# PAU_ml_add_PAU_revolution_network_2：革命网络第二级：军械与技术人员流通（计数+1，避免重复叠加）
-PAU_ml_add_PAU_revolution_network_2 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_revolution_network_2 < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_revolution_network_2 = 1 }
-        add_to_variable = { PAU_ml_raw_research_speed_factor = 0.05 } # 革命网络：科研速度+5%
-        add_to_variable = { PAU_ml_raw_production_speed_buildings_factor = 0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-    }
-}
-# PAU_ml_remove_PAU_revolution_network_2：革命网络第二级：军械与技术人员流通（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_revolution_network_2 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_revolution_network_2 > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_revolution_network_2 = 1 }
-        subtract_from_variable = { PAU_ml_raw_research_speed_factor = 0.05 } # 革命网络：科研速度+5%
-        subtract_from_variable = { PAU_ml_raw_production_speed_buildings_factor = 0.05 } # 革命网络：建筑建造速度+5%
-    }
-}
-# PAU_ml_add_PAU_revolution_network_3：革命网络第三级：国际志愿兵与联合参谋（计数+1，避免重复叠加）
-PAU_ml_add_PAU_revolution_network_3 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_revolution_network_3 < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_revolution_network_3 = 1 }
-        add_to_variable = { PAU_ml_raw_army_org_factor = 0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-        add_to_variable = { PAU_ml_raw_coordination_bonus = 0.05 } # 革命网络：协调加成+5%
-        add_to_variable = { PAU_ml_raw_planning_speed = 0.05 } # 革命网络：计划速度+5%
-    }
-}
-# PAU_ml_remove_PAU_revolution_network_3：革命网络第三级：国际志愿兵与联合参谋（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_revolution_network_3 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_revolution_network_3 > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_revolution_network_3 = 1 }
-        subtract_from_variable = { PAU_ml_raw_army_org_factor = 0.05 } # 革命网络：陆军组织度+5%
-        subtract_from_variable = { PAU_ml_raw_coordination_bonus = 0.05 } # 革命网络：协调加成+5%
-        subtract_from_variable = { PAU_ml_raw_planning_speed = 0.05 } # 革命网络：计划速度+5%
-    }
-}
-# PAU_ml_add_PAU_trade_network：贸易网络第一级：固定航线（计数+1，避免重复叠加）
-PAU_ml_add_PAU_trade_network = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_trade_network < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_trade_network = 1 }
-        add_to_variable = { PAU_ml_raw_trade_opinion_factor = 0.05 } # 贸易网络：贸易好感+5%
-        add_to_variable = { PAU_ml_raw_political_power_factor = 0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-    }
-}
-# PAU_ml_remove_PAU_trade_network：贸易网络第一级：固定航线（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_trade_network = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_trade_network > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_trade_network = 1 }
-        subtract_from_variable = { PAU_ml_raw_trade_opinion_factor = 0.05 } # 贸易网络：贸易好感+5%
-        subtract_from_variable = { PAU_ml_raw_political_power_factor = 0.05 } # 贸易网络：政治点获取+5%
-    }
-}
-# PAU_ml_add_PAU_trade_network_2：贸易网络第二级：港口与商船队（计数+1，避免重复叠加）
-PAU_ml_add_PAU_trade_network_2 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_trade_network_2 < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_trade_network_2 = 1 }
-        add_to_variable = { PAU_ml_raw_consumer_goods_factor = -0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-        add_to_variable = { PAU_ml_raw_production_speed_buildings_factor = 0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-    }
-}
-# PAU_ml_remove_PAU_trade_network_2：贸易网络第二级：港口与商船队（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_trade_network_2 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_trade_network_2 > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_trade_network_2 = 1 }
-        subtract_from_variable = { PAU_ml_raw_consumer_goods_factor = -0.05 } # 贸易网络：消费品工厂-5%
-        subtract_from_variable = { PAU_ml_raw_production_speed_buildings_factor = 0.05 } # 贸易网络：建筑建造速度+5%
-    }
-}
-# PAU_ml_add_PAU_trade_network_3：贸易网络第三级：跨洋贸易体系（计数+1，避免重复叠加）
-PAU_ml_add_PAU_trade_network_3 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_trade_network_3 < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_trade_network_3 = 1 }
-        add_to_variable = { PAU_ml_raw_industrial_capacity_factory = 0.05 }#主线动态修正原始值：由国策/决议累加，PAU_mainline 读取
-        add_to_variable = { PAU_ml_raw_research_speed_factor = 0.05 } # 贸易网络：科研速度+5%
-    }
-}
-# PAU_ml_remove_PAU_trade_network_3：贸易网络第三级：跨洋贸易体系（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_trade_network_3 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_trade_network_3 > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_trade_network_3 = 1 }
-        subtract_from_variable = { PAU_ml_raw_industrial_capacity_factory = 0.05 } # 贸易网络：工厂产出+5%
-        subtract_from_variable = { PAU_ml_raw_research_speed_factor = 0.05 } # 贸易网络：科研速度+5%
-    }
-}
-# PAU_ml_add_PAU_coastal_network：岸防网络第一级：岸炮与观察哨（计数+1，避免重复叠加）
-PAU_ml_add_PAU_coastal_network = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_coastal_network < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_coastal_network = 1 }
-        add_to_variable = { PAU_ml_raw_naval_defense_factor = 0.05 } # 岸防网络：海军防御+5%
-        add_to_variable = { PAU_ml_raw_naval_coordination = 0.05 } # 岸防网络：海军协同+5%
-    }
-}
-# PAU_ml_remove_PAU_coastal_network：岸防网络第一级：岸炮与观察哨（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_coastal_network = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_coastal_network > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_coastal_network = 1 }
-        subtract_from_variable = { PAU_ml_raw_naval_defense_factor = 0.05 } # 岸防网络：海军防御+5%
-        subtract_from_variable = { PAU_ml_raw_naval_coordination = 0.05 } # 岸防网络：海军协同+5%
-    }
-}
-# PAU_ml_add_PAU_coastal_network_2：岸防网络第二级：修船坞与补给点（计数+1，避免重复叠加）
-PAU_ml_add_PAU_coastal_network_2 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_coastal_network_2 < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_coastal_network_2 = 1 }
-        add_to_variable = { PAU_ml_raw_production_speed_dockyard_factor = 0.05 } # 岸防网络：船坞建造速度+5%
-        add_to_variable = { PAU_ml_raw_naval_ship_recovery_chance_factor = 0.05 } # 岸防网络：舰船修复概率+5%
-    }
-}
-# PAU_ml_remove_PAU_coastal_network_2：岸防网络第二级：修船坞与补给点（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_coastal_network_2 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_coastal_network_2 > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_coastal_network_2 = 1 }
-        subtract_from_variable = { PAU_ml_raw_production_speed_dockyard_factor = 0.05 } # 岸防网络：船坞建造速度+5%
-        subtract_from_variable = { PAU_ml_raw_naval_ship_recovery_chance_factor = 0.05 } # 岸防网络：舰船修复概率+5%
-    }
-}
-# PAU_ml_add_PAU_coastal_network_3：岸防网络第三级：联合岸防体系（计数+1，避免重复叠加）
-PAU_ml_add_PAU_coastal_network_3 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_coastal_network_3 < 1 } }
-        add_to_variable = { PAU_ml_count_PAU_coastal_network_3 = 1 }
-        add_to_variable = { PAU_ml_raw_naval_defense_factor = 0.05 } # 岸防网络：海军防御+5%
-        add_to_variable = { PAU_ml_raw_naval_coordination = 0.05 } # 岸防网络：海军协同+5%
-        add_to_variable = { PAU_ml_raw_naval_ship_recovery_chance_factor = 0.05 } # 岸防网络：舰船修复概率+5%
-    }
-}
-# PAU_ml_remove_PAU_coastal_network_3：岸防网络第三级：联合岸防体系（计数-1，撤销对应修正）
-PAU_ml_remove_PAU_coastal_network_3 = {
-    if = { limit = { check_variable = { PAU_ml_count_PAU_coastal_network_3 > 0 } }
-        subtract_from_variable = { PAU_ml_count_PAU_coastal_network_3 = 1 }
-        subtract_from_variable = { PAU_ml_raw_naval_defense_factor = 0.05 } # 岸防网络：海军防御+5%
-        subtract_from_variable = { PAU_ml_raw_naval_coordination = 0.05 } # 岸防网络：海军协同+5%
-        subtract_from_variable = { PAU_ml_raw_naval_ship_recovery_chance_factor = 0.05 } # 岸防网络：舰船修复概率+5%
+    else = {
+        custom_effect_tooltip = PAU_reset_mil_reform_effect_tt
+        hidden_effect = {
+            set_temp_variable = { PAU_refund_axia_mil = PAU_cnt_axia_recon }
+            add_to_temp_variable = { PAU_refund_axia_mil = PAU_cnt_axia_supply }
+            add_to_temp_variable = { PAU_refund_axia_mil = PAU_cnt_axia_medics }
+            add_to_temp_variable = { PAU_refund_axia_mil = PAU_cnt_axia_armor }
+            multiply_temp_variable = { PAU_refund_axia_mil = 20 }
+            add_to_variable = { PAU_axia_mil = PAU_refund_axia_mil }
+
+            set_temp_variable = { PAU_refund_xfxy_mil = PAU_cnt_xfxy_command }
+            add_to_temp_variable = { PAU_refund_xfxy_mil = PAU_cnt_xfxy_signal }
+            add_to_temp_variable = { PAU_refund_xfxy_mil = PAU_cnt_xfxy_winter }
+            multiply_temp_variable = { PAU_refund_xfxy_mil = 20 }
+            add_to_variable = { PAU_xfxy_mil = PAU_refund_xfxy_mil }
+
+            set_temp_variable = { PAU_refund_xy_mil = PAU_cnt_xy_navy }
+            add_to_temp_variable = { PAU_refund_xy_mil = PAU_cnt_xy_landing }
+            add_to_temp_variable = { PAU_refund_xy_mil = PAU_cnt_xy_expedition }
+            multiply_temp_variable = { PAU_refund_xy_mil = 20 }
+            add_to_variable = { PAU_xiaoyao_mil = PAU_refund_xy_mil }
+
+            set_variable = { PAU_cnt_axia_recon = 0 }
+            set_variable = { PAU_cnt_axia_supply = 0 }
+            set_variable = { PAU_cnt_axia_medics = 0 }
+            set_variable = { PAU_cnt_axia_armor = 0 }
+            set_variable = { PAU_cnt_xfxy_command = 0 }
+            set_variable = { PAU_cnt_xfxy_signal = 0 }
+            set_variable = { PAU_cnt_xfxy_winter = 0 }
+            set_variable = { PAU_cnt_xy_navy = 0 }
+            set_variable = { PAU_cnt_xy_landing = 0 }
+            set_variable = { PAU_cnt_xy_expedition = 0 }
+
+            set_variable = { PAU_mil_reform_bonus_org = 0 }
+            set_variable = { PAU_mil_reform_bonus_planning = 0 }
+            set_variable = { PAU_mil_reform_bonus_breakthrough = 0 }
+            set_variable = { PAU_mil_reform_bonus_coordination = 0 }
+            set_variable = { PAU_mil_reform_bonus_initiative = 0 }
+            set_variable = { PAU_mil_reform_bonus_recon = 0 }
+            set_variable = { PAU_mil_reform_bonus_morale = 0 }
+            set_variable = { PAU_mil_reform_bonus_speed = 0 }
+            set_variable = { PAU_mil_reform_bonus_naval_coordination = 0 }
+            set_variable = { PAU_mil_reform_bonus_ship_recovery = 0 }
+            set_variable = { PAU_mil_reform_bonus_invasion_prep = 0 }
+            set_variable = { PAU_mil_reform_bonus_naval_penalty = 0 }
+            set_variable = { PAU_mil_reform_bonus_supply = 0 }
+            set_variable = { PAU_mil_reform_bonus_out_of_supply = 0 }
+            set_variable = { PAU_mil_reform_bonus_attrition = 0 }
+            set_variable = { PAU_mil_reform_bonus_training = 0 }
+            set_variable = { PAU_mil_reform_bonus_attack = 0 }
+            set_variable = { PAU_mil_reform_bonus_defence = 0 }
+
+            set_variable = { PAU_mil_reform_casualty_trickleback = 0 }
+            set_variable = { PAU_mil_reform_experience_loss_factor = 0 }
+            set_variable = { PAU_mil_reform_armor_attack = 0 }
+            set_variable = { PAU_mil_reform_armor_defence = 0 }
+            set_variable = { PAU_mil_reform_max_planning = 0 }
+            set_variable = { PAU_mil_reform_army_infantry_attack_factor = 0 }
+            set_variable = { PAU_mil_reform_army_infantry_defence_factor = 0 }
+            set_variable = { PAU_mil_reform_land_reinforce_rate = 0 }
+            set_variable = { PAU_mil_reform_army_supply_node_range = 0 }
+            set_variable = { PAU_mil_reform_naval_invasion_prep_days = 0 }
+            set_variable = { PAU_mil_reform_amphibious_invasion = 0 }
+            set_variable = { PAU_mil_reform_amphibious_invasion_defence = 0 }
+            set_variable = { PAU_mil_reform_naval_invasion_capacity = 0 }
+            set_variable = { PAU_mil_reform_naval_invasion_division_cap = 0 }
+            set_variable = { PAU_mil_reform_no_supply_grace = 0 }
+
+            set_variable = { PAU_mil_reform_progress = 0 }
+            PAU_refresh_mil_reform_tiers = yes
+        }
     }
 }
 
+#PAU每日改革进度结算
+PAU_daily_reform_tick = {
+    if = {
+        limit = { NOT = { has_variable = PAU_desk_plum_frame } }
+        PAU_sync_desk_plum_frame = yes
+    }
+    PAU_daily_baiye_tick = yes
+    PAU_tick_zdw_decay_daily = yes
+    #山地侦察
+    if = {
+        limit = { check_variable = { PAU_timer_axia_recon > 0 } }
+        subtract_from_variable = { PAU_timer_axia_recon = 1 }
+        set_variable = { PAU_frame_axia_recon = 25 }
+        subtract_from_variable = { PAU_frame_axia_recon = PAU_timer_axia_recon }
+        divide_variable = { PAU_frame_axia_recon = 25 }
+        multiply_variable = { PAU_frame_axia_recon = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_recon = 0 } }
+            add_to_variable = { PAU_cnt_axia_recon = 1 }
+            add_to_variable = { var = PAU_mil_reform_bonus_recon value = 0.05 tooltip = recon_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_speed value = 0.025 tooltip = army_speed_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_planning value = 0.05 tooltip = planning_speed_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #弹药领用制度
+    if = {
+        limit = { check_variable = { PAU_timer_axia_supply > 0 } }
+        subtract_from_variable = { PAU_timer_axia_supply = 1 }
+        set_variable = { PAU_frame_axia_supply = 25 }
+        subtract_from_variable = { PAU_frame_axia_supply = PAU_timer_axia_supply }
+        divide_variable = { PAU_frame_axia_supply = 25 }
+        multiply_variable = { PAU_frame_axia_supply = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_supply = 0 } }
+            add_to_variable = { PAU_cnt_axia_supply = 1 }
+            add_to_variable = { var = PAU_mil_reform_bonus_attack value = 0.025 tooltip = army_attack_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_supply value = -0.05 tooltip = supply_consumption_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_out_of_supply value = -0.05 tooltip = out_of_supply_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #前线救护队
+    if = {
+        limit = { check_variable = { PAU_timer_axia_medics > 0 } }
+        subtract_from_variable = { PAU_timer_axia_medics = 1 }
+        set_variable = { PAU_frame_axia_medics = 25 }
+        subtract_from_variable = { PAU_frame_axia_medics = PAU_timer_axia_medics }
+        divide_variable = { PAU_frame_axia_medics = 25 }
+        multiply_variable = { PAU_frame_axia_medics = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_medics = 0 } }
+            add_to_variable = { PAU_cnt_axia_medics = 1 }
+            add_to_variable = { var = PAU_mil_reform_casualty_trickleback value = 0.05 tooltip = casualty_trickleback_tt }
+            add_to_variable = { var = PAU_mil_reform_experience_loss_factor value = -0.05 tooltip = experience_loss_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_defence value = 0.025 tooltip = army_defence_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #装甲维修班
+    if = {
+        limit = { check_variable = { PAU_timer_axia_armor > 0 } }
+        subtract_from_variable = { PAU_timer_axia_armor = 1 }
+        set_variable = { PAU_frame_axia_armor = 25 }
+        subtract_from_variable = { PAU_frame_axia_armor = PAU_timer_axia_armor }
+        divide_variable = { PAU_frame_axia_armor = 25 }
+        multiply_variable = { PAU_frame_axia_armor = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_armor = 0 } }
+            add_to_variable = { PAU_cnt_axia_armor = 1 }
+            add_to_variable = { var = PAU_mil_reform_armor_attack value = 0.05 tooltip = army_armor_attack_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_armor_defence value = 0.05 tooltip = army_armor_defence_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_breakthrough value = 0.025 tooltip = breakthrough_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #统一指挥体系
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_command > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_command = 1 }
+        set_variable = { PAU_frame_xfxy_command = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_command = PAU_timer_xfxy_command }
+        divide_variable = { PAU_frame_xfxy_command = 25 }
+        multiply_variable = { PAU_frame_xfxy_command = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_command = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_command = 1 }
+            add_to_variable = { var = PAU_mil_reform_max_planning value = 0.025 tooltip = max_planning_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_planning value = 0.05 tooltip = planning_speed_tt }
+            add_to_variable = { var = PAU_mil_reform_army_infantry_attack_factor value = 0.025 tooltip = army_infantry_attack_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_army_infantry_defence_factor value = 0.025 tooltip = army_infantry_defence_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #备用通信网络
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_signal > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_signal = 1 }
+        set_variable = { PAU_frame_xfxy_signal = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_signal = PAU_timer_xfxy_signal }
+        divide_variable = { PAU_frame_xfxy_signal = 25 }
+        multiply_variable = { PAU_frame_xfxy_signal = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_signal = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_signal = 1 }
+            add_to_variable = { var = PAU_mil_reform_bonus_coordination value = 0.025 tooltip = coordination_bonus_tt }
+            add_to_variable = { var = PAU_mil_reform_land_reinforce_rate value = 0.025 tooltip = land_reinforce_rate_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_initiative value = 0.025 tooltip = initiative_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #协同防御
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_joint_defense > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_joint_defense = 1 }
+        set_variable = { PAU_frame_xfxy_joint_defense = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_joint_defense = PAU_timer_xfxy_joint_defense }
+        divide_variable = { PAU_frame_xfxy_joint_defense = 25 }
+        multiply_variable = { PAU_frame_xfxy_joint_defense = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_joint_defense = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_winter = 1 }
+            add_to_variable = { var = PAU_mil_reform_bonus_attrition value = -0.05 tooltip = attrition_tt }
+            add_to_variable = { var = PAU_mil_reform_army_supply_node_range value = 0.05 tooltip = supply_node_range_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_morale value = 0.05 tooltip = army_morale_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_army_infantry_defence_factor value = 0.025 tooltip = army_infantry_defence_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #整备舰队
+    if = {
+        limit = { check_variable = { PAU_timer_xy_navy > 0 } }
+        subtract_from_variable = { PAU_timer_xy_navy = 1 }
+        set_variable = { PAU_frame_xy_navy = 25 }
+        subtract_from_variable = { PAU_frame_xy_navy = PAU_timer_xy_navy }
+        divide_variable = { PAU_frame_xy_navy = 25 }
+        multiply_variable = { PAU_frame_xy_navy = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xy_navy = 0 } }
+            add_to_variable = { PAU_cnt_xy_navy = 1 }
+            add_to_variable = { var = PAU_mil_reform_bonus_naval_coordination value = 0.05 tooltip = naval_coordination_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_ship_recovery value = 0.05 tooltip = naval_ship_recovery_chance_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_bonus_attack value = 0.025 tooltip = army_attack_factor_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #登陆场勘察
+    if = {
+        limit = { check_variable = { PAU_timer_xy_landing > 0 } }
+        subtract_from_variable = { PAU_timer_xy_landing = 1 }
+        set_variable = { PAU_frame_xy_landing = 25 }
+        subtract_from_variable = { PAU_frame_xy_landing = PAU_timer_xy_landing }
+        divide_variable = { PAU_frame_xy_landing = 25 }
+        multiply_variable = { PAU_frame_xy_landing = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xy_landing = 0 } }
+            add_to_variable = { PAU_cnt_xy_landing = 1 }
+            add_to_variable = { var = PAU_mil_reform_naval_invasion_prep_days value = -5 tooltip = naval_invasion_prep_days_tt }
+            add_to_variable = { var = PAU_mil_reform_amphibious_invasion value = 0.05 tooltip = amphibious_invasion_tt }
+            add_to_variable = { var = PAU_mil_reform_amphibious_invasion_defence value = 0.05 tooltip = amphibious_invasion_defence_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #远征装载计划
+    if = {
+        limit = { check_variable = { PAU_timer_xy_expedition > 0 } }
+        subtract_from_variable = { PAU_timer_xy_expedition = 1 }
+        set_variable = { PAU_frame_xy_expedition = 25 }
+        subtract_from_variable = { PAU_frame_xy_expedition = PAU_timer_xy_expedition }
+        divide_variable = { PAU_frame_xy_expedition = 25 }
+        multiply_variable = { PAU_frame_xy_expedition = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xy_expedition = 0 } }
+            add_to_variable = { PAU_cnt_xy_expedition = 1 }
+            add_to_variable = { var = PAU_mil_reform_naval_invasion_capacity value = 2 tooltip = naval_invasion_plan_cap_tt }
+            add_to_variable = { var = PAU_mil_reform_naval_invasion_division_cap value = 5 tooltip = naval_invasion_division_cap_tt }
+            add_to_variable = { var = PAU_mil_reform_no_supply_grace value = 24 tooltip = no_supply_grace_tt }
+            add_to_variable = { var = PAU_mil_reform_progress value = 2 tooltip = PAU_mil_reform_progress_tt }
+            hidden_effect = { PAU_refresh_mil_reform_tiers = yes }
+        }
+    }
+    #公开粮食配给
+    if = {
+        limit = { check_variable = { PAU_timer_axia_granary > 0 } }
+        subtract_from_variable = { PAU_timer_axia_granary = 1 }
+        set_variable = { PAU_frame_axia_granary = 25 }
+        subtract_from_variable = { PAU_frame_axia_granary = PAU_timer_axia_granary }
+        divide_variable = { PAU_frame_axia_granary = 25 }
+        multiply_variable = { PAU_frame_axia_granary = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_granary = 0 } }
+            add_to_variable = { PAU_cnt_axia_granary = 1 }
+            add_to_variable = { var = PAU_eco_reform_bonus_consumer value = -0.025 tooltip = consumer_goods_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_supply value = -0.05 tooltip = supply_consumption_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_stability value = 0.015 tooltip = stability_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #统一维修标准
+    if = {
+        limit = { check_variable = { PAU_timer_axia_workshop > 0 } }
+        subtract_from_variable = { PAU_timer_axia_workshop = 1 }
+        set_variable = { PAU_frame_axia_workshop = 25 }
+        subtract_from_variable = { PAU_frame_axia_workshop = PAU_timer_axia_workshop }
+        divide_variable = { PAU_frame_axia_workshop = 25 }
+        multiply_variable = { PAU_frame_axia_workshop = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_workshop = 0 } }
+            add_to_variable = { PAU_cnt_axia_workshop = 1 }
+            add_to_variable = { var = PAU_eco_reform_line_change value = 0.05 tooltip = line_change_production_efficiency_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_conversion_speed value = 0.05 tooltip = equipment_conversion_speed_tt }
+            add_to_variable = { var = PAU_eco_reform_repair value = 0.05 tooltip = industry_repair_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_research value = 0.025 tooltip = research_speed_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #恢复港口贸易
+    if = {
+        limit = { check_variable = { PAU_timer_axia_trade > 0 } }
+        subtract_from_variable = { PAU_timer_axia_trade = 1 }
+        set_variable = { PAU_frame_axia_trade = 25 }
+        subtract_from_variable = { PAU_frame_axia_trade = PAU_timer_axia_trade }
+        divide_variable = { PAU_frame_axia_trade = 25 }
+        multiply_variable = { PAU_frame_axia_trade = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_axia_trade = 0 } }
+            add_to_variable = { PAU_cnt_axia_trade = 1 }
+            add_to_variable = { var = PAU_eco_reform_bonus_dockyard value = 0.05 tooltip = production_speed_dockyard_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_shipyard value = 0.05 tooltip = industrial_capacity_dockyard_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_fuel value = 0.05 tooltip = fuel_gain_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_trade value = 0.05 tooltip = trade_opinion_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #清查公共物资
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_audit > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_audit = 1 }
+        set_variable = { PAU_frame_xfxy_audit = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_audit = PAU_timer_xfxy_audit }
+        divide_variable = { PAU_frame_xfxy_audit = 25 }
+        multiply_variable = { PAU_frame_xfxy_audit = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_audit = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_audit = 1 }
+            add_to_variable = { var = PAU_eco_reform_bonus_political value = 0.05 tooltip = political_power_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_resources value = 0.05 tooltip = local_resources_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_fuel value = 0.05 tooltip = fuel_gain_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #补发工人工资
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_wages > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_wages = 1 }
+        set_variable = { PAU_frame_xfxy_wages = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_wages = PAU_timer_xfxy_wages }
+        divide_variable = { PAU_frame_xfxy_wages = 25 }
+        multiply_variable = { PAU_frame_xfxy_wages = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_wages = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_wages = 1 }
+            add_to_variable = { var = PAU_eco_reform_efficiency_gain value = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_hcp_income value = 0.05 tooltip = hcp_income_factor_monthly_tooltip }
+            add_to_variable = { var = PAU_eco_reform_stability value = 0.015 tooltip = stability_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #建立纸币兑换制度
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_currency > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_currency = 1 }
+        set_variable = { PAU_frame_xfxy_currency = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_currency = PAU_timer_xfxy_currency }
+        divide_variable = { PAU_frame_xfxy_currency = 25 }
+        multiply_variable = { PAU_frame_xfxy_currency = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_currency = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_currency = 1 }
+            add_to_variable = { var = PAU_eco_reform_hcp_income value = 0.05 tooltip = hcp_income_factor_monthly_tooltip }
+            add_to_variable = { var = PAU_eco_reform_bonus_trade value = 0.05 tooltip = trade_opinion_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_consumer value = -0.025 tooltip = consumer_goods_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #规范军需采购
+    if = {
+        limit = { check_variable = { PAU_timer_xfxy_procurement > 0 } }
+        subtract_from_variable = { PAU_timer_xfxy_procurement = 1 }
+        set_variable = { PAU_frame_xfxy_procurement = 25 }
+        subtract_from_variable = { PAU_frame_xfxy_procurement = PAU_timer_xfxy_procurement }
+        divide_variable = { PAU_frame_xfxy_procurement = 25 }
+        multiply_variable = { PAU_frame_xfxy_procurement = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xfxy_procurement = 0 } }
+            add_to_variable = { PAU_cnt_xfxy_procurement = 1 }
+            add_to_variable = { var = PAU_eco_reform_bonus_efficiency value = 0.025 tooltip = production_factory_max_efficiency_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_arms value = 0.05 tooltip = production_speed_arms_factory_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #恢复集市
+    if = {
+        limit = { check_variable = { PAU_timer_xy_market > 0 } }
+        subtract_from_variable = { PAU_timer_xy_market = 1 }
+        set_variable = { PAU_frame_xy_market = 25 }
+        subtract_from_variable = { PAU_frame_xy_market = PAU_timer_xy_market }
+        divide_variable = { PAU_frame_xy_market = 25 }
+        multiply_variable = { PAU_frame_xy_market = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xy_market = 0 } }
+            add_to_variable = { PAU_cnt_xy_market = 1 }
+            add_to_variable = { var = PAU_eco_reform_bonus_construction value = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_buildings value = 0.025 tooltip = production_speed_buildings_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_trade value = 0.05 tooltip = trade_opinion_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #保障春耕生产
+    if = {
+        limit = { check_variable = { PAU_timer_xy_land > 0 } }
+        subtract_from_variable = { PAU_timer_xy_land = 1 }
+        set_variable = { PAU_frame_xy_land = 25 }
+        subtract_from_variable = { PAU_frame_xy_land = PAU_timer_xy_land }
+        divide_variable = { PAU_frame_xy_land = 25 }
+        multiply_variable = { PAU_frame_xy_land = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xy_land = 0 } }
+            add_to_variable = { PAU_cnt_xy_land = 1 }
+            add_to_variable = { var = PAU_eco_reform_bonus_supply value = -0.025 tooltip = supply_consumption_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_conscription value = 0.025 tooltip = conscription_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_morale value = 0.05 tooltip = army_morale_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+    #改进远征军口粮
+    if = {
+        limit = { check_variable = { PAU_timer_xy_food > 0 } }
+        subtract_from_variable = { PAU_timer_xy_food = 1 }
+        set_variable = { PAU_frame_xy_food = 25 }
+        subtract_from_variable = { PAU_frame_xy_food = PAU_timer_xy_food }
+        divide_variable = { PAU_frame_xy_food = 25 }
+        multiply_variable = { PAU_frame_xy_food = 100 }
+        if = {
+            limit = { check_variable = { PAU_timer_xy_food = 0 } }
+            add_to_variable = { PAU_cnt_xy_food = 1 }
+            add_to_variable = { var = PAU_eco_reform_no_supply_grace value = 24 tooltip = no_supply_grace_tt }
+            add_to_variable = { var = PAU_eco_reform_out_of_supply value = -0.05 tooltip = out_of_supply_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_bonus_consumer value = -0.025 tooltip = consumer_goods_factor_tt }
+            add_to_variable = { var = PAU_eco_reform_progress value = 2 tooltip = PAU_eco_reform_progress_tt }
+            hidden_effect = { PAU_refresh_eco_reform_tiers = yes }
+        }
+    }
+}
+#雇佣系统：记录既有敌国
+PAU_record_pre_mercenary_wars = {
+    if = {
+        limit = { NOT = { PAU = { has_country_flag = PAU_guyong_tracking_active } } }
+        PAU = {
+            set_country_flag = PAU_guyong_tracking_active
+            clear_array = PAU_contract_enemies
+        }
+        every_country = {
+            limit = {
+                OR = {
+                    tag = PAU
+                    is_in_faction_with = PAU
+                    is_subject_of = PAU
+                }
+            }
+            clear_array = PAU_pre_contract_enemies
+            every_enemy_country = {
+                add_to_array = { PREV.PAU_pre_contract_enemies = THIS }
+            }
+        }
+    }
+}
+
+#雇佣系统：登记雇佣目标敌国
+PAU_record_mercenary_enemy = {
+    set_country_flag = PAU_will_guyonged_touxiang_flag
+    if = {
+        limit = { NOT = { is_in_array = { array = PAU.PAU_contract_enemies value = THIS } } }
+        add_to_array = { PAU.PAU_contract_enemies = THIS }
+    }
+    set_country_flag = PAU_mercenary_enemy_seed_tmp
+    every_allied_country = { set_country_flag = PAU_mercenary_enemy_seed_tmp }
+    every_subject_country = { set_country_flag = PAU_mercenary_enemy_seed_tmp }
+    if = {
+        limit = { is_subject = yes }
+        overlord = {
+            set_country_flag = PAU_mercenary_enemy_seed_tmp
+            every_allied_country = { set_country_flag = PAU_mercenary_enemy_seed_tmp }
+            every_subject_country = { set_country_flag = PAU_mercenary_enemy_seed_tmp }
+        }
+    }
+    every_country = {
+        limit = {
+            has_country_flag = PAU_mercenary_enemy_seed_tmp
+            NOT = { tag = PAU }
+            NOT = { is_in_faction_with = PAU }
+            NOT = { is_subject_of = PAU }
+            NOT = { has_country_flag = PAU_bop_loan_active }
+            OR = {
+                NOT = { PAU = { has_variable = PAU_loan_provider } }
+                var:PAU.PAU_loan_provider = {
+                    OR = {
+                        exists = no
+                        is_subject = yes
+                        has_war_with = PAU
+                    }
+                }
+                AND = {
+                    NOT = { tag = var:PAU.PAU_loan_provider }
+                    NOT = { is_in_faction_with = var:PAU.PAU_loan_provider }
+                    NOT = { is_subject_of = var:PAU.PAU_loan_provider }
+                    has_war_with = var:PAU.PAU_loan_provider
+                }
+            }
+        }
+        set_country_flag = PAU_will_guyonged_touxiang_flag
+        if = {
+            limit = { NOT = { is_in_array = { array = PAU.PAU_contract_enemies value = THIS } } }
+            add_to_array = { PAU.PAU_contract_enemies = THIS }
+        }
+        clr_country_flag = PAU_mercenary_enemy_seed_tmp
+    }
+    every_country = {
+        limit = { has_country_flag = PAU_mercenary_enemy_seed_tmp }
+        clr_country_flag = PAU_mercenary_enemy_seed_tmp
+    }
+}
+#雇佣系统：补录中途参战敌国
+PAU_sync_contract_enemies = {
+    if = {
+        limit = {
+            PAU = {
+                has_country_flag = PAU_guyong_tracking_active
+                has_active_mission = PAU_guyong_attack
+            }
+        }
+        PAU = {
+            every_enemy_country = {
+                limit = {
+                    NOT = { has_country_flag = PAU_bop_loan_active }
+                    NOT = { is_in_array = { array = PAU.PAU_pre_contract_enemies value = THIS } }
+                    NOT = { is_in_array = { array = PAU.PAU_contract_enemies value = THIS } }
+                    NOT = { has_country_flag = PAU_will_guyonged_touxiang_flag }
+                    OR = {
+                        AND = {
+                            PAU = { has_variable = PAU_loan_provider }
+                            var:PAU.PAU_loan_provider = {
+                                exists = yes
+                                is_subject = no
+                                NOT = { has_war_with = PAU }
+                            }
+                            NOT = { tag = var:PAU.PAU_loan_provider }
+                            NOT = { is_in_faction_with = var:PAU.PAU_loan_provider }
+                            NOT = { is_subject_of = var:PAU.PAU_loan_provider }
+                            has_war_with = var:PAU.PAU_loan_provider
+                        }
+                        any_allied_country = {
+                            OR = {
+                                has_country_flag = PAU_will_guyonged_touxiang_flag
+                                is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                            }
+                        }
+                        any_subject_country = {
+                            OR = {
+                                has_country_flag = PAU_will_guyonged_touxiang_flag
+                                is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                            }
+                        }
+                        AND = {
+                            is_subject = yes
+                            overlord = {
+                                OR = {
+                                    has_country_flag = PAU_will_guyonged_touxiang_flag
+                                    is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                }
+                            }
+                        }
+                    }
+                }
+                PAU_record_mercenary_enemy = yes
+            }
+        }
+    }
+}
+
+#雇佣系统：撤军白和雇佣敌国
+PAU_mercenary_retreat_peace = {
+    PAU_sync_contract_enemies = yes
+    every_country = {
+        limit = {
+            OR = {
+                has_country_flag = PAU_will_guyonged_touxiang_flag
+                is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+            }
+        }
+        set_country_flag = PAU_contract_enemy_side_tmp
+        every_allied_country = { set_country_flag = PAU_contract_enemy_side_tmp }
+        every_subject_country = { set_country_flag = PAU_contract_enemy_side_tmp }
+        if = {
+            limit = { is_subject = yes }
+            overlord = {
+                set_country_flag = PAU_contract_enemy_side_tmp
+                every_allied_country = { set_country_flag = PAU_contract_enemy_side_tmp }
+                every_subject_country = { set_country_flag = PAU_contract_enemy_side_tmp }
+            }
+        }
+    }
+    every_country = {
+        limit = {
+            NOT = { tag = PAU }
+            NOT = { is_in_faction_with = PAU }
+            NOT = { is_subject_of = PAU }
+            NOT = { has_country_flag = PAU_bop_loan_active }
+            OR = {
+                NOT = { PAU = { has_variable = PAU_loan_provider } }
+                NOT = { tag = var:PAU.PAU_loan_provider }
+            }
+            OR = {
+                has_country_flag = PAU_will_guyonged_touxiang_flag
+                is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                AND = {
+                    OR = {
+                        NOT = { PAU = { has_variable = PAU_loan_provider } }
+                        var:PAU.PAU_loan_provider = {
+                            OR = {
+                                exists = no
+                                is_subject = yes
+                                has_war_with = PAU
+                            }
+                        }
+                        AND = {
+                            NOT = { is_in_faction_with = var:PAU.PAU_loan_provider }
+                            NOT = { is_subject_of = var:PAU.PAU_loan_provider }
+                        }
+                    }
+                    has_country_flag = PAU_contract_enemy_side_tmp
+                    has_war_with = PAU
+                }
+            }
+        }
+        set_country_flag = PAU_retreat_target_enemy_tmp
+    }
+    every_country = {
+        limit = { has_country_flag = PAU_contract_enemy_side_tmp }
+        clr_country_flag = PAU_contract_enemy_side_tmp
+    }
+    #处理PAU本体白和
+    PAU = {
+        every_country = {
+            limit = {
+                is_in_array = { array = PREV.PAU_pre_contract_enemies value = THIS }
+            }
+            set_country_flag = PAU_ally_keep_war_tmp
+            every_allied_country = { set_country_flag = PAU_ally_keep_war_tmp }
+            every_subject_country = { set_country_flag = PAU_ally_keep_war_tmp }
+            if = {
+                limit = { is_subject = yes }
+                overlord = {
+                    set_country_flag = PAU_ally_keep_war_tmp
+                    every_allied_country = { set_country_flag = PAU_ally_keep_war_tmp }
+                    every_subject_country = { set_country_flag = PAU_ally_keep_war_tmp }
+                }
+            }
+        }
+        every_country = {
+            limit = {
+                has_country_flag = PAU_retreat_target_enemy_tmp
+                is_subject = no
+                has_war_with = PREV
+                NOT = { has_country_flag = PAU_ally_keep_war_tmp }
+            }
+            white_peace = { tag = PREV }
+        }
+        every_country = {
+            limit = {
+                has_country_flag = PAU_retreat_target_enemy_tmp
+                has_war_with = PREV
+                NOT = { has_country_flag = PAU_ally_keep_war_tmp }
+            }
+            white_peace = { tag = PREV }
+        }
+        every_country = {
+            limit = { has_country_flag = PAU_ally_keep_war_tmp }
+            clr_country_flag = PAU_ally_keep_war_tmp
+        }
+    }
+    #处理盟友与附庸白和
+    every_country = {
+        limit = {
+            NOT = { tag = PAU }
+            OR = {
+                is_in_faction_with = PAU
+                is_subject_of = PAU
+            }
+        }
+        every_country = {
+            limit = {
+                is_in_array = { array = PREV.PAU_pre_contract_enemies value = THIS }
+            }
+            set_country_flag = PAU_ally_keep_war_tmp
+            every_allied_country = { set_country_flag = PAU_ally_keep_war_tmp }
+            every_subject_country = { set_country_flag = PAU_ally_keep_war_tmp }
+            if = {
+                limit = { is_subject = yes }
+                overlord = {
+                    set_country_flag = PAU_ally_keep_war_tmp
+                    every_allied_country = { set_country_flag = PAU_ally_keep_war_tmp }
+                    every_subject_country = { set_country_flag = PAU_ally_keep_war_tmp }
+                }
+            }
+        }
+        every_country = {
+            limit = {
+                has_country_flag = PAU_retreat_target_enemy_tmp
+                is_subject = no
+                has_war_with = PREV
+                NOT = { has_country_flag = PAU_ally_keep_war_tmp }
+            }
+            white_peace = { tag = PREV }
+        }
+        every_country = {
+            limit = {
+                has_country_flag = PAU_retreat_target_enemy_tmp
+                has_war_with = PREV
+                NOT = { has_country_flag = PAU_ally_keep_war_tmp }
+            }
+            white_peace = { tag = PREV }
+        }
+        every_country = {
+            limit = { has_country_flag = PAU_ally_keep_war_tmp }
+            clr_country_flag = PAU_ally_keep_war_tmp
+        }
+    }
+    every_possible_country = {
+        limit = {
+            OR = {
+                has_country_flag = PAU_retreat_target_enemy_tmp
+                has_country_flag = PAU_will_guyonged_touxiang_flag
+            }
+        }
+        clr_country_flag = PAU_retreat_target_enemy_tmp
+        clr_country_flag = PAU_will_guyonged_touxiang_flag
+    }
+}
+
+
+#雇佣系统：取消双方军事通行权
+PAU_revoke_mercenary_military_access = {
+    if = {
+        limit = {
+            PAU = { has_variable = PAU_loan_provider }
+            var:PAU.PAU_loan_provider = { exists = yes }
+        }
+        var:PAU.PAU_loan_provider = {
+            set_country_flag = PAU_revoke_access_target_tmp
+        }
+    }
+    every_country = {
+        limit = {
+            OR = {
+                is_in_array = { array = PAU.PAU_mercenary_access_partners value = THIS }
+                has_country_flag = PAU_bop_loan_active
+                has_country_flag = yaobuyaoguyong
+            }
+        }
+        set_country_flag = PAU_revoke_access_target_tmp
+    }
+    every_country = {
+        limit = {
+            has_country_flag = PAU_revoke_access_target_tmp
+            NOT = { tag = PAU }
+            NOT = { is_in_faction_with = PAU }
+            NOT = { is_subject_of = PAU }
+        }
+        if = {
+            limit = { has_military_access_to = PAU }
+            PAU = {
+                diplomatic_relation = {
+                    country = PREV
+                    relation = military_access
+                    active = no
+                }
+            }
+        }
+        if = {
+            limit = { PAU = { has_military_access_to = PREV } }
+            diplomatic_relation = {
+                country = PAU
+                relation = military_access
+                active = no
+            }
+        }
+        clr_country_flag = PAU_revoke_access_target_tmp
+    }
+    every_possible_country = {
+        limit = { has_country_flag = PAU_revoke_access_target_tmp }
+        clr_country_flag = PAU_revoke_access_target_tmp
+    }
+}
+
+#雇佣系统：清理合同追踪数据
+PAU_clear_mercenary_tracking = {
+    PAU = {
+        clr_country_flag = PAU_guyong_tracking_active
+        clear_array = PAU_contract_enemies
+        clear_array = PAU_mercenary_access_partners
+    }
+    every_possible_country = {
+        limit = {
+            OR = {
+                has_country_flag = PAU_will_guyonged_touxiang_flag
+                has_country_flag = PAU_guzhu_cap
+                check_variable = { PAU_pre_contract_enemies^num > 0 }
+            }
+        }
+        clr_country_flag = PAU_will_guyonged_touxiang_flag
+        clr_country_flag = PAU_guzhu_cap
+        clear_array = PAU_pre_contract_enemies
+    }
+}
+PAU_reduce_mil_focus_cost_step = {
+    if = {
+        limit = { check_variable = { PAU_mil_focus_reduced_days < 28 } }
+        add_to_variable = { var = PAU_mil_focus_reduced_days value = 1 }
+        reduce_focus_completion_cost = {
+            focus = PAM_xbhm
+            focus = PAM_nzdt
+            focus = PAM_jzbx
+            focus = PAM_jzbx2
+            focus = PAM_nlwq
+            focus = PAM_nlwq2
+            focus = PAM_ax_bz
+            focus = PAM_ax_nyjs
+            focus = PAM_ax_nyfy
+            focus = PAM_ax_jhdd
+            focus = PAM_ax_zsjs
+            focus = PAM_ax_sjjs
+            focus = PAM_xfxy_jsgz
+            focus = PAM_xfxy_nyjs
+            focus = PAM_xfxy_nytjjs
+            focus = PAM_xfxy_ycdd
+            focus = PAM_xfxy_zsjs
+            focus = PAM_xfxy_sjjs
+            focus = PAM_xy_fy
+            focus = PAM_xy_nyjs
+            focus = PAM_xy_tltx
+            focus = PAM_xy_ydjs
+            focus = PAM_xy_zsjs
+            focus = PAM_xy_sjjs
+            cost = 1
+        }
+    }
+}
+#白夜巡游与白夜券联动
+PAU_check_baiye_byq_credit_bonus = {
+    #巡游里程碑经济奖励
+    if = {
+        limit = {
+            check_variable = { PAU_baiye_patrol_count > 11 }
+            NOT = { has_country_flag = PAU_baiye_credit_tier_1 }
+        }
+        set_country_flag = PAU_baiye_credit_tier_1
+        custom_effect_tooltip = PAU_mainline_append_tt
+        add_to_variable = {
+            var = PAU_ml_raw_global_building_slots_factor
+            value = -0.02
+            tooltip = global_building_slots_factor_tt
+        }
+    }
+    if = {
+        limit = {
+            check_variable = { PAU_baiye_patrol_count > 23 }
+            NOT = { has_country_flag = PAU_baiye_credit_tier_2 }
+        }
+        set_country_flag = PAU_baiye_credit_tier_2
+        custom_effect_tooltip = PAU_mainline_append_tt
+        add_to_variable = {
+            var = PAU_ml_raw_global_building_slots_factor
+            value = 0.03
+            tooltip = global_building_slots_factor_tt
+        }
+    }
+    if = {
+        limit = {
+            check_variable = { PAU_baiye_patrol_count > 35 }
+            NOT = { has_country_flag = PAU_baiye_credit_tier_3 }
+        }
+        set_country_flag = PAU_baiye_credit_tier_3
+        custom_effect_tooltip = PAU_mainline_append_tt
+        add_to_variable = {
+            var = PAU_ml_raw_global_building_slots_factor
+            value = 0.05
+            tooltip = global_building_slots_factor_tt
+        }
+    }
+
+    #巡游抵扣白夜券任务时间
+    if = {
+        limit = {
+            has_active_mission = PAU_byq_hb
+            check_variable = { PAU_baiye_patrol_count > 11 }
+            NOT = { has_country_flag = PAU_byq_baiye_timeout_1 }
+        }
+        set_country_flag = PAU_byq_baiye_timeout_1
+        add_days_mission_timeout = {
+            mission = PAU_byq_hb
+            days = -30
+        }
+    }
+    if = {
+        limit = {
+            has_active_mission = PAU_byq_hb
+            check_variable = { PAU_baiye_patrol_count > 23 }
+            NOT = { has_country_flag = PAU_byq_baiye_timeout_2 }
+        }
+        set_country_flag = PAU_byq_baiye_timeout_2
+        add_days_mission_timeout = {
+            mission = PAU_byq_hb
+            days = -45
+        }
+    }
+    if = {
+        limit = {
+            has_active_mission = PAU_byq_hb
+            check_variable = { PAU_baiye_patrol_count > 35 }
+            NOT = { has_country_flag = PAU_byq_baiye_timeout_3 }
+        }
+        set_country_flag = PAU_byq_baiye_timeout_3
+        add_days_mission_timeout = {
+            mission = PAU_byq_hb
+            days = -60
+        }
+    }
+}
+
+#投喂计数器溢出检查
+PAU_check_baiye_snack_overflow = {
+    if = {
+        limit = {
+            has_character = PAU_baiye
+            PAU_baiye = { NOT = { has_trait = PAU_baiye_chubby } }
+            NOT = { has_country_flag = PAU_baiye_morning_run_active }
+            check_variable = { PAU_baiye_snack_count > 7 }
+        }
+        set_variable = { PAU_baiye_snack_count = 0 }
+        country_event = {
+            id = PAU.7014
+            days = 1
+        }
+    }
+}
+PAU_reduce_eco_focus_cost_step = {
+    if = {
+        limit = { check_variable = { PAU_eco_focus_reduced_days < 28 } }
+        add_to_variable = { var = PAU_eco_focus_reduced_days value = 1 }
+        reduce_focus_completion_cost = {
+            focus = PAM_bxsb
+            focus = PAM_jxbs
+            focus = PAM_jjcl
+            focus = PAM_jjcl2
+            focus = PAM_nljj
+            focus = PAM_nljj2
+            focus = PAM_ax_jt
+            focus = PAM_ax_nyjj
+            focus = PAM_ax_nyxx
+            focus = PAM_ax_hyjj
+            focus = PAM_ax_zsjj
+            focus = PAM_ax_sjjj
+            focus = PAM_xfxy_jjhf
+            focus = PAM_xfxy_nyjj
+            focus = PAM_xfxy_nykf
+            focus = PAM_xfxy_hybd
+            focus = PAM_xfxy_zsjj
+            focus = PAM_xfxy_sjmy
+            focus = PAM_xy_sc
+            focus = PAM_xy_nyjj
+            focus = PAM_xy_zjdq
+            focus = PAM_xy_ydjj
+            focus = PAM_xy_mdtz
+            focus = PAM_xy_sjjj
+            cost = 1
+        }
+    }
+}
+#雇佣系统：同步新增非合同敌国
+PAU_sync_active_ally_pre_contract_wars = {
+    if = {
+        limit = { PAU = { has_country_flag = PAU_guyong_tracking_active } }
+        PAU_sync_contract_enemies = yes
+        PAU = {
+            every_enemy_country = {
+                limit = {
+                    NOT = { has_country_flag = PAU_bop_loan_active }
+                    NOT = { has_country_flag = PAU_will_guyonged_touxiang_flag }
+                    NOT = { is_in_array = { array = PAU.PAU_contract_enemies value = THIS } }
+                    NOT = { is_in_array = { array = PAU.PAU_pre_contract_enemies value = THIS } }
+                    NOT = {
+                        any_allied_country = {
+                            OR = {
+                                has_country_flag = PAU_will_guyonged_touxiang_flag
+                                is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                            }
+                        }
+                    }
+                    NOT = {
+                        any_subject_country = {
+                            OR = {
+                                has_country_flag = PAU_will_guyonged_touxiang_flag
+                                is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                            }
+                        }
+                    }
+                    NOT = {
+                        AND = {
+                            is_subject = yes
+                            overlord = {
+                                OR = {
+                                    has_country_flag = PAU_will_guyonged_touxiang_flag
+                                    is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                }
+                            }
+                        }
+                    }
+                    NOT = {
+                        AND = {
+                            PAU = { has_variable = PAU_loan_provider }
+                            has_war_with = var:PAU.PAU_loan_provider
+                        }
+                    }
+                }
+                add_to_array = { PAU.PAU_pre_contract_enemies = THIS }
+            }
+            every_allied_country = {
+                limit = { exists = yes }
+                every_enemy_country = {
+                    limit = {
+                        NOT = { has_country_flag = PAU_bop_loan_active }
+                        NOT = { has_country_flag = PAU_will_guyonged_touxiang_flag }
+                        NOT = { is_in_array = { array = PAU.PAU_contract_enemies value = THIS } }
+                        NOT = { is_in_array = { array = PREV.PAU_pre_contract_enemies value = THIS } }
+                        NOT = {
+                            any_allied_country = {
+                                OR = {
+                                    has_country_flag = PAU_will_guyonged_touxiang_flag
+                                    is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                }
+                            }
+                        }
+                        NOT = {
+                            any_subject_country = {
+                                OR = {
+                                    has_country_flag = PAU_will_guyonged_touxiang_flag
+                                    is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                }
+                            }
+                        }
+                        NOT = {
+                            AND = {
+                                is_subject = yes
+                                overlord = {
+                                    OR = {
+                                        has_country_flag = PAU_will_guyonged_touxiang_flag
+                                        is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                    }
+                                }
+                            }
+                        }
+                        NOT = {
+                            AND = {
+                                PAU = { has_variable = PAU_loan_provider }
+                                has_war_with = var:PAU.PAU_loan_provider
+                            }
+                        }
+                    }
+                    add_to_array = { PREV.PAU_pre_contract_enemies = THIS }
+                }
+            }
+            every_subject_country = {
+                limit = { exists = yes }
+                every_enemy_country = {
+                    limit = {
+                        NOT = { has_country_flag = PAU_bop_loan_active }
+                        NOT = { has_country_flag = PAU_will_guyonged_touxiang_flag }
+                        NOT = { is_in_array = { array = PAU.PAU_contract_enemies value = THIS } }
+                        NOT = { is_in_array = { array = PREV.PAU_pre_contract_enemies value = THIS } }
+                        NOT = {
+                            any_allied_country = {
+                                OR = {
+                                    has_country_flag = PAU_will_guyonged_touxiang_flag
+                                    is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                }
+                            }
+                        }
+                        NOT = {
+                            any_subject_country = {
+                                OR = {
+                                    has_country_flag = PAU_will_guyonged_touxiang_flag
+                                    is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                }
+                            }
+                        }
+                        NOT = {
+                            AND = {
+                                is_subject = yes
+                                overlord = {
+                                    OR = {
+                                        has_country_flag = PAU_will_guyonged_touxiang_flag
+                                        is_in_array = { array = PAU.PAU_contract_enemies value = THIS }
+                                    }
+                                }
+                            }
+                        }
+                        NOT = {
+                            AND = {
+                                PAU = { has_variable = PAU_loan_provider }
+                                has_war_with = var:PAU.PAU_loan_provider
+                            }
+                        }
+                    }
+                    add_to_array = { PREV.PAU_pre_contract_enemies = THIS }
+                }
+            }
+        }
+    }
+}
+
+#隐藏已击败国家的特攻修正
+PAU_refresh_targeted_spirit_visibility = {
+    hidden_effect = {
+        if = {
+            limit = {
+                OR = {
+                    has_idea = PAU_divided_legion
+                    has_idea = PAU_divided_legion1
+                    has_idea = PAU_divided_legion2
+                    has_idea = PAU_divided_legion_no_lhs
+                    has_idea = PAU_divided_legion1_no_lhs
+                    has_idea = PAU_divided_legion2_no_lhs
+                }
+            }
+            if = {
+                limit = {
+                    NOT = { has_war_with = LHS }
+                    LHS = {
+                        OR = {
+                            exists = no
+                            is_subject_of = PAU
+                            is_in_faction_with = PAU
+                        }
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_divided_legion }
+                    swap_ideas = {
+                        remove_idea = PAU_divided_legion
+                        add_idea = PAU_divided_legion_no_lhs
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_divided_legion1 }
+                    swap_ideas = {
+                        remove_idea = PAU_divided_legion1
+                        add_idea = PAU_divided_legion1_no_lhs
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_divided_legion2 }
+                    swap_ideas = {
+                        remove_idea = PAU_divided_legion2
+                        add_idea = PAU_divided_legion2_no_lhs
+                    }
+                }
+            }
+            else = {
+                if = {
+                    limit = { has_idea = PAU_divided_legion_no_lhs }
+                    swap_ideas = {
+                        remove_idea = PAU_divided_legion_no_lhs
+                        add_idea = PAU_divided_legion
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_divided_legion1_no_lhs }
+                    swap_ideas = {
+                        remove_idea = PAU_divided_legion1_no_lhs
+                        add_idea = PAU_divided_legion1
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_divided_legion2_no_lhs }
+                    swap_ideas = {
+                        remove_idea = PAU_divided_legion2_no_lhs
+                        add_idea = PAU_divided_legion2
+                    }
+                }
+            }
+        }
+
+        if = {
+            limit = {
+                OR = {
+                    has_idea = PAU_zgjd_idea
+                    has_idea = PAU_zgjd_idea1
+                    has_idea = PAU_zgjd_idea2
+                    has_idea = PAU_zgjd_idea_no_jap
+                    has_idea = PAU_zgjd_idea1_no_jap
+                    has_idea = PAU_zgjd_idea2_no_jap
+                }
+            }
+            if = {
+                limit = {
+                    NOT = { has_war_with = JAP }
+                    JAP = {
+                        OR = {
+                            exists = no
+                            is_subject_of = PAU
+                            is_in_faction_with = PAU
+                        }
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_zgjd_idea }
+                    swap_ideas = {
+                        remove_idea = PAU_zgjd_idea
+                        add_idea = PAU_zgjd_idea_no_jap
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_zgjd_idea1 }
+                    swap_ideas = {
+                        remove_idea = PAU_zgjd_idea1
+                        add_idea = PAU_zgjd_idea1_no_jap
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_zgjd_idea2 }
+                    swap_ideas = {
+                        remove_idea = PAU_zgjd_idea2
+                        add_idea = PAU_zgjd_idea2_no_jap
+                    }
+                }
+            }
+            else = {
+                if = {
+                    limit = { has_idea = PAU_zgjd_idea_no_jap }
+                    swap_ideas = {
+                        remove_idea = PAU_zgjd_idea_no_jap
+                        add_idea = PAU_zgjd_idea
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_zgjd_idea1_no_jap }
+                    swap_ideas = {
+                        remove_idea = PAU_zgjd_idea1_no_jap
+                        add_idea = PAU_zgjd_idea1
+                    }
+                }
+                if = {
+                    limit = { has_idea = PAU_zgjd_idea2_no_jap }
+                    swap_ideas = {
+                        remove_idea = PAU_zgjd_idea2_no_jap
+                        add_idea = PAU_zgjd_idea2
+                    }
+                }
+            }
+        }
+    }
+}
+
+#白夜决议栏GUI变量同步
+PAU_sync_baiye_gui_vars = {
+    if = {
+        limit = { NOT = { has_variable = PAU_baiye_patrol_count } }
+        set_variable = { PAU_baiye_patrol_count = 0 }
+    }
+    if = {
+        limit = { NOT = { has_variable = PAU_baiye_story_stage } }
+        set_variable = { PAU_baiye_story_stage = 0 }
+    }
+    set_variable = { PAU_baiye_story_pct = PAU_baiye_story_stage }
+    multiply_variable = { PAU_baiye_story_pct = 20 }
+
+    if = {
+        limit = {
+            has_country_flag = PAU_baiye_morning_run_done
+            has_character = PAU_baiye
+            PAU_baiye = { NOT = { has_trait = PAU_baiye_fit } }
+        }
+        clr_country_flag = PAU_baiye_morning_run_done
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = PAU_baiye_morning_run_done }
+            has_character = PAU_baiye
+            PAU_baiye = { has_trait = PAU_baiye_fit }
+        }
+        set_country_flag = PAU_baiye_morning_run_done
+        clr_country_flag = PAU_baiye_morning_run_active
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = PAU_baiye_shrine_done }
+            OR = {
+                has_idea = PAU_baiye_shrine_fish_treat_idea
+                has_idea = PAU_baiye_shrine_order_idea
+            }
+        }
+        set_country_flag = PAU_baiye_shrine_done
+    }
+    if = {
+        limit = {
+            NOT = { has_country_flag = PAU_baiye_sakura_done }
+            has_idea = PAU_baiye_sakura_homecoming_idea
+        }
+        set_country_flag = PAU_baiye_sakura_done
+        clr_country_flag = PAU_baiye_sakura_active
+    }
+
+    set_variable = { PAU_baiye_plum_frame = 1 }
+    if = {
+        limit = { check_variable = { PAU_baiye_story_stage > 3 } }
+        set_variable = { PAU_baiye_plum_frame = 5 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_baiye_story_stage > 2 } }
+        set_variable = { PAU_baiye_plum_frame = 4 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_baiye_story_stage > 1 } }
+        set_variable = { PAU_baiye_plum_frame = 3 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_baiye_story_stage > 0 } }
+        set_variable = { PAU_baiye_plum_frame = 2 }
+    }
+}
+
+PAU_daily_baiye_tick = {
+    if = {
+        limit = {
+            has_country_flag = PAU_baiye_morning_run_active
+            has_variable = PAU_baiye_morning_run_timer
+        }
+        if = {
+            limit = { check_variable = { PAU_baiye_morning_run_timer > 0 } }
+            subtract_from_variable = { PAU_baiye_morning_run_timer = 1 }
+        }
+        if = {
+            limit = { check_variable = { PAU_baiye_morning_run_timer < 1 } }
+            clear_variable = PAU_baiye_morning_run_timer
+            clr_country_flag = PAU_baiye_morning_run_active
+            set_country_flag = PAU_baiye_morning_run_done
+            if = {
+                limit = {
+                    has_character = PAU_baiye
+                    PAU_baiye = { has_trait = PAU_baiye_chubby }
+                }
+                PAU_baiye = {
+                    remove_unit_leader_trait = PAU_baiye_chubby
+                    add_unit_leader_trait = PAU_baiye_fit
+                    set_portraits = {
+                        army = {
+                            large = "gfx/leaders/PAU/baiye3.png"
+                            small = "gfx/leaders/PAU/small/baiye3_small.png"
+                        }
+                        civilian = {
+                            large = "gfx/leaders/PAU/baiye3.png"
+                            small = "gfx/leaders/PAU/small/baiye3_small.png"
+                        }
+                    }
+                    add_attack = 1
+                    add_defense = 1
+                    add_planning = 1
+                    add_logistics = 1
+                }
+            }
+            country_event = { id = PAU.7013 }
+        }
+    }
+
+    if = {
+        limit = { check_variable = { PAU_baiye_mist_active > 0 } }
+        subtract_from_variable = { PAU_baiye_mist_active = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_baiye_mist_cooldown > 0 } }
+        subtract_from_variable = { PAU_baiye_mist_cooldown = 1 }
+    }
+
+    if = {
+        limit = { check_variable = { PAU_baiye_lookout_active > 0 } }
+        subtract_from_variable = { PAU_baiye_lookout_active = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_baiye_lookout_cooldown > 0 } }
+        subtract_from_variable = { PAU_baiye_lookout_cooldown = 1 }
+    }
+
+    if = {
+        limit = {
+            has_country_flag = PAU_baiye_sakura_active
+            has_variable = PAU_baiye_sakura_timer
+        }
+        if = {
+            limit = { check_variable = { PAU_baiye_sakura_timer > 0 } }
+            subtract_from_variable = { PAU_baiye_sakura_timer = 1 }
+        }
+        if = {
+            limit = { check_variable = { PAU_baiye_sakura_timer < 1 } }
+            clear_variable = PAU_baiye_sakura_timer
+            clr_country_flag = PAU_baiye_sakura_active
+            set_country_flag = PAU_baiye_sakura_done
+            country_event = { id = PAU.7012 }
+        }
+    }
+
+    if = {
+        limit = { check_variable = { PAU_baiye_flare_active > 0 } }
+        subtract_from_variable = { PAU_baiye_flare_active = 1 }
+    }
+    else_if = {
+        limit = { check_variable = { PAU_baiye_flare_cooldown > 0 } }
+        subtract_from_variable = { PAU_baiye_flare_cooldown = 1 }
+    }
+
+    if = {
+        limit = { has_variable = PAU_baiye_pet_bubble_timer }
+        if = {
+            limit = { check_variable = { PAU_baiye_pet_bubble_timer > 0 } }
+            subtract_from_variable = { PAU_baiye_pet_bubble_timer = 1 }
+        }
+        if = {
+            limit = { check_variable = { PAU_baiye_pet_bubble_timer < 1 } }
+            clear_variable = PAU_baiye_pet_bubble_timer
+            clear_variable = PAU_baiye_pet_egg_mode
+        }
+    }
+
+    if = {
+        limit = { is_ai = no }
+        PAU_sync_baiye_gui_vars = yes
+    }
+}
+
+PAU_try_fire_grail_war_news = {
+    if = {
+        limit = {
+            NOT = { has_global_flag = PAU_grail_war_news_fired }
+            PAU = {
+                exists = yes
+                is_subject = no
+                has_war_with = ENG
+            }
+        }
+        set_global_flag = PAU_grail_war_news_fired
+        hidden_effect = {
+            PAU = {
+                news_event = { id = PAU_news.4 hours = 6 }
+            }
+        }
+    }
+}
+
+#刷新国策树背景进度
+PAU_refresh_focus_storybook = {
+	if = {
+		limit = {
+			original_tag = PAU
+			is_ai = no
+		}
+		if = { limit = { NOT = { has_variable = PAU_book_view_mode } } set_variable = { PAU_book_view_mode = 0 } }
+		set_variable = { PAU_story_done_count = 0 }
+		set_variable = { PAU_sb_tmp = 0 }
+		if = { limit = { has_completed_focus = PAU_tx } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAU_qxjd } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAU_sdft } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAU_sdjt } add_to_variable = { PAU_sb_tmp = 1 } }
+		add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+		if = { limit = { check_variable = { PAU_sb_tmp = 4 compare = greater_than_or_equals } } set_variable = { PAU_story_ch1_stage = 4 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 3 compare = greater_than_or_equals } } set_variable = { PAU_story_ch1_stage = 3 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 2 compare = greater_than_or_equals } } set_variable = { PAU_story_ch1_stage = 2 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_ch1_stage = 1 } }
+		else = { set_variable = { PAU_story_ch1_stage = 0 } }
+		if = {
+			limit = { has_country_flag = has_PAU_xiaoyao2 }
+			set_variable = { PAU_sb_tmp = 0 }
+			if = { limit = { has_completed_focus = PAU_ddjr } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zbgk } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_jmyx } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zjwyj } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zmxx } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_jjka } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_wcka } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_dsyq } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_bzwtp } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_msbf } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_gydj } add_to_variable = { PAU_sb_tmp = 1 } }
+			add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+			if = { limit = { check_variable = { PAU_sb_tmp = 11 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2a_stage = 4 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 7 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2a_stage = 3 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 4 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2a_stage = 2 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2a_stage = 1 } }
+			else = { set_variable = { PAU_story_ch2a_stage = 0 } }
+			set_variable = { PAU_sb_tmp = 0 }
+			if = { limit = { has_completed_focus = PAU_zhyk } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_wrcr } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_tyzz } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_mzyy } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_gxzp } add_to_variable = { PAU_sb_tmp = 1 } }
+			add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+			if = { limit = { check_variable = { PAU_sb_tmp = 5 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2b_stage = 4 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 3 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2b_stage = 3 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 2 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2b_stage = 2 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_ch2b_stage = 1 } }
+			else = { set_variable = { PAU_story_ch2b_stage = 0 } }
+		}
+		else = {
+			set_variable = { PAU_story_ch2a_stage = 0 }
+			set_variable = { PAU_story_ch2b_stage = 0 }
+		}
+		if = {
+			limit = { has_country_flag = has_PAU_xiaoyao4 }
+			set_variable = { PAU_sb_tmp = 0 }
+			if = { limit = { has_completed_focus = PAU_mfsn } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_sbtxd } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zxd } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_sztytz } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_xkst } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zjpb } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_bndlsg } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zdgj } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zszz } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_sbzq } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_byq } add_to_variable = { PAU_sb_tmp = 1 } }
+			add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+			if = { limit = { check_variable = { PAU_sb_tmp = 11 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3a_stage = 4 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 7 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3a_stage = 3 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 4 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3a_stage = 2 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3a_stage = 1 } }
+			else = { set_variable = { PAU_story_ch3a_stage = 0 } }
+		}
+		else = {
+			set_variable = { PAU_story_ch3a_stage = 0 }
+		}
+		if = {
+			limit = { has_country_flag = has_PAU_xiaoyao6 }
+			set_variable = { PAU_sb_tmp = 0 }
+			if = { limit = { has_completed_focus = PAU_yjl } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_bycx } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_mgsh } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zgjd } add_to_variable = { PAU_sb_tmp = 1 } }
+			add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+			if = { limit = { check_variable = { PAU_sb_tmp = 4 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3b_stage = 4 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 3 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3b_stage = 3 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 2 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3b_stage = 2 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_ch3b_stage = 1 } }
+			else = { set_variable = { PAU_story_ch3b_stage = 0 } }
+		}
+		else = {
+			set_variable = { PAU_story_ch3b_stage = 0 }
+		}
+		if = {
+			limit = { has_country_flag = has_PAU_xiaoyao7 }
+			set_variable = { PAU_sb_tmp = 0 }
+			if = { limit = { has_completed_focus = PAU_ldwm } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_llbg } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_byzc } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zxlk } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_thsg } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_blsm } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_wdct } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_els } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zg } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zg_fd } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_mdg } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_sbwg } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_bm_hp } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_bm_kz } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_sjgm } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_hpgc } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zdbf } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_cxzm } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_fby } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_zkdh } add_to_variable = { PAU_sb_tmp = 1 } }
+			if = { limit = { has_completed_focus = PAU_end } add_to_variable = { PAU_sb_tmp = 1 } }
+			add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+			if = { limit = { OR = { check_variable = { PAU_sb_tmp = 21 compare = greater_than_or_equals } has_completed_focus = PAU_end } } set_variable = { PAU_story_ch4_stage = 4 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 14 compare = greater_than_or_equals } } set_variable = { PAU_story_ch4_stage = 3 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 7 compare = greater_than_or_equals } } set_variable = { PAU_story_ch4_stage = 2 } }
+			else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_ch4_stage = 1 } }
+			else = { set_variable = { PAU_story_ch4_stage = 0 } }
+		}
+		else = {
+			set_variable = { PAU_story_ch4_stage = 0 }
+		}
+		set_variable = { PAU_sb_tmp = 0 }
+		if = { limit = { has_completed_focus = PAM_xbhm } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_nzdt } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_jzbx } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_nlwq } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_jzbx2 } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_nlwq2 } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_jsgz } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_bz } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_fy } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_nyjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_nyjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_nyjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_nytjjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_nyfy } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_tltx } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_ycdd } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_jhdd } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_ydjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_zsjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_zsjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_zsjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_sjjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_sjjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_sjjs } add_to_variable = { PAU_sb_tmp = 1 } }
+		add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+		if = { limit = { check_variable = { PAU_sb_tmp = 24 compare = greater_than_or_equals } } set_variable = { PAU_story_mil_stage = 4 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 16 compare = greater_than_or_equals } } set_variable = { PAU_story_mil_stage = 3 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 8 compare = greater_than_or_equals } } set_variable = { PAU_story_mil_stage = 2 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_mil_stage = 1 } }
+		else = { set_variable = { PAU_story_mil_stage = 0 } }
+		set_variable = { PAU_sb_tmp = 0 }
+		if = { limit = { has_completed_focus = PAM_bxsb } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_jxbs } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_jjcl } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_nljj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_jjcl2 } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_nljj2 } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_jjhf } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_jt } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_sc } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_nyjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_nyjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_nyjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_nykf } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_nyxx } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_zjdq } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_hybd } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_hyjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_ydjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_zsjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_zsjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_mdtz } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xfxy_sjmy } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_ax_sjjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		if = { limit = { has_completed_focus = PAM_xy_sjjj } add_to_variable = { PAU_sb_tmp = 1 } }
+		add_to_variable = { PAU_story_done_count = PAU_sb_tmp }
+		if = { limit = { check_variable = { PAU_sb_tmp = 24 compare = greater_than_or_equals } } set_variable = { PAU_story_eco_stage = 4 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 16 compare = greater_than_or_equals } } set_variable = { PAU_story_eco_stage = 3 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 8 compare = greater_than_or_equals } } set_variable = { PAU_story_eco_stage = 2 } }
+		else_if = { limit = { check_variable = { PAU_sb_tmp = 1 compare = greater_than_or_equals } } set_variable = { PAU_story_eco_stage = 1 } }
+		else = { set_variable = { PAU_story_eco_stage = 0 } }
+		#更新国策树主干进度
+		if = { limit = { has_completed_focus = PAU_end } set_variable = { PAU_story_spine_stage = 4 } }
+		else_if = { limit = { OR = { has_completed_focus = PAU_sbwg has_completed_focus = PAU_els } } set_variable = { PAU_story_spine_stage = 3 } }
+		else_if = { limit = { OR = { has_completed_focus = PAU_ldwm has_country_flag = has_PAU_xiaoyao7 } } set_variable = { PAU_story_spine_stage = 2 } }
+		else_if = { limit = { has_completed_focus = PAU_sdjt } set_variable = { PAU_story_spine_stage = 1 } }
+		else = { set_variable = { PAU_story_spine_stage = 0 } }
+		set_variable = { PAU_story_done_pct = PAU_story_done_count }
+		multiply_variable = { PAU_story_done_pct = 100 }
+		divide_variable = { PAU_story_done_pct = 104 }
+		round_variable = PAU_story_done_pct
+		clamp_variable = { var = PAU_story_done_pct min = 0 max = 100 }
+		clear_variable = PAU_sb_tmp
+	}
+}
+
+#亡灵反攻动态修正
+
+#同步索拉娜反噬退潮数值
+PAU_sync_zdw_decay_vars = {
+	clamp_variable = { var = ZDW_decay_progress min = 0 max = 180 }
+
+	#按0.001步长计算修正
+	set_variable = { ZDW_decay_org = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_org = -0.003 }
+	add_to_variable = { ZDW_decay_org = -0.10 }
+	clamp_variable = { var = ZDW_decay_org min = -0.70 max = 0.0 }
+
+	set_variable = { ZDW_decay_def = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_def = -0.003 }
+	add_to_variable = { ZDW_decay_def = -0.08 }
+	clamp_variable = { var = ZDW_decay_def min = -0.65 max = 0.0 }
+
+	set_variable = { ZDW_decay_atk = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_atk = -0.003 }
+	add_to_variable = { ZDW_decay_atk = -0.05 }
+	clamp_variable = { var = ZDW_decay_atk min = -0.60 max = 0.0 }
+
+	set_variable = { ZDW_decay_spd = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_spd = -0.002 }
+	add_to_variable = { ZDW_decay_spd = -0.05 }
+	clamp_variable = { var = ZDW_decay_spd min = -0.45 max = 0.0 }
+
+	set_variable = { ZDW_decay_reinf = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_reinf = -0.002 }
+	add_to_variable = { ZDW_decay_reinf = -0.05 }
+	clamp_variable = { var = ZDW_decay_reinf min = -0.45 max = 0.0 }
+
+	set_variable = { ZDW_decay_attr = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_attr = 0.003 }
+	clamp_variable = { var = ZDW_decay_attr min = 0.0 max = 0.60 }
+
+	set_variable = { ZDW_decay_sup = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_sup = 0.002 }
+	clamp_variable = { var = ZDW_decay_sup min = 0.0 max = 0.40 }
+
+	set_variable = { ZDW_decay_bt = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_bt = -0.003 }
+	add_to_variable = { ZDW_decay_bt = -0.05 }
+	clamp_variable = { var = ZDW_decay_bt min = -0.60 max = 0.0 }
+
+	set_variable = { ZDW_decay_pct = ZDW_decay_progress }
+	multiply_variable = { ZDW_decay_pct = 100 }
+	divide_variable = { ZDW_decay_pct = 180 }
+	round_variable = ZDW_decay_pct
+	clamp_variable = { var = ZDW_decay_pct min = 0 max = 100 }
+}
+
+#每日推进索拉娜反噬退潮
+PAU_tick_zdw_decay_daily = {
+	if = {
+		limit = {
+			country_exists = ZDW
+			NOT = { has_country_flag = PAU_undead_defeated }
+			ZDW = { has_dynamic_modifier = { modifier = ZDW_solana_backlash_decay } }
+		}
+		ZDW = {
+			if = {
+				limit = { check_variable = { ZDW_decay_progress < 180 } }
+				add_to_variable = { ZDW_decay_progress = 1 }
+			}
+			PAU_sync_zdw_decay_vars = yes
+		}
+	}
+}
+
+#刷新白夜解放浪潮修正
+PAU_refresh_liberation_surge_vars = {
+	clamp_variable = { var = PAU_liberation_tiers min = 0 max = 12 }
+
+	set_variable = { PAU_lib_atk = PAU_liberation_tiers }
+	multiply_variable = { PAU_lib_atk = 0.04 }
+	clamp_variable = { var = PAU_lib_atk min = 0.0 max = 0.50 }
+
+	set_variable = { PAU_lib_bt = PAU_liberation_tiers }
+	multiply_variable = { PAU_lib_bt = 0.04 }
+	clamp_variable = { var = PAU_lib_bt min = 0.0 max = 0.50 }
+
+	set_variable = { PAU_lib_spd = PAU_liberation_tiers }
+	multiply_variable = { PAU_lib_spd = 0.025 }
+	clamp_variable = { var = PAU_lib_spd min = 0.0 max = 0.35 }
+
+	set_variable = { PAU_lib_org_rec = PAU_liberation_tiers }
+	multiply_variable = { PAU_lib_org_rec = 0.03 }
+	clamp_variable = { var = PAU_lib_org_rec min = 0.0 max = 0.40 }
+
+	set_variable = { PAU_lib_sup = PAU_liberation_tiers }
+	multiply_variable = { PAU_lib_sup = -0.02 }
+	clamp_variable = { var = PAU_lib_sup min = -0.30 max = 0.0 }
+}
+
+#创建白夜民兵编制
+PAU_ensure_militia_template = {
+	if = {
+		limit = { NOT = { has_template = "白夜民兵" } }
+		division_template = {
+			name = "白夜民兵"
+			is_locked = no
+			regiments = {
+				militia = { x = 0 y = 0 }
+				militia = { x = 0 y = 1 }
+				militia = { x = 1 y = 0 }
+				militia = { x = 1 y = 1 }
+				militia = { x = 2 y = 0 }
+				militia = { x = 2 y = 1 }
+			}
+			support = {
+				recon = { x = 0 y = 0 }
+			}
+		}
+	}
+}
+
+#创建白夜抢滩突击旅编制
+PAU_ensure_vanguard_template = {
+	if = {
+		limit = { NOT = { has_template = "白夜抢滩突击旅" } }
+		division_template = {
+			name = "白夜抢滩突击旅"
+			is_locked = no
+			priority = 2
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 1 y = 0 }
+				light_armor = { x = 1 y = 1 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 3 y = 0 }
+				motorized = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+
+#发放轻装甲补给
+PAU_grant_vanguard_armor_cache = {
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		if = {
+			limit = { NOT = { has_country_flag = PAU_vanguard_tank_variant_ready } }
+			set_country_flag = PAU_vanguard_tank_variant_ready
+			create_equipment_variant = {
+				name = "白夜抢滩轻战车"
+				type = light_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_three_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_3 = secondary_turret_hmg
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 4
+					tank_nsb_armor_upgrade = 3
+				}
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_chassis_1
+			variant_name = "白夜抢滩轻战车"
+			amount = 60
+			producer = PAU
+		}
+	}
+	else = {
+		add_equipment_to_stockpile = {
+			type = light_tank_equipment_1
+			amount = 60
+			producer = PAU
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = motorized_equipment
+		amount = 150
+		producer = PAU
+	}
+	add_equipment_to_stockpile = {
+		type = artillery_equipment
+		amount = 100
+		producer = PAU
+	}
+}

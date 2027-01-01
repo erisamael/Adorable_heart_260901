@@ -4,11 +4,15 @@ state = {
 	manpower = 55900
 	state_category = one_island
 	history = {
+		set_state_flag = is_AST_state
 		owner = AST
 		add_core_of = AST
 		buildings = {
 			infrastructure = 1
 			7290 = {
+				naval_base = 1
+			}
+			19957 = {
 				naval_base = 1
 			}
 		}

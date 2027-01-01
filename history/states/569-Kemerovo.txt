@@ -8,6 +8,8 @@ state = {
         coal = 22
     }
     history = {
+		set_state_flag = Soviet_union_state_area
+		set_state_flag = is_RUS_state_area
         owner = SOV
         add_core_of = SOV
         set_state_flag = MGUZDQ
@@ -18,12 +20,12 @@ state = {
         victory_points = {
             7757
             1
-        }  ##谢格洛夫斯克
+        }  ##克麦罗沃
         buildings = {
             infrastructure = 1
         }
     }
     provinces = {
-        1369 1685 4665 4789 4793 7757 7822 7886 12631 14952 18705 5514 7262
+        1369 1685 4665 4789 4793 7757 7886 12631 14952 18705 5514
     }
 }

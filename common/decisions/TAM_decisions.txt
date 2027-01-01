@@ -65,21 +65,38 @@ TAM_foreign_ministry = {
 			available = {
 				any_controlled_state = {
 					OR = {
-						is_core_of = KAZ
-						AND = {
-							OR = {
-								region = 136
-								state = 581
-							}
-							is_claimed_by = TAM
-						}
+						state = 406
+						state = 402
+						state = 590
+						state = 404
+						state = 1406
+						state = 1171
+						state = 1405
+						state = 581
+						state = 583
+						state = 588
+						state = 810
 					}
-					
+					NOT = {
+						
+					}
 				}
 			}
 			visible = {
 				any_controlled_state = {
-					is_core_of = KAZ	
+					OR = {
+						state = 406
+						state = 402
+						state = 590
+						state = 404
+						state = 1406
+						state = 1171
+						state = 1405
+						state = 581
+						state = 583
+						state = 588
+						state = 810
+					}
 				}
 			}
 			ai_will_do = {
@@ -90,7 +107,19 @@ TAM_foreign_ministry = {
 			complete_effect = {
 				every_state = {
 					limit = {
-						is_core_of = KAZ
+						OR = {
+							state = 406
+							state = 402
+							state = 590
+							state = 404
+							state = 1406
+							state = 1171
+							state = 1405
+							state = 581
+							state = 583
+							state = 588
+							state = 810
+						}
 					}
 					add_claim_by_ROOT_if_has_no_core = yes
             		enable_state_integration_50_compliance = yes
@@ -483,20 +512,207 @@ TAM_foreign_ministry = {
 				add_political_power = -150
 			}
 		}
+	#请求苏联介入内战
+		TAM_decision_need_SOV_help_1 = {
+			name = TAM_decision_need_SOV_help_1
+			icon = GFX_decision_generic_prepare_civil_war
+			visible = {
+				tag = TAM
+				NOT = {
+					has_country_flag = TAM_flag_local_war
+				}
+				NOT = {
+					has_war_with = SOV
+				}
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+				has_equipment = {
+					infantry_equipment < 2500 
+				}
+			}
+			available = {
+				tag = TAM
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+			}
+			ai_will_do = {
+				base = 100
+				modifier = {
+					has_equipment = {
+						infantry_equipment > 1500
+					}
+					add = -100
+				}
+			}
+			cost = 25
+			days_remove = 30
+			days_re_enable = 30
+			complete_effect = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					producer = SOV
+					amount = 1000
+				}
+			}
+			modifier = {
+				civilian_factory_use = 1
+			}
+			targeted_modifier = {
+				tag = SOV
+				industrial_factory_donations = 1
+			}
+		}
+		TAM_decision_need_SOV_help_2 = {
+			name = TAM_decision_need_SOV_help_2
+			icon = GFX_decision_generic_prepare_civil_war
+			visible = {
+				tag = TAM
+				NOT = {
+					has_country_flag = TAM_flag_local_war
+				}
+				NOT = {
+					has_war_with = SOV
+				}
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+				has_equipment = {
+					train_equipment < 20 
+				}
+			}
+			available = {
+				tag = TAM
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+			}
+			ai_will_do = {
+				base = 50
+				modifier = {
+					has_equipment = {
+						train_equipment > 10
+					}
+					add = -50
+				}
+			}
+			cost = 25
+			days_remove = 30
+			days_re_enable = 30
+			complete_effect = {
+				add_equipment_to_stockpile = {
+					type = train_equipment
+					producer = SOV
+					amount = 20
+				}
+			}
+			modifier = {
+				civilian_factory_use = 1
+			}
+			targeted_modifier = {
+				tag = SOV
+				industrial_factory_donations = 1
+			}
+		}
+		TAM_decision_need_SOV_help_3 = {
+			name = TAM_decision_need_SOV_help_3
+			icon = GFX_decision_generic_prepare_civil_war
+			visible = {
+				tag = TAM
+				NOT = {
+					has_country_flag = TAM_flag_local_war
+				}
+				NOT = {
+					has_war_with = SOV
+				}
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+			}
+			available = {
+				tag = TAM
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+			}
+			ai_will_do = {
+				base = 100
+			}
+			cost = 25
+			days_remove = 90
+			days_re_enable = 90
+			complete_effect = {
+			}
+			modifier = {
+				civilian_factory_use = 3
+				army_claim_attack_factor = 0.10
+				army_claim_defence_factor = 0.10
+				weekly_manpower = 300
+			}
+			targeted_modifier = {
+				tag = SOV
+				industrial_factory_donations = 3
+			}
+		}
+		TAM_decision_need_SOV_help_4 = {
+			name = TAM_decision_need_SOV_help_4
+			icon = GFX_decision_generic_prepare_civil_war
+			visible = {
+				date > 1940.7.1
+				tag = TAM
+				NOT = {
+					has_country_flag = TAM_flag_local_war
+				}
+				NOT = {
+					has_war_with = SOV
+				}
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+			}
+			available = {
+				tag = TAM
+				OR = {
+					has_war_with = PER
+					has_war_with = AFG
+				}
+			}
+			ai_will_do = {
+				base = 100
+			}
+			fire_only_once = yes
+			complete_effect = {
+				SOV = {
+					country_event = generic.2002
+				}
+			}
+		}
 	#投降
 		TAM_decision_civil_war_surrender = {
 			name = TAM_decision_civil_war_surrender
 			visible = {
 				tag = TAM
+				NOT = {
+					has_country_flag = TAM_flag_local_war
+				}
 			}
 			fire_only_once = yes
 			activation = {
+				is_subject = no
 				OR = {
 					has_war_with = AFG
 					has_war_with = PER
 				}
 				OR = {
-					surrender_progress > 0.6
+					surrender_progress > 0.7
 					407 = {
 						is_owned_by = ROOT
 						not = {
@@ -510,7 +726,7 @@ TAM_foreign_ministry = {
 				surrender_progress > 0.8
 			}
 			cancel_trigger = {
-				surrender_progress < 0.5
+				surrender_progress < 0.6
 				407 = {
 					is_controlled_by = ROOT
 				}
@@ -608,7 +824,7 @@ TAM_foreign_ministry = {
 					has_full_control_of_state = 1231
 					controls_state = 267
 					AFG = {
-						surrender_progress > 0.5
+						surrender_progress > 0.30
 					}
 				}
 				
@@ -618,9 +834,10 @@ TAM_foreign_ministry = {
 					OR = {
 						controls_state = 1042
 						controls_state = 804
+						controls_state = 1047
 					}
 				}
-				surrender_progress > 0.5
+				surrender_progress > 0.25
 			}
 			complete_effect = {
 				effect_tooltip = { white_peace = AFG }
@@ -673,6 +890,7 @@ TAM_foreign_ministry = {
 					limit = {
 						state = 1042
 						state = 804
+						state = 1047
 					}
 					transfer_state_to = AFG
 					add_core_of = AFG
@@ -780,7 +998,7 @@ TAM_foreign_ministry = {
 				OR = {
 					AND = {
 						SOV = {
-							surrender_progress > 0.95
+							surrender_progress > 0.90
 						}
 						is_ally_with = SOV
 					}
@@ -790,9 +1008,12 @@ TAM_foreign_ministry = {
 				NOT = {
 					has_war_with = SOV
 				}
+				NOT = {
+					has_country_flag = TAM_flag_we_have_no_choice
+				}
 			}
 			available = {
-				surrender_progress > 0.05
+				#surrender_progress > 0.05
 				hidden_trigger = {
 					NOT = {
 						focus_progress = {
@@ -805,47 +1026,56 @@ TAM_foreign_ministry = {
 					is_in_faction = no
 					is_in_faction_with = SOV
 				}
+				NOT = {
+					has_country_flag = TAM_flag_we_have_no_choice
+				}
 			}
 			fire_only_once = yes
 			ai_will_do = {
 				base = 2000
 			}
 			complete_effect = {
+				set_country_flag = TAM_flag_we_have_no_choice
 				if = {
 					limit = {
 						is_in_faction_with = SOV
 					}
 					leave_faction = yes
 				}
-				hidden_effect = {
-					every_enemy_country = {
-						if = {
-							limit = {
-								is_ai = no
-							}
-							set_country_flag = TAM_flag_will_transfer_characters
-						}
-						if = {
-							limit = {
-								OR = {
-									tag = GER
-									tag = DVL
-									tag = ENG
-									tag = FRA
-									tag = JAP
-								}
-							}
-							set_country_flag = TAM_flag_will_join_to_faction
-						}
-					}
-					country_event = {
-						id = TAM.120
-						days = 10
-					}
+				#hidden_effect = {
+				#	every_enemy_country = {
+				#		if = {
+				#			limit = {
+				#				any_enemy_country = {
+				#					is_ai = no
+				#				}
+				#			}
+				#			THIS = {
+				#				country_event = TAM.119
+				#			}
+				#		}
+				#		else_if = {
+				#			limit = {
+				#				OR = {
+				#					tag = GER
+				#					tag = DVL
+				#					tag = ENG
+				#					tag = FRA
+				#					tag = JAP
+				#				}
+				#			}
+				#			country_event = TAM.119
+				#			#set_country_flag = TAM_flag_will_join_to_faction
+				#		}
+				#	}
+				#}
+				country_event = {
+					id = TAM.111
+					#days = 10
 				}
-				every_enemy_country = {
-					white_peace = TAM
-				}
+				#every_enemy_country = {
+				#	white_peace = TAM
+				#}
 				add_stability = -0.5
 				add_war_support = -0.5
 				set_country_flag = TAM_flag_beg_for_peace
@@ -853,261 +1083,261 @@ TAM_foreign_ministry = {
 			}
 		}
 	# 求和之后 加入轴心国
-		TAM_decision_join_GER = {
-			icon = GFX_decision_category_generic_foreign_policy
-			name = TAM_decision_join_GER
-			allowed = {
-				original_tag = TAM
-			}
-			visible = {
-				is_in_faction = no
-				GER = { is_faction_leader = yes }
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			available = {
-				is_in_faction = no
-				is_subject = no
-				OR = {
-					AND = {
-						GER = {
-							exists = yes
-							is_faction_leader = yes
-							has_government = ROOT
-						}
-					}
-					AND = {
-						any_country = {
-							is_ally_with = GER
-							is_ai = no
-						}
-					}
-				}
-				
-				has_country_flag = Reunit_Tresen_country
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			fire_only_once = yes
-			complete_effect = {
-				GER = {
-					add_to_faction = TAM
-					set_technology = {
-						TAM_umamusume_tech_0 = 1
-					}
-				}
-				TAM_Eishin_Flash = {
-					set_nationality = GER
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-		}
+	#	TAM_decision_join_GER = {
+	#		icon = GFX_decision_category_generic_foreign_policy
+	#		name = TAM_decision_join_GER
+	#		allowed = {
+	#			original_tag = TAM
+	#		}
+	#		visible = {
+	#			is_in_faction = no
+	#			GER = { is_faction_leader = yes }
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		available = {
+	#			is_in_faction = no
+	#			is_subject = no
+	#			OR = {
+	#				AND = {
+	#					GER = {
+	#						exists = yes
+	#						is_faction_leader = yes
+	#						has_government = ROOT
+	#					}
+	#				}
+	#				AND = {
+	#					any_country = {
+	#						is_ally_with = GER
+	#						is_ai = no
+	#					}
+	#				}
+	#			}
+	#			
+	#			has_country_flag = Reunit_Tresen_country
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		fire_only_once = yes
+	#		complete_effect = {
+	#			GER = {
+	#				add_to_faction = TAM
+	#				set_technology = {
+	#					TAM_umamusume_tech_0 = 1
+	#				}
+	#			}
+	#			TAM_Eishin_Flash = {
+	#				set_nationality = GER
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#	}
 	# 求和之后 加入魔导国
-		TAM_decision_join_DVL = {
-			icon = GFX_decision_category_generic_foreign_policy
-			name = TAM_decision_join_DVL
-			allowed = {
-				original_tag = TAM
-			}
-			visible = {
-				is_in_faction = no
-				DVL = { is_faction_leader = yes }
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			available = {
-				is_in_faction = no
-				is_subject = no
-				OR = {
-					AND = {
-						DVL = {
-							exists = yes
-							is_faction_leader = yes
-							has_government = ROOT
-						}
-					}
-					AND = {
-						any_country = {
-							is_ally_with = DVL
-							is_ai = no
-						}
-					}
-				}
-				has_country_flag = Reunit_Tresen_country
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			fire_only_once = yes
-			complete_effect = {
-				DVL = {
-					add_to_faction = TAM
-					set_technology = {
-						TAM_umamusume_tech_0 = 1
-					}
-				}
-				TAM_Rhein_Kraft = {
-					set_nationality = DVL
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-		}
+	#	TAM_decision_join_DVL = {
+	#		icon = GFX_decision_category_generic_foreign_policy
+	#		name = TAM_decision_join_DVL
+	#		allowed = {
+	#			original_tag = TAM
+	#		}
+	#		visible = {
+	#			is_in_faction = no
+	#			DVL = { is_faction_leader = yes }
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		available = {
+	#			is_in_faction = no
+	#			is_subject = no
+	#			OR = {
+	#				AND = {
+	#					DVL = {
+	#						exists = yes
+	#						is_faction_leader = yes
+	#						has_government = ROOT
+	#					}
+	#				}
+	#				AND = {
+	#					any_country = {
+	#						is_ally_with = DVL
+	#						is_ai = no
+	#					}
+	#				}
+	#			}
+	#			has_country_flag = Reunit_Tresen_country
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		fire_only_once = yes
+	#		complete_effect = {
+	#			DVL = {
+	#				add_to_faction = TAM
+	#				set_technology = {
+	#					TAM_umamusume_tech_0 = 1
+	#				}
+	#			}
+	#			TAM_Rhein_Kraft = {
+	#				set_nationality = DVL
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#	}
 	# 求和之后 加入圣杯同萌
-		TAM_decision_join_ENG = {
-			icon = GFX_decision_category_generic_foreign_policy
-			name = TAM_decision_join_ENG
-			allowed = {
-				original_tag = TAM
-			}
-			visible = {
-				is_in_faction = no
-				ENG = { is_faction_leader = yes }
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			available = {
-				is_in_faction = no
-				is_subject = no
-				OR = {
-					AND = {
-						ENG = {
-							exists = yes
-							is_faction_leader = yes
-							has_government = ROOT
-						}
-					}
-					AND = {
-						any_country = {
-							not = {
-								tag = TAM
-							}
-							is_ally_with = ENG
-							is_ai = no
-						}
-					}
-				}
-				has_country_flag = Reunit_Tresen_country
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			fire_only_once = yes
-			complete_effect = {
-				ENG = {
-					add_to_faction = TAM
-					set_technology = {
-						TAM_umamusume_tech_0 = 1
-					}
-				}
-				TAM_Red_Desire = {
-					set_nationality = ENG
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-		}
+	#	TAM_decision_join_ENG = {
+	#		icon = GFX_decision_category_generic_foreign_policy
+	#		name = TAM_decision_join_ENG
+	#		allowed = {
+	#			original_tag = TAM
+	#		}
+	#		visible = {
+	#			is_in_faction = no
+	#			ENG = { is_faction_leader = yes }
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		available = {
+	#			is_in_faction = no
+	#			is_subject = no
+	#			OR = {
+	#				AND = {
+	#					ENG = {
+	#						exists = yes
+	#						is_faction_leader = yes
+	#						has_government = ROOT
+	#					}
+	#				}
+	#				AND = {
+	#					any_country = {
+	#						not = {
+	#							tag = TAM
+	#						}
+	#						is_ally_with = ENG
+	#						is_ai = no
+	#					}
+	#				}
+	#			}
+	#			has_country_flag = Reunit_Tresen_country
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		fire_only_once = yes
+	#		complete_effect = {
+	#			ENG = {
+	#				add_to_faction = TAM
+	#				set_technology = {
+	#					TAM_umamusume_tech_0 = 1
+	#				}
+	#			}
+	#			TAM_Red_Desire = {
+	#				set_nationality = ENG
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#	}
 	# 求和之后 加入樱花国
-		TAM_decision_join_JAP = {
-			icon = GFX_decision_category_generic_foreign_policy
-			name = TAM_decision_join_JAP
-			allowed = {
-				original_tag = TAM
-			}
-			visible = {
-				is_in_faction = no
-				JAP = { is_faction_leader = yes }
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			available = {
-				is_in_faction = no
-				is_subject = no
-				OR = {
-					AND = {
-						JAP = {
-							exists = yes
-							is_faction_leader = yes
-							has_government = ROOT
-						}
-					}
-					AND = {
-						any_country = {
-							not = {
-								tag = TAM
-							}
-							is_ally_with = JAP
-							is_ai = no
-						}
-					}
-				}
-				has_country_flag = Reunit_Tresen_country
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			fire_only_once = yes
-			complete_effect = {
-				JAP = {
-					add_to_faction = TAM
-					set_technology = {
-						TAM_umamusume_tech_0 = 1
-					}
-				}
-				TAM_Tosen_Jordan = {
-					set_nationality = JAP
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-		}
+	#	TAM_decision_join_JAP = {
+	#		icon = GFX_decision_category_generic_foreign_policy
+	#		name = TAM_decision_join_JAP
+	#		allowed = {
+	#			original_tag = TAM
+	#		}
+	#		visible = {
+	#			is_in_faction = no
+	#			JAP = { is_faction_leader = yes }
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		available = {
+	#			is_in_faction = no
+	#			is_subject = no
+	#			OR = {
+	#				AND = {
+	#					JAP = {
+	#						exists = yes
+	#						is_faction_leader = yes
+	#						has_government = ROOT
+	#					}
+	#				}
+	#				AND = {
+	#					any_country = {
+	#						not = {
+	#							tag = TAM
+	#						}
+	#						is_ally_with = JAP
+	#						is_ai = no
+	#					}
+	#				}
+	#			}
+	#			has_country_flag = Reunit_Tresen_country
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		fire_only_once = yes
+	#		complete_effect = {
+	#			JAP = {
+	#				add_to_faction = TAM
+	#				set_technology = {
+	#					TAM_umamusume_tech_0 = 1
+	#				}
+	#			}
+	#			TAM_Tosen_Jordan = {
+	#				set_nationality = JAP
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#	}
 	# 求和之后 加入幻想乡
-		TAM_decision_join_FRA = {
-			icon = GFX_decision_category_generic_foreign_policy
-			name = TAM_decision_join_FRA
-			allowed = {
-				original_tag = TAM
-			}
-			visible = {
-				is_in_faction = no
-				FRA = { is_faction_leader = yes }
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			available = {
-				is_in_faction = no
-				is_subject = no
-				OR = {
-					AND = {
-						FRA = {
-							exists = yes
-							is_faction_leader = yes
-							has_government = ROOT
-						}
-					}
-					AND = {
-						any_country = {
-							not = {
-								tag = TAM
-							}
-							is_ally_with = FRA
-							is_ai = no
-						}
-					}
-				}
-				has_country_flag = Reunit_Tresen_country
-				has_country_flag = TAM_flag_beg_for_peace
-			}
-			fire_only_once = yes
-			complete_effect = {
-				FRA = {
-					add_to_faction = TAM
-					set_technology = {
-						TAM_umamusume_tech_0 = 1
-					}
-				}
-				TAM_Win_Variation = {
-					set_nationality = FRA
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-		}
-	
+	#	TAM_decision_join_FRA = {
+	#		icon = GFX_decision_category_generic_foreign_policy
+	#		name = TAM_decision_join_FRA
+	#		allowed = {
+	#			original_tag = TAM
+	#		}
+	#		visible = {
+	#			is_in_faction = no
+	#			FRA = { is_faction_leader = yes }
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		available = {
+	#			is_in_faction = no
+	#			is_subject = no
+	#			OR = {
+	#				AND = {
+	#					FRA = {
+	#						exists = yes
+	#						is_faction_leader = yes
+	#						has_government = ROOT
+	#					}
+	#				}
+	#				AND = {
+	#					any_country = {
+	#						not = {
+	#							tag = TAM
+	#						}
+	#						is_ally_with = FRA
+	#						is_ai = no
+	#					}
+	#				}
+	#			}
+	#			has_country_flag = Reunit_Tresen_country
+	#			has_country_flag = TAM_flag_beg_for_peace
+	#		}
+	#		fire_only_once = yes
+	#		complete_effect = {
+	#			FRA = {
+	#				add_to_faction = TAM
+	#				set_technology = {
+	#					TAM_umamusume_tech_0 = 1
+	#				}
+	#			}
+	#			TAM_Win_Variation = {
+	#				set_nationality = FRA
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#	}
+	#
 	#统一中亚
 		TAM_decision_end_civil_war = {
 			name = TAM_decision_end_civil_war
@@ -1181,12 +1411,9 @@ TAM_foreign_ministry = {
 						remove_claim_by = PER
 						enable_state_integration_50_compliance = yes
 					}
-					
 				}
 			}
 		}
-
-
 	#超事件测试
 		TAM_super_event_TAM_1350 = {
 			icon = GFX_decision_category_generic_foreign_policy
@@ -1267,137 +1494,137 @@ TAM_foreign_ministry = {
 		
 }
 
+#暂不启用
 #苏联的耐心	#暂时停用，等美浦AFG做好再修改
-	TAM_Attention_of_SOV = {
+	#TAM_Attention_of_SOV = {
 	#这里应该是表示SOV注意力的UI显示，让我去找菲律宾那个“美国的耐心”抄一抄。2026.8.13
 	#不在这里，UI在categories那里。2026.8.13
-		TAM_SOV_intervention_declare_war_mission = {
-			icon = GFX_decision_generic_prepare_civil_war
-			fire_only_once = yes 
-			is_good = yes
-			days_mission_timeout = TAM_SOV_intervention_original_timer	#一年。两年太长了。两年基本上魔导和苏联已经打起来了
-			allowed = {	#通过打完中亚统一战争启用
-				always = no
-			}
-			available = { 		#这里感觉不太对？我测试一下。2026.8.15
-				#has_war_with_major = yes
-				SOV = { has_war_with_major = yes }
-			}
-			priority = 9999  #摆在第一个
-			cancel_trigger = { ## 记得加上取消这个决议组的限制条件
-				OR = {
-					has_country_flag = TAM_SOV_intervention_is_over		#苏联已经下了决定
-					SOV = {
-						is_ally_with = ROOT		#如果你是SOV的盟友，那苏联自然不会搞事情。##下次再忘记我就在群里发红包……2026.8.15
-					}
-					SOV = {
-						has_war_with = ROOT		#已经开打了自然不会有这个了。
-					}
-					SOV = { exists = no }		#SOV挂了自然也不会有这个。
-					SOV = { is_subject = yes }	#SOV臣服了也不会有这个。
-				}
-			}
-			cancel_effect = {
-				hidden_effect = {
-					every_country = {
-    	    		    limit = {
-    	    		        has_country_flag = SOV_is_Watching_YOU
-    	    		    }
-    	    		    clr_country_flag = SOV_is_Watching_YOU
-    	    		}
-				}
-			}
-			timeout_effect = {
-				SOV = {
-					country_event = {
-						id = TAM.13
-					}
-				}
-				custom_effect_tooltip = TAM_SOV_declare_war
-				set_country_flag = TAM_SOV_intervention_is_over ## Removes the decision category
-			}
-		}
+	#	TAM_SOV_intervention_declare_war_mission = {
+	#		icon = GFX_decision_generic_prepare_civil_war
+	#		fire_only_once = yes 
+	#		is_good = yes
+	#		days_mission_timeout = TAM_SOV_intervention_original_timer	#一年。两年太长了。两年基本上魔导和苏联已经打起来了
+	#		allowed = {	#通过打完中亚统一战争启用
+	#			always = no
+	#		}
+	#		available = { 		#这里感觉不太对？我测试一下。2026.8.15
+	#			#has_war_with_major = yes
+	#			SOV = { has_war_with_major = yes }
+	#		}
+	#		priority = 9999  #摆在第一个
+	#		cancel_trigger = { ## 记得加上取消这个决议组的限制条件
+	#			OR = {
+	#				has_country_flag = TAM_SOV_intervention_is_over		#苏联已经下了决定
+	#				SOV = {
+	#					is_ally_with = ROOT		#如果你是SOV的盟友，那苏联自然不会搞事情。##下次再忘记我就在群里发红包……2026.8.15
+	#				}
+	#				SOV = {
+	#					has_war_with = ROOT		#已经开打了自然不会有这个了。
+	#				}
+	#				SOV = { exists = no }		#SOV挂了自然也不会有这个。
+	#				SOV = { is_subject = yes }	#SOV臣服了也不会有这个。
+	#			}
+	#		}
+	#		cancel_effect = {
+	#			hidden_effect = {
+	#				every_country = {
+    #	    		    limit = {
+    #	    		        has_country_flag = SOV_is_Watching_YOU
+    #	    		    }
+    #	    		    clr_country_flag = SOV_is_Watching_YOU
+    #	    		}
+	#			}
+	#		}
+	#		timeout_effect = {
+	#			SOV = {
+	#				country_event = {
+	#					id = TAM.13
+	#				}
+	#			}
+	#			custom_effect_tooltip = TAM_SOV_declare_war
+	#			set_country_flag = TAM_SOV_intervention_is_over ## Removes the decision category
+	#		}
+	#	}
 	#加入共产国际
-		TAM_join_SOV1 = {
-			icon = GFX_decision_category_generic_foreign_policy
-			name = "加入共产国际"
-			allowed = {
-				OR = {
-					original_tag = AFG
-					original_tag = TAM
-					original_tag = PER
-				}
-
-			}
-			visible = {
-				is_in_faction = no
-				SOV = { is_faction_leader = yes }
-			}
-			fire_only_once = yes
-			cost = 50
-			days_remove = 10
-			available = {
-				NOT = { has_country_flag = FACTION_ASKING }
-				is_in_faction = no
-				is_subject = no
-				has_war = no
-				SOV = {
-					exists = yes
-					is_faction_leader = yes
-					has_government = ROOT
-				}
-				has_country_flag = Reunit_Tresen_country
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = -200 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_all_decrease_tt  
-				set_country_flag = FACTION_ASKING
-				clr_country_flag = SOV_is_Watching_YOU
-			}
-			remove_effect = {
-				clr_country_flag = FACTION_ASKING
-				SOV = {
-					country_event = generic.2002
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-		}
-	#为苏联提供通行权
-		TAM_give_SOV_military_access = {
-			name = TAM_give_SOV_military_access
-			available = {
-				not = {
-					SOV = {
-						has_military_access_to = ROOT
-						has_war_with = ROOT
-					}
-				}
-			}
-			ai_will_do = {
-				base = 100
-			}
-			cost = 5
-			days_remove = 5
-			complete_effect = {
-				give_military_access = SOV
-				add_opinion_modifier = {
-					modifier = TAM_like
-					target = SOV
-				}
-				SOV = {
-					add_opinion_modifier = {
-						modifier = TAM_like
-						target = ROOT
-					}
-				}
-				set_variable = { TAM_SOV_intervention_value_to_add = -10 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_10_decrease_tt  
-			}
-		}
+	#	TAM_join_SOV1 = {
+	#		icon = GFX_decision_category_generic_foreign_policy
+	#		name = "加入共产国际"
+	#		allowed = {
+	#			OR = {
+	#				original_tag = AFG
+	#				original_tag = TAM
+	#				original_tag = PER
+	#			}
+	#		}
+	#		visible = {
+	#			is_in_faction = no
+	#			SOV = { is_faction_leader = yes }
+	#		}
+	#		fire_only_once = yes
+	#		cost = 50
+	#		days_remove = 10
+	#		available = {
+	#			NOT = { has_country_flag = FACTION_ASKING }
+	#			is_in_faction = no
+	#			is_subject = no
+	#			has_war = no
+	#			SOV = {
+	#				exists = yes
+	#				is_faction_leader = yes
+	#				has_government = ROOT
+	#			}
+	#			has_country_flag = Reunit_Tresen_country
+	#		}
+	#		complete_effect = {
+	#			set_variable = { TAM_SOV_intervention_value_to_add = -200 }
+	#			TAM_SOV_intervention_change_value = yes
+	#			custom_effect_tooltip = TAM_SOV_intervention_change_value_D_all_decrease_tt  
+	#			set_country_flag = FACTION_ASKING
+	#			clr_country_flag = SOV_is_Watching_YOU
+	#		}
+	#		remove_effect = {
+	#			clr_country_flag = FACTION_ASKING
+	#			SOV = {
+	#				country_event = generic.2002
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#	}
+	##为苏联提供通行权
+	#	TAM_give_SOV_military_access = {
+	#		name = TAM_give_SOV_military_access
+	#		available = {
+	#			not = {
+	#				SOV = {
+	#					has_military_access_to = ROOT
+	#					has_war_with = ROOT
+	#				}
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 100
+	#		}
+	#		cost = 5
+	#		days_remove = 5
+	#		complete_effect = {
+	#			give_military_access = SOV
+	#			add_opinion_modifier = {
+	#				modifier = TAM_like
+	#				target = SOV
+	#			}
+	#			SOV = {
+	#				add_opinion_modifier = {
+	#					modifier = TAM_like
+	#					target = ROOT
+	#				}
+	#			}
+	#			set_variable = { TAM_SOV_intervention_value_to_add = -10 }
+	#			TAM_SOV_intervention_change_value = yes
+	#			custom_effect_tooltip = TAM_SOV_intervention_change_value_D_10_decrease_tt  
+	#		}
+	#	}
 	#为苏联提供驻港权
 
 	#遣返特雷森将领
@@ -1405,143 +1632,141 @@ TAM_foreign_ministry = {
 	#建立特雷森中立区
 
 	#抗击魔导
-		TAM_def_war_with_DVL = {
-			name = TAM_def_war_with_DVL
-			visible = {
-				OR = {
-
-				}
-				has_war_with = DVL
-			}
-		}
+		#TAM_def_war_with_DVL = {
+		#	name = TAM_def_war_with_DVL
+		#	visible = {
+		#		OR = {
+		#		}
+		#		has_war_with = DVL
+		#	}
+		#}
 
 	#抗击樱花
 
 	#抗击圣杯
-
-	#测试：关注度等级 -05%
-		TAM_SOV_intervention_test_D_05 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = -5 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_05_decrease_tt  
-			}
-		}
-	#测试：关注度等级 -10%
-		TAM_SOV_intervention_test_D_10 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = -10 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_10_decrease_tt  
-			}
-		}
-	#测试：关注度等级 -15%
-		TAM_SOV_intervention_test_D_15 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = -15 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_15_decrease_tt  
-			}
-		}
-	#测试：关注度等级 -20%
-		TAM_SOV_intervention_test_D_20 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = -20 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_20_decrease_tt  
-			}
-		}
-	#测试：关注度等级 -25%
-		TAM_SOV_intervention_test_D_25 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = -25 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_25_decrease_tt  
-			}
-		}
-	#测试：关注度等级 +05%
-		TAM_SOV_intervention_test_I_05 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = +5 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_05_increase_tt  
-			}
-		}
-	#测试：关注度等级 +10%
-		TAM_SOV_intervention_test_I_10 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = +10 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_10_increase_tt  
-			}
-		}
-	#测试：关注度等级 +15%
-		TAM_SOV_intervention_test_I_15 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = +15 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_15_increase_tt  
-			}
-		}
-	#测试：关注度等级 +20%
-		TAM_SOV_intervention_test_I_20 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = +20 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_20_increase_tt  
-			}
-		}
-	#测试：关注度等级 +25%
-		TAM_SOV_intervention_test_I_25 = {
-			icon = GFX_decision_generic_police_action
-			visible = {
-				is_debug = yes
-			}
-			complete_effect = {
-				set_variable = { TAM_SOV_intervention_value_to_add = +25 }
-				TAM_SOV_intervention_change_value = yes
-				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_25_increase_tt  
-			}
-		}
-
-	}
-
+		#	#测试：关注度等级 -05%
+		#		TAM_SOV_intervention_test_D_05 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = -5 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_05_decrease_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 -10%
+		#		TAM_SOV_intervention_test_D_10 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = -10 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_10_decrease_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 -15%
+		#		TAM_SOV_intervention_test_D_15 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = -15 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_15_decrease_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 -20%
+		#		TAM_SOV_intervention_test_D_20 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = -20 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_20_decrease_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 -25%
+		#		TAM_SOV_intervention_test_D_25 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = -25 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_D_25_decrease_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 +05%
+		#		TAM_SOV_intervention_test_I_05 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = +5 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_05_increase_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 +10%
+		#		TAM_SOV_intervention_test_I_10 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = +10 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_10_increase_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 +15%
+		#		TAM_SOV_intervention_test_I_15 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = +15 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_15_increase_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 +20%
+		#		TAM_SOV_intervention_test_I_20 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = +20 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_20_increase_tt  
+		#			}
+		#		}
+		#	#测试：关注度等级 +25%
+		#		TAM_SOV_intervention_test_I_25 = {
+		#			icon = GFX_decision_generic_police_action
+		#			visible = {
+		#				is_debug = yes
+		#			}
+		#			complete_effect = {
+		#				set_variable = { TAM_SOV_intervention_value_to_add = +25 }
+		#				TAM_SOV_intervention_change_value = yes
+		#				custom_effect_tooltip = TAM_SOV_intervention_change_value_I_25_increase_tt  
+		#			}
+		#		}
+		#
+		#	}
+	
 
 #特雷森思想统一平衡
 #左侧为地方革命，右侧为世界革命		明天做。2026.8.16
@@ -1659,6 +1884,40 @@ TAM_foreign_ministry = {
 			days_remove = 60
 			ai_will_do = {
 				base = 10
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 75
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			state_target = yes
@@ -1794,6 +2053,40 @@ TAM_foreign_ministry = {
 			days_remove = 60
 			ai_will_do = {
 				base = 10
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 75
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			state_target = yes
@@ -1987,6 +2280,40 @@ TAM_foreign_ministry = {
 			days_remove = 60
 			ai_will_do = {
 				base = 10
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 75
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 		}
@@ -2013,7 +2340,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = originium
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2053,7 +2421,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = steel
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2093,7 +2502,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = tungsten
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2133,7 +2583,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = chromium
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2173,7 +2664,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = aluminium
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2213,7 +2745,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = coal
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2253,7 +2826,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = rubber
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2293,7 +2907,48 @@ TAM_foreign_ministry = {
 			cost = 50	#50PP
 			days_remove = 30	#完成要30天
 			ai_will_do = {
-				base = 5
+				base = 10
+				modifier = {
+					has_resources_in_country = {
+						resource = oil
+						amount > 10
+					}
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 10
+					date < 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 15
+					date < 1938.1.1
+					date > 1937.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 20
+					date < 1939.1.1
+					date > 1938.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 30
+					date < 1940.1.1
+					date > 1939.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 40
+					date < 1941.1.1
+					date > 1940.1.1
+					add = -10
+				}
+				modifier = {
+					num_of_civilian_factories_available_for_projects < 50
+					date > 1941.1.1
+					add = -10
+				}
 			}
 			complete_effect = {}
 			remove_effect = {
@@ -2317,726 +2972,726 @@ TAM_foreign_ministry = {
 #饥荒应对
 	TAM_decision_Famine_category = {
 		#饥荒问题倒计时（大）最多只会持续3年
-		TAM_decision_mission_Famine_Crisis_l = {
-			priority = 1500
-			icon = raj_risk_of_famine
-			days_mission_timeout = 1087
-			fire_only_once = yes
-			#allowed = {
-			#	always = yes
-			#}
-			visible = {
-				OR = {
-					has_idea = TAM_idea_Famine_0
-					has_idea = TAM_idea_Famine_1
-					has_idea = TAM_idea_Famine_2
-					has_idea = TAM_idea_Famine_3
-					has_idea = TAM_idea_Famine_4
-				}
-			}
-			available = {
-				NOT = {
-					has_idea = TAM_idea_Famine_0
-					has_idea = TAM_idea_Famine_1
-					has_idea = TAM_idea_Famine_2
-					has_idea = TAM_idea_Famine_3
-					has_idea = TAM_idea_Famine_4
-				}
-			}
-			activation = {
-				OR = {
-					has_idea = TAM_idea_Famine_0
-					has_idea = TAM_idea_Famine_1
-					has_idea = TAM_idea_Famine_2
-					has_idea = TAM_idea_Famine_3
-					has_idea = TAM_idea_Famine_4
-				}
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			timeout_effect = {
-				if = {
-					limit = { 
-						has_idea = TAM_idea_Famine_0
-					}
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_good
-					remove_ideas = TAM_idea_Famine_0
-					add_timed_idea = {
-						idea = TAM_idea_Famine_end_good
-						days = 1087
-					}
-					
-				}
-				else_if = {
-					limit = { 
-						has_idea = TAM_idea_Famine_1
-					}
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
-					remove_ideas = TAM_idea_Famine_1
-					add_timed_idea = {
-						idea = TAM_idea_Famine_end_bad_1
-						days = 1087
-					}
-				}
-				else_if = {
-					limit = { 
-						has_idea = TAM_idea_Famine_2
-					}
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
-					remove_ideas = TAM_idea_Famine_2
-					add_timed_idea = {
-						idea = TAM_idea_Famine_end_bad_2
-						days = 1087
-					}
-				}
-				else_if = {
-					limit = { 
-						has_idea = TAM_idea_Famine_3
-					}
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
-					remove_ideas = TAM_idea_Famine_3
-					add_timed_idea = {
-						idea = TAM_idea_Famine_end_bad_3
-						days = 1087
-					}
-				}
-				else_if = {
-					limit = { 
-						has_idea = TAM_idea_Famine_4
-					}
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
-					remove_ideas = TAM_idea_Famine_4
-					add_timed_idea = {
-						idea = TAM_idea_Famine_end_bad
-						days = 1087
-					}
-					
-				}
-				set_country_flag = TAM_flag_Famine_has_end
-			}
-		}
+		#AM_decision_mission_Famine_Crisis_l = {
+		#	priority = 1500
+		#	icon = raj_risk_of_famine
+		#	days_mission_timeout = 1087
+		#	fire_only_once = yes
+		#	#allowed = {
+		#	#	always = yes
+		#	#}
+		#	visible = {
+		#		OR = {
+		#			has_idea = TAM_idea_Famine_0
+		#			has_idea = TAM_idea_Famine_1
+		#			has_idea = TAM_idea_Famine_2
+		#			has_idea = TAM_idea_Famine_3
+		#			has_idea = TAM_idea_Famine_4
+		#		}
+		#	}
+		#	available = {
+		#		NOT = {
+		#			has_idea = TAM_idea_Famine_0
+		#			has_idea = TAM_idea_Famine_1
+		#			has_idea = TAM_idea_Famine_2
+		#			has_idea = TAM_idea_Famine_3
+		#			has_idea = TAM_idea_Famine_4
+		#		}
+		#	}
+		#	activation = {
+		#		OR = {
+		#			has_idea = TAM_idea_Famine_0
+		#			has_idea = TAM_idea_Famine_1
+		#			has_idea = TAM_idea_Famine_2
+		#			has_idea = TAM_idea_Famine_3
+		#			has_idea = TAM_idea_Famine_4
+		#		}
+		#		not = {
+		#			has_country_flag = TAM_flag_Famine_has_end
+		#		}
+		#	}
+		#	timeout_effect = {
+		#		if = {
+		#			limit = { 
+		#				has_idea = TAM_idea_Famine_0
+		#			}
+		#			custom_effect_tooltip = TAM_decision_Famine_Crisis_good
+		#			remove_ideas = TAM_idea_Famine_0
+		#			add_timed_idea = {
+		#				idea = TAM_idea_Famine_end_good
+		#				days = 1087
+		#			}
+		#			
+		#		}
+		#		else_if = {
+		#			limit = { 
+		#				has_idea = TAM_idea_Famine_1
+		#			}
+		#			custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
+		#			remove_ideas = TAM_idea_Famine_1
+		#			add_timed_idea = {
+		#				idea = TAM_idea_Famine_end_bad_1
+		#				days = 1087
+		#			}
+		#		}
+		#		else_if = {
+		#			limit = { 
+		#				has_idea = TAM_idea_Famine_2
+		#			}
+		#			custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
+		#			remove_ideas = TAM_idea_Famine_2
+		#			add_timed_idea = {
+		#				idea = TAM_idea_Famine_end_bad_2
+		#				days = 1087
+		#			}
+		#		}
+		#		else_if = {
+		#			limit = { 
+		#				has_idea = TAM_idea_Famine_3
+		#			}
+		#			custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
+		#			remove_ideas = TAM_idea_Famine_3
+		#			add_timed_idea = {
+		#				idea = TAM_idea_Famine_end_bad_3
+		#				days = 1087
+		#			}
+		#		}
+		#		else_if = {
+		#			limit = { 
+		#				has_idea = TAM_idea_Famine_4
+		#			}
+		#			custom_effect_tooltip = TAM_decision_Famine_Crisis_not_good
+		#			remove_ideas = TAM_idea_Famine_4
+		#			add_timed_idea = {
+		#				idea = TAM_idea_Famine_end_bad
+		#				days = 1087
+		#			}
+		#			
+		#		}
+		#		set_country_flag = TAM_flag_Famine_has_end
+		#	}
+		#
 		#饥荒问题倒计时（小）程度变严重
-		TAM_decision_mission_Famine_Crisis_s = {
-			priority = 1000
-			icon = raj_risk_of_famine
-			days_mission_timeout = 120
-			#allowed = {
-			#	always = yes
-			#}
-			visible = {
-				not = {
-					OR = {
-						has_idea = TAM_idea_Famine_0
-						has_idea = TAM_idea_Famine_1
-						has_idea = TAM_idea_Famine_2
-						has_idea = TAM_idea_Famine_3
-						has_idea = TAM_idea_Famine_4
-					}
-				}
-			}
-			available = {
-				NOT = {
-					has_idea = TAM_idea_Famine_0
-					has_idea = TAM_idea_Famine_1
-					has_idea = TAM_idea_Famine_2
-					has_idea = TAM_idea_Famine_3
-					has_idea = TAM_idea_Famine_4
-				}
-			}
-			activation = {
-				OR = {
-					has_idea = TAM_idea_Famine_0
-					has_idea = TAM_idea_Famine_1
-					has_idea = TAM_idea_Famine_2
-					has_idea = TAM_idea_Famine_3
-					has_idea = TAM_idea_Famine_4
-				}
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-
-			timeout_effect = {
-				activate_mission = TAM_decision_mission_Famine_Crisis_s
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_wrost
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_end_bad
-					}
-				}
-				else = {
-					custom_effect_tooltip = TAM_decision_Famine_Crisis_bad
-					if = {
-						limit = {
-							has_idea = TAM_idea_Famine_3
-						}
-						swap_ideas = {
-							remove_idea = TAM_idea_Famine_3
-							add_idea = TAM_idea_Famine_4
-						}
-					}
-					else_if = {
-						limit = {
-							has_idea = TAM_idea_Famine_2
-						}
-						swap_ideas = {
-							remove_idea = TAM_idea_Famine_2
-							add_idea = TAM_idea_Famine_3
-						}
-					}
-					else_if = {
-						limit = {
-							has_idea = TAM_idea_Famine_1
-						}
-						swap_ideas = {
-							remove_idea = TAM_idea_Famine_1
-							add_idea = TAM_idea_Famine_2
-						}
-					}
-					else = {
-						swap_ideas = {
-							remove_idea = TAM_idea_Famine_0
-							add_idea = TAM_idea_Famine_1
-						}
-					}
-
-				}
-			}
-		}
-		#向国际市场购买粮食
-		TAM_decision_Famine_Crisis_respond_1 = {
-			icon = raj_risk_of_famine
-			cost = 15
-			days_remove = 45
-			available = {
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-			modifier = {
-				industrial_factory_donations = 7
-				weekly_manpower = 300
-				monthly_population = 0.75
-
-			}
-			
-			complete_effect = {
-				hidden_effect = {
-					add_to_variable = {
-						ubs_load = 100
-					}
-				}
-				custom_effect_tooltip = TAM_get_100_debt
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_s
-					days = 31
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_l
-					days = -31
-				}
-			}
-			remove_effect = {
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_3
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_3
-						add_idea = TAM_idea_Famine_2
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_2
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_2
-						add_idea = TAM_idea_Famine_1
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_1
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_1
-						add_idea = TAM_idea_Famine_0
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_3
-					}
-				}
-				else = {
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_s
-						days = 31
-					}
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_l
-						days = -31
-					}
-				}
-			}
-		}
-		#“征收”沿途运载货物
-		TAM_decision_Famine_Crisis_respond_2 = {
-			icon = raj_risk_of_famine
-			fire_only_once = yes
-			cost = 35
-			days_remove = 90
-			available = {
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-			modifier = {
-				production_speed_buildings_factor = 0.25
-				stability_weekly = 0.01
-			}
-			complete_effect = {
-				custom_effect_tooltip = TAM_decision_Famine_only_use_once
-				add_stability = -0.10
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_s
-					days = 61
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_l
-					days = -61
-				}
-			}
-			remove_effect = {
-				add_equipment_to_stockpile = {
-					type = train_equipment
-					amount = 25
-				}
-				add_equipment_to_stockpile = {
-					type = motorized_equipment
-					amount = 200
-				}
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_3
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_3
-						add_idea = TAM_idea_Famine_2
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_2
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_2
-						add_idea = TAM_idea_Famine_1
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_1
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_1
-						add_idea = TAM_idea_Famine_0
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_3
-					}
-				}
-				else = {
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_s
-						days = 31
-					}
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_l
-						days = -31
-					}
-				}
-			}
-		}
-		#确保最低保障
-		TAM_decision_Famine_Crisis_respond_3 = {
-			icon = raj_risk_of_famine
-			fire_only_once = yes
-			cost = 35
-			days_remove = 90
-			available = {
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-			modifier = {
-				production_speed_buildings_factor = 0.20
-				industrial_capacity_factory = 0.15
-				factory_energy_consumption = -0.15
-			}
-			complete_effect = {
-				custom_effect_tooltip = TAM_decision_Famine_only_use_once
-				add_stability = 0.05
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_s
-					days = 61
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_l
-					days = -61
-				}
-			}
-			remove_effect = {
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_3
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_3
-						add_idea = TAM_idea_Famine_2
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_2
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_2
-						add_idea = TAM_idea_Famine_1
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_1
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_1
-						add_idea = TAM_idea_Famine_0
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_3
-					}
-				}
-				else = {
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_s
-						days = 31
-					}
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_l
-						days = -31
-					}
-				}
-			}
-		}
-		#收拢受灾流民
-		TAM_decision_Famine_Crisis_respond_4 = {
-			icon = raj_risk_of_famine
-			fire_only_once = yes
-			cost = 35
-			days_remove = 90
-			available = {
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			ai_will_do = {
-				base = 50
-			}
-			complete_effect = {
-				custom_effect_tooltip = TAM_decision_Famine_only_use_once
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_s
-					days = 61
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_l
-					days = -61
-				}
-			}
-			remove_effect = {
-				random_core_state = {
-					add_manpower = 15000
-					add_extra_state_shared_building_slots = 1
-				}
-				random_core_state = {
-					add_manpower = 15000
-					add_extra_state_shared_building_slots = 1
-				}
-				random_core_state = {
-					add_manpower = 15000
-					add_extra_state_shared_building_slots = 1
-				}
-				random_core_state = {
-					add_manpower = 15000
-					add_extra_state_shared_building_slots = 1
-				}
-				
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_3
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_3
-						add_idea = TAM_idea_Famine_2
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_2
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_2
-						add_idea = TAM_idea_Famine_1
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_1
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_1
-						add_idea = TAM_idea_Famine_0
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_3
-					}
-				}
-				else = {
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_s
-						days = 31
-					}
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_l
-						days = -31
-					}
-				}
-			}
-		}
-		#请求人道主义援助
-		TAM_decision_Famine_Crisis_respond_5 = {
-			icon = raj_risk_of_famine
-			fire_only_once = yes
-			cost = 35
-			days_remove = 90
-			available = {
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			ai_will_do = {
-				base = 100
-			}
-			complete_effect = {
-				custom_effect_tooltip = TAM_decision_Famine_only_use_once
-				random_list = {
-					10 = {
-						hidden_effect = {
-							add_to_variable = {
-								ubs_save = 500
-							}
-						}
-						custom_effect_tooltip = TAM_get_500_income
-					}
-					10 = {
-						hidden_effect = {
-							add_to_variable = {
-								ubs_save = 400
-							}
-						}
-						custom_effect_tooltip = TAM_get_400_income
-					}
-					10 = {
-						hidden_effect = {
-							add_to_variable = {
-								ubs_save = 300
-							}
-						}
-						custom_effect_tooltip = TAM_get_300_income
-					}
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_s
-					days = 61
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_l
-					days = -61
-				}
-			}
-			modifier = {
-				stability_weekly = 0.02
-			}
-			remove_effect = {
-				capital_scope = {
-					add_dynamic_modifier = {
-						modifier = BRA_new_capital_modifier
-					}
-				}
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_3
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_3
-						add_idea = TAM_idea_Famine_2
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_2
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_2
-						add_idea = TAM_idea_Famine_1
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_1
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_1
-						add_idea = TAM_idea_Famine_0
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_3
-					}
-				}
-				else = {
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_s
-						days = 31
-					}
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_l
-						days = -31
-					}
-				}
-			}
-		}
-		#让军队垦殖
-		TAM_decision_Famine_Crisis_respond_6 = {
-			icon = raj_risk_of_famine
-			cost = 15
-			days_remove = 45
-			available = {
-				has_manpower > 999
-				not = {
-					has_country_flag = TAM_flag_Famine_has_end
-				}
-			}
-			ai_will_do = {
-				base = 10
-			}
-			complete_effect = {
-				add_manpower = -1000
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_s
-					days = 31
-				}
-				add_days_mission_timeout = {
-					mission = TAM_decision_mission_Famine_Crisis_l
-					days = -31
-				}
-			}
-			modifier = {
-				consumer_goods_factor = -0.15
-			}
-			remove_effect = {
-				add_manpower = 2000
-				if = {
-					limit = {
-						has_idea = TAM_idea_Famine_3
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_3
-						add_idea = TAM_idea_Famine_2
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_2
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_2
-						add_idea = TAM_idea_Famine_1
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_1
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_1
-						add_idea = TAM_idea_Famine_0
-					}
-				}
-				else_if = {
-					limit = {
-						has_idea = TAM_idea_Famine_4
-					}
-					swap_ideas = {
-						remove_idea = TAM_idea_Famine_4
-						add_idea = TAM_idea_Famine_3
-					}
-				}
-				else = {
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_s
-						days = 31
-					}
-					add_days_mission_timeout = {
-						mission = TAM_decision_mission_Famine_Crisis_l
-						days = -31
-					}
-				}
-			}
-		}
+	#	TAM_decision_mission_Famine_Crisis_s = {
+	#		priority = 1000
+	#		icon = raj_risk_of_famine
+	#		days_mission_timeout = 300
+	#		#allowed = {
+	#		#	always = yes
+	#		#}
+	#		visible = {
+	#			not = {
+	#				OR = {
+	#					has_idea = TAM_idea_Famine_0
+	#					has_idea = TAM_idea_Famine_1
+	#					has_idea = TAM_idea_Famine_2
+	#					has_idea = TAM_idea_Famine_3
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#			}
+	#		}
+	#		available = {
+	#			NOT = {
+	#				has_idea = TAM_idea_Famine_0
+	#				has_idea = TAM_idea_Famine_1
+	#				has_idea = TAM_idea_Famine_2
+	#				has_idea = TAM_idea_Famine_3
+	#				has_idea = TAM_idea_Famine_4
+	#			}
+	#		}
+	#		activation = {
+	#			OR = {
+	#				has_idea = TAM_idea_Famine_0
+	#				has_idea = TAM_idea_Famine_1
+	#				has_idea = TAM_idea_Famine_2
+	#				has_idea = TAM_idea_Famine_3
+	#				has_idea = TAM_idea_Famine_4
+	#			}
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+#
+	#		timeout_effect = {
+	#			activate_mission = TAM_decision_mission_Famine_Crisis_s
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				custom_effect_tooltip = TAM_decision_Famine_Crisis_wrost
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_end_bad
+	#				}
+	#			}
+	#			else = {
+	#				custom_effect_tooltip = TAM_decision_Famine_Crisis_bad
+	#				if = {
+	#					limit = {
+	#						has_idea = TAM_idea_Famine_3
+	#					}
+	#					swap_ideas = {
+	#						remove_idea = TAM_idea_Famine_3
+	#						add_idea = TAM_idea_Famine_4
+	#					}
+	#				}
+	#				else_if = {
+	#					limit = {
+	#						has_idea = TAM_idea_Famine_2
+	#					}
+	#					swap_ideas = {
+	#						remove_idea = TAM_idea_Famine_2
+	#						add_idea = TAM_idea_Famine_3
+	#					}
+	#				}
+	#				else_if = {
+	#					limit = {
+	#						has_idea = TAM_idea_Famine_1
+	#					}
+	#					swap_ideas = {
+	#						remove_idea = TAM_idea_Famine_1
+	#						add_idea = TAM_idea_Famine_2
+	#					}
+	#				}
+	#				else = {
+	#					swap_ideas = {
+	#						remove_idea = TAM_idea_Famine_0
+	#						add_idea = TAM_idea_Famine_1
+	#					}
+	#				}
+#
+	#			}
+	#		}
+	#	}
+	#	#向国际市场购买粮食
+	#	TAM_decision_Famine_Crisis_respond_1 = {
+	#		icon = raj_risk_of_famine
+	#		cost = 15
+	#		days_remove = 45
+	#		available = {
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#		modifier = {
+	#			industrial_factory_donations = 7
+	#			weekly_manpower = 300
+	#			monthly_population = 0.75
+#
+	#		}
+	#		
+	#		complete_effect = {
+	#			hidden_effect = {
+	#				add_to_variable = {
+	#					ubs_load = 100
+	#				}
+	#			}
+	#			custom_effect_tooltip = TAM_get_100_debt
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_s
+	#				days = 31
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_l
+	#				days = -31
+	#			}
+	#		}
+	#		remove_effect = {
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_3
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_3
+	#					add_idea = TAM_idea_Famine_2
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_2
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_2
+	#					add_idea = TAM_idea_Famine_1
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_1
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_1
+	#					add_idea = TAM_idea_Famine_0
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_3
+	#				}
+	#			}
+	#			else = {
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_s
+	#					days = 31
+	#				}
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_l
+	#					days = -31
+	#				}
+	#			}
+	#		}
+	#	}
+	#	#“征收”沿途运载货物
+	#	TAM_decision_Famine_Crisis_respond_2 = {
+	#		icon = raj_risk_of_famine
+	#		fire_only_once = yes
+	#		cost = 35
+	#		days_remove = 90
+	#		available = {
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#		modifier = {
+	#			production_speed_buildings_factor = 0.25
+	#			stability_weekly = 0.01
+	#		}
+	#		complete_effect = {
+	#			custom_effect_tooltip = TAM_decision_Famine_only_use_once
+	#			add_stability = -0.10
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_s
+	#				days = 61
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_l
+	#				days = -61
+	#			}
+	#		}
+	#		remove_effect = {
+	#			add_equipment_to_stockpile = {
+	#				type = train_equipment
+	#				amount = 25
+	#			}
+	#			add_equipment_to_stockpile = {
+	#				type = motorized_equipment
+	#				amount = 200
+	#			}
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_3
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_3
+	#					add_idea = TAM_idea_Famine_2
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_2
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_2
+	#					add_idea = TAM_idea_Famine_1
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_1
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_1
+	#					add_idea = TAM_idea_Famine_0
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_3
+	#				}
+	#			}
+	#			else = {
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_s
+	#					days = 31
+	#				}
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_l
+	#					days = -31
+	#				}
+	#			}
+	#		}
+	#	}
+	#	#确保最低保障
+	#	TAM_decision_Famine_Crisis_respond_3 = {
+	#		icon = raj_risk_of_famine
+	#		fire_only_once = yes
+	#		cost = 35
+	#		days_remove = 90
+	#		available = {
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#		modifier = {
+	#			production_speed_buildings_factor = 0.20
+	#			industrial_capacity_factory = 0.15
+	#			factory_energy_consumption = -0.15
+	#		}
+	#		complete_effect = {
+	#			custom_effect_tooltip = TAM_decision_Famine_only_use_once
+	#			add_stability = 0.05
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_s
+	#				days = 61
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_l
+	#				days = -61
+	#			}
+	#		}
+	#		remove_effect = {
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_3
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_3
+	#					add_idea = TAM_idea_Famine_2
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_2
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_2
+	#					add_idea = TAM_idea_Famine_1
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_1
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_1
+	#					add_idea = TAM_idea_Famine_0
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_3
+	#				}
+	#			}
+	#			else = {
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_s
+	#					days = 31
+	#				}
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_l
+	#					days = -31
+	#				}
+	#			}
+	#		}
+	#	}
+	#	#收拢受灾流民
+	#	TAM_decision_Famine_Crisis_respond_4 = {
+	#		icon = raj_risk_of_famine
+	#		fire_only_once = yes
+	#		cost = 35
+	#		days_remove = 90
+	#		available = {
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 50
+	#		}
+	#		complete_effect = {
+	#			custom_effect_tooltip = TAM_decision_Famine_only_use_once
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_s
+	#				days = 61
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_l
+	#				days = -61
+	#			}
+	#		}
+	#		remove_effect = {
+	#			random_core_state = {
+	#				add_manpower = 15000
+	#				add_extra_state_shared_building_slots = 1
+	#			}
+	#			random_core_state = {
+	#				add_manpower = 15000
+	#				add_extra_state_shared_building_slots = 1
+	#			}
+	#			random_core_state = {
+	#				add_manpower = 15000
+	#				add_extra_state_shared_building_slots = 1
+	#			}
+	#			random_core_state = {
+	#				add_manpower = 15000
+	#				add_extra_state_shared_building_slots = 1
+	#			}
+	#			
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_3
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_3
+	#					add_idea = TAM_idea_Famine_2
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_2
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_2
+	#					add_idea = TAM_idea_Famine_1
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_1
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_1
+	#					add_idea = TAM_idea_Famine_0
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_3
+	#				}
+	#			}
+	#			else = {
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_s
+	#					days = 31
+	#				}
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_l
+	#					days = -31
+	#				}
+	#			}
+	#		}
+	#	}
+	#	#请求人道主义援助
+	#	TAM_decision_Famine_Crisis_respond_5 = {
+	#		icon = raj_risk_of_famine
+	#		fire_only_once = yes
+	#		cost = 35
+	#		days_remove = 90
+	#		available = {
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 100
+	#		}
+	#		complete_effect = {
+	#			custom_effect_tooltip = TAM_decision_Famine_only_use_once
+	#			random_list = {
+	#				10 = {
+	#					hidden_effect = {
+	#						add_to_variable = {
+	#							ubs_save = 500
+	#						}
+	#					}
+	#					custom_effect_tooltip = TAM_get_500_income
+	#				}
+	#				10 = {
+	#					hidden_effect = {
+	#						add_to_variable = {
+	#							ubs_save = 400
+	#						}
+	#					}
+	#					custom_effect_tooltip = TAM_get_400_income
+	#				}
+	#				10 = {
+	#					hidden_effect = {
+	#						add_to_variable = {
+	#							ubs_save = 300
+	#						}
+	#					}
+	#					custom_effect_tooltip = TAM_get_300_income
+	#				}
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_s
+	#				days = 61
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_l
+	#				days = -61
+	#			}
+	#		}
+	#		modifier = {
+	#			stability_weekly = 0.02
+	#		}
+	#		remove_effect = {
+	#			capital_scope = {
+	#				add_dynamic_modifier = {
+	#					modifier = BRA_new_capital_modifier
+	#				}
+	#			}
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_3
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_3
+	#					add_idea = TAM_idea_Famine_2
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_2
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_2
+	#					add_idea = TAM_idea_Famine_1
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_1
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_1
+	#					add_idea = TAM_idea_Famine_0
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_3
+	#				}
+	#			}
+	#			else = {
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_s
+	#					days = 31
+	#				}
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_l
+	#					days = -31
+	#				}
+	#			}
+	#		}
+	#	}
+	#	#让军队垦殖
+	#	TAM_decision_Famine_Crisis_respond_6 = {
+	#		icon = raj_risk_of_famine
+	#		cost = 15
+	#		days_remove = 45
+	#		available = {
+	#			has_manpower > 999
+	#			not = {
+	#				has_country_flag = TAM_flag_Famine_has_end
+	#			}
+	#		}
+	#		ai_will_do = {
+	#			base = 10
+	#		}
+	#		complete_effect = {
+	#			add_manpower = -1000
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_s
+	#				days = 31
+	#			}
+	#			add_days_mission_timeout = {
+	#				mission = TAM_decision_mission_Famine_Crisis_l
+	#				days = -31
+	#			}
+	#		}
+	#		modifier = {
+	#			consumer_goods_factor = -0.15
+	#		}
+	#		remove_effect = {
+	#			add_manpower = 2000
+	#			if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_3
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_3
+	#					add_idea = TAM_idea_Famine_2
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_2
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_2
+	#					add_idea = TAM_idea_Famine_1
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_1
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_1
+	#					add_idea = TAM_idea_Famine_0
+	#				}
+	#			}
+	#			else_if = {
+	#				limit = {
+	#					has_idea = TAM_idea_Famine_4
+	#				}
+	#				swap_ideas = {
+	#					remove_idea = TAM_idea_Famine_4
+	#					add_idea = TAM_idea_Famine_3
+	#				}
+	#			}
+	#			else = {
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_s
+	#					days = 31
+	#				}
+	#				add_days_mission_timeout = {
+	#					mission = TAM_decision_mission_Famine_Crisis_l
+	#					days = -31
+	#				}
+	#			}
+	#		}
+	#	}
 	}
 
 #美浦政治倾轧
@@ -3977,6 +4632,10 @@ TAM_foreign_ministry = {
 			}
 			ai_will_do = {
 				base = 0
+				modifier = {
+					has_war = yes
+					add = 15
+				}
 			}
 			days_remove = 100
 			days_re_enable = 100
@@ -4014,6 +4673,10 @@ TAM_foreign_ministry = {
 			}
 			ai_will_do = {
 				base = 0
+				modifier = {
+					has_war = yes
+					add = 15
+				}
 			}
 			days_remove = 100
 			days_re_enable = 100
@@ -4059,7 +4722,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4106,7 +4769,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4153,7 +4816,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4200,7 +4863,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4247,7 +4910,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4294,7 +4957,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4341,7 +5004,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4388,7 +5051,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4435,7 +5098,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4482,7 +5145,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4529,7 +5192,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4576,7 +5239,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4623,7 +5286,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4670,7 +5333,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4717,7 +5380,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4764,7 +5427,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4811,7 +5474,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4858,7 +5521,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4905,7 +5568,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4952,7 +5615,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -4999,7 +5662,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -5046,7 +5709,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -5093,7 +5756,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -5140,7 +5803,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}
@@ -5187,7 +5850,7 @@ TAM_foreign_ministry = {
 				ai_will_do = {
 					base = 0
 					modifier = {
-						has_army_experience > 25
+						has_army_experience > 40
 						add = 100
 					}
 				}

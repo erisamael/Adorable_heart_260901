@@ -168,6 +168,42 @@ defined_text = {##标题（城市名）
 		trigger = { state = 624 }
 		localization_key = Adorable_heart_city_story_title_heiye
 	}
+# 列宁格勒
+	text = {
+		trigger = {
+			state = 195
+			owner = {
+				tag = SOV
+				has_government = communism
+				is_subject = no
+			}
+		}
+		localization_key = Adorable_heart_city_story_title_lngl_SOV
+	}
+# 木之本格勒
+	text = {
+		trigger = {
+			state = 217
+			owner = {
+				tag = SOV
+				has_government = communism
+				is_subject = no
+			}
+		}
+		localization_key = Adorable_heart_city_story_title_clj_SOV
+	}
+# 新西伯利亚
+	text = {
+		trigger = {
+			state = 570
+			owner = {
+				tag = SOV
+				has_government = communism
+				is_subject = no
+			}
+		}
+		localization_key = Adorable_heart_city_story_title_Novosibirsk_SOV
+	}
 #  通用
 	text = {
 		localization_key = Adorable_heart_city_story_title_generic
@@ -386,6 +422,32 @@ defined_text = {##文字介绍
 		trigger = { state = 624 }
 		localization_key = Adorable_heart_city_story_desc_heiye
 	}
+# 列宁格勒
+	text = {
+		trigger = {
+			state = 195
+		}
+		localization_key = Adorable_heart_city_story_desc_lngl
+	}
+# 木之本格勒
+	text = {
+		trigger = {
+			state = 217
+		}
+		localization_key = Adorable_heart_city_story_desc_clj
+	}
+# 新西伯利亚
+	text = {
+		trigger = {
+			state = 570
+			owner = {
+				tag = SOV
+				has_government = communism
+				is_subject = no
+			}
+		}
+		localization_key = Adorable_heart_city_story_desc_Novosibirsk_SOV
+	}
 #  通用
 	text = {
 		localization_key = Adorable_heart_city_story_desc_generic
@@ -487,6 +549,27 @@ defined_text = {##图片
 		}
 		localization_key = GFX_EyeofTwilight_city_pic
 	}
+# 列宁格勒
+	text = {
+		trigger = {
+			state = 195
+		}
+		localization_key = GFX_lngl_city_pic
+	}
+# 木之本格勒
+	text = {
+		trigger = {
+			state = 217
+		}
+		localization_key = GFX_clj_city_pic
+	}
+# 新西伯利亚
+	text = {
+		trigger = {
+			state = 570
+		}
+		localization_key = GFX_Novosibirsk_city_pic
+	}
 #  通用
 	text = {
 		localization_key = GFX_Generic_city_pic
@@ -498,7 +581,7 @@ defined_text = {##标题（城市名）
 # 雅努萨波利斯
 	text = {
 		trigger = {
-			state = 822
+			state = 289
 		}
 		localization_key = Adorable_heart_city_story_title_Janusopolis
 	}
@@ -520,7 +603,7 @@ defined_text = {##文字介绍
 # 雅努萨波利斯
 	text = {
 		trigger = {
-			state = 822
+			state = 289
 		}
 		localization_key = Adorable_heart_city_story_desc_Janusopolis
 	}
@@ -542,7 +625,7 @@ defined_text = {##图片
 # 雅努萨波利斯
 	text = {
 		trigger = {
-			state = 822
+			state = 289
 		}
 		localization_key = GFX_Janusopolis_city_pic
 	}

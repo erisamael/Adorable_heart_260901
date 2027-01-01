@@ -5,8 +5,15 @@ state = {
 	state_category = zero
 
 	history = {
+		set_state_flag = Soviet_union_state_area
+		set_state_flag = is_RUS_state_area
 		owner = SOV
 		add_core_of = SOV
+			buildings = {
+				12207 = {
+					naval_base = 1
+				}
+			}
 	}
 
 	provinces = {

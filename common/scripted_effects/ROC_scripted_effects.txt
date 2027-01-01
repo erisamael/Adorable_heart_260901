@@ -2892,7 +2892,6 @@ ROC_policy_delete_card = {  ##删除某个政策卡
 	if = {
 		limit = { is_in_array = { ROC_policy_unlock_card_array_true = card_to_delete } }
 		remove_from_array = { ROC_policy_unlock_card_array_true = card_to_delete }
-		add_to_array = { ROC_policy_unlock_card_array_true = 0 }
 	}
 	if = {
 		limit = { is_in_array = { ROC_policy_select_card_Military_array = card_to_delete } }
@@ -2917,7 +2916,6 @@ ROC_policy_delete_card = {  ##删除某个政策卡
 	if = {
 		limit = { is_in_array = { ROC_policy_unlock_card_array = card_to_delete } }
 		remove_from_array = { ROC_policy_unlock_card_array = card_to_delete }
-		add_to_array = { ROC_policy_unlock_card_array = 0 }
 	}
 }
 
@@ -3031,7 +3029,7 @@ ROC_monthly_check_effect = {
 		limit = {
 			CHI = { exists = no }
 			608 = { is_controlled_by = ROOT }
-			has_country_flag = Nanjing_evnt_over
+			has_country_flag = Nanjing_event_over
 		}
 		country_event = {#北伐胜利！
 			id = roc.89
@@ -3076,6 +3074,14 @@ ROC_monthly_check_effect = {
 					}
 					has_idea = ROC_Hu_Zongnan_idea
 				}
+				country_event = {
+					id = roc.308
+					days = 7
+				}
+				country_event = {
+					id = roc.309
+					days = 21
+				}
 			}
 			else_if = {
 				limit = {
@@ -3096,6 +3102,10 @@ ROC_monthly_check_effect = {
 						character = ROC_Chen
 					}
 				}
+				country_event = {
+					id = roc.374
+					days = 7
+				}
 			}
 			else_if = {
 				limit = {
@@ -3103,6 +3113,14 @@ ROC_monthly_check_effect = {
 						ruling_only = yes
 						character = ROC_Hu_Zongnan
 					}
+				}
+				country_event = {
+					id = roc.443
+					days = 7
+				}
+				country_event = {
+					id = roc.416
+					days = 14
 				}
 			}
 			else_if = {
@@ -3112,6 +3130,14 @@ ROC_monthly_check_effect = {
 						character = ROC_Tangtang
 					}
 				}
+				country_event = {
+					id = roc.443
+					days = 7
+				}
+				country_event = {
+					id = roc.416
+					days = 14
+				}
 			}
 			else_if = {
 				limit = {
@@ -3119,6 +3145,14 @@ ROC_monthly_check_effect = {
 						ruling_only = yes
 						character = ROC_Herrscher_of_Sentience
 					}
+				}
+				country_event = {
+					id = roc.443
+					days = 7
+				}
+				country_event = {
+					id = roc.416
+					days = 14
 				}
 			}
 		}
@@ -3138,6 +3172,13 @@ ROC_monthly_check_effect = {
 		ROC_PCC_event_modifier_effect = yes
 	}
 	ROC_PCC_modifier_effect = yes
+	if = {
+		limit = {
+			has_global_flag = ROC_Whampoa_party_win
+			has_country_flag = ROC_whampoa_init
+		}
+		ROC_whampoa_monthly_effect = yes
+	}
 	##PRC###
 	if = {
 		limit = { not = { has_global_flag = ROC_win_PRC } }
@@ -3145,7 +3186,7 @@ ROC_monthly_check_effect = {
 			limit = {
 				PRC = { exists = no }
 				650 = { is_controlled_by = ROOT }
-				has_country_flag = Nanjing_evnt_over
+				has_country_flag = Nanjing_event_over
 			}
 			set_global_flag = ROC_win_PRC
 			if = {
@@ -3181,6 +3222,10 @@ ROC_monthly_check_effect = {
 					}
 					has_idea = ROC_Hu_Zongnan_idea
 				}
+				country_event = {
+					id = roc.317
+					days = 7
+				}
 			}
 			else_if = {
 				limit = {
@@ -3201,6 +3246,10 @@ ROC_monthly_check_effect = {
 						character = ROC_Chen
 					}
 				}
+				country_event = {
+					id = roc.373
+					days = 14
+				}
 			}
 			else_if = {
 				limit = {
@@ -3208,6 +3257,10 @@ ROC_monthly_check_effect = {
 						ruling_only = yes
 						character = ROC_Hu_Zongnan
 					}
+				}
+				country_event = {
+					id = roc.415
+					days = 7
 				}
 			}
 			else_if = {
@@ -3217,6 +3270,10 @@ ROC_monthly_check_effect = {
 						character = ROC_Tangtang
 					}
 				}
+				country_event = {
+					id = roc.415
+					days = 7
+				}
 			}
 			else_if = {
 				limit = {
@@ -3224,6 +3281,10 @@ ROC_monthly_check_effect = {
 						ruling_only = yes
 						character = ROC_Herrscher_of_Sentience
 					}
+				}
+				country_event = {
+					id = roc.415
+					days = 7
 				}
 			}
 		}
@@ -4067,6 +4128,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 1 }
 			set_variable = { ROC_collection_random_last_id = 1 }
+			set_variable = { ROC_collection_new_id_var = 1 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4082,6 +4145,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 2 }
 			set_variable = { ROC_collection_random_last_id = 2 }
+			set_variable = { ROC_collection_new_id_var = 2 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4097,6 +4162,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 3 }
 			set_variable = { ROC_collection_random_last_id = 3 }
+			set_variable = { ROC_collection_new_id_var = 3 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4112,6 +4179,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 4 }
 			set_variable = { ROC_collection_random_last_id = 4 }
+			set_variable = { ROC_collection_new_id_var = 4 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4127,6 +4196,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 5 }
 			set_variable = { ROC_collection_random_last_id = 5 }
+			set_variable = { ROC_collection_new_id_var = 5 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4142,6 +4213,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 6 }
 			set_variable = { ROC_collection_random_last_id = 6 }
+			set_variable = { ROC_collection_new_id_var = 6 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4157,6 +4230,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 7 }
 			set_variable = { ROC_collection_random_last_id = 7 }
+			set_variable = { ROC_collection_new_id_var = 7 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4172,6 +4247,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 8 }
 			set_variable = { ROC_collection_random_last_id = 8 }
+			set_variable = { ROC_collection_new_id_var = 8 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4187,6 +4264,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 9 }
 			set_variable = { ROC_collection_random_last_id = 9 }
+			set_variable = { ROC_collection_new_id_var = 9 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4202,6 +4281,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 10 }
 			set_variable = { ROC_collection_random_last_id = 10 }
+			set_variable = { ROC_collection_new_id_var = 10 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4217,6 +4298,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 11 }
 			set_variable = { ROC_collection_random_last_id = 11 }
+			set_variable = { ROC_collection_new_id_var = 11 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4232,6 +4315,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 12 }
 			set_variable = { ROC_collection_random_last_id = 12 }
+			set_variable = { ROC_collection_new_id_var = 12 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4247,6 +4332,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 13 }
 			set_variable = { ROC_collection_random_last_id = 13 }
+			set_variable = { ROC_collection_new_id_var = 13 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4262,6 +4349,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 14 }
 			set_variable = { ROC_collection_random_last_id = 14 }
+			set_variable = { ROC_collection_new_id_var = 14 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4277,6 +4366,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 15 }
 			set_variable = { ROC_collection_random_last_id = 15 }
+			set_variable = { ROC_collection_new_id_var = 15 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4292,6 +4383,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 16 }
 			set_variable = { ROC_collection_random_last_id = 16 }
+			set_variable = { ROC_collection_new_id_var = 16 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4307,6 +4400,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 17 }
 			set_variable = { ROC_collection_random_last_id = 17 }
+			set_variable = { ROC_collection_new_id_var = 17 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4322,6 +4417,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 18 }
 			set_variable = { ROC_collection_random_last_id = 18 }
+			set_variable = { ROC_collection_new_id_var = 18 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4337,6 +4434,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 19 }
 			set_variable = { ROC_collection_random_last_id = 19 }
+			set_variable = { ROC_collection_new_id_var = 19 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4352,6 +4451,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 20 }
 			set_variable = { ROC_collection_random_last_id = 20 }
+			set_variable = { ROC_collection_new_id_var = 20 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4367,6 +4468,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 21 }
 			set_variable = { ROC_collection_random_last_id = 21 }
+			set_variable = { ROC_collection_new_id_var = 21 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4382,6 +4485,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 22 }
 			set_variable = { ROC_collection_random_last_id = 22 }
+			set_variable = { ROC_collection_new_id_var = 22 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4397,6 +4502,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 23 }
 			set_variable = { ROC_collection_random_last_id = 23 }
+			set_variable = { ROC_collection_new_id_var = 23 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4412,6 +4519,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 24 }
 			set_variable = { ROC_collection_random_last_id = 24 }
+			set_variable = { ROC_collection_new_id_var = 24 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4427,6 +4536,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 25 }
 			set_variable = { ROC_collection_random_last_id = 25 }
+			set_variable = { ROC_collection_new_id_var = 25 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4442,6 +4553,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 26 }
 			set_variable = { ROC_collection_random_last_id = 26 }
+			set_variable = { ROC_collection_new_id_var = 26 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4457,6 +4570,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 27 }
 			set_variable = { ROC_collection_random_last_id = 27 }
+			set_variable = { ROC_collection_new_id_var = 27 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4472,6 +4587,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 28 }
 			set_variable = { ROC_collection_random_last_id = 28 }
+			set_variable = { ROC_collection_new_id_var = 28 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4487,6 +4604,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 29 }
 			set_variable = { ROC_collection_random_last_id = 29 }
+			set_variable = { ROC_collection_new_id_var = 29 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4502,6 +4621,8 @@ ROC_collection_gain_random_one = {
 			}
 			add_to_array = { KMT_collection_unusing_array = 30 }
 			set_variable = { ROC_collection_random_last_id = 30 }
+			set_variable = { ROC_collection_new_id_var = 30 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 			set_temp_variable = { temp_ROC_gain_random_ok = 1 }
 		}
@@ -4512,9 +4633,15 @@ ROC_collection_gain_random_one = {
 			limit = { NOT = { is_in_array = { KMT_collection_unusing_array = 30 } } }
 			add_to_array = { KMT_collection_unusing_array = 30 }
 			set_variable = { ROC_collection_random_last_id = 30 }
+			set_variable = { ROC_collection_new_id_var = 30 }
+			ROC_collection_gain_effect = yes
 			ROC_collection_passive_idea_check = yes
 		}
-		else = { add_to_variable = { ROC_collection_using_num^30 = 1 } }
+		else = {
+			add_to_variable = { ROC_collection_using_num^30 = 1 }
+			set_variable = { ROC_collection_new_id_var = 30 }
+			ROC_collection_gain_effect = yes
+		}
 	}
 }
 
@@ -4898,7 +5025,7 @@ ROC_collection_proactive_effect = {
 		random_list = {
 			50 = {
 				random_navy_leader = {
-					add_trait = naval_lineage
+					add_trait = { trait = naval_lineage }
 					character = { save_global_event_target_as = ROC_collection_14_leader }
 				}
 				## 弹窗（编号3：海军血统）——用 ROOT 切回本国作用域
@@ -4914,7 +5041,7 @@ ROC_collection_proactive_effect = {
 			}
 			50 = {
 				random_army_leader = {
-					add_trait = career_officer
+					add_trait = { trait = career_officer }
 					character = { save_global_event_target_as = ROC_collection_14_leader }
 				}
 				## 弹窗（编号4：职业军官）——用 ROOT 切回本国作用域
@@ -5402,6 +5529,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 31 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 31 }
 						factor = 0
 					}
@@ -5418,6 +5552,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 32 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 32 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5440,6 +5581,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 33 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 33 }
 						factor = 0
 					}
@@ -5456,6 +5604,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 34 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 34 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5478,6 +5633,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 35 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 35 }
 						factor = 0
 					}
@@ -5494,6 +5656,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 36 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 36 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5516,6 +5685,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 38 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 38 }
 						factor = 0
 					}
@@ -5532,6 +5708,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 39 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 39 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5554,6 +5737,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 40 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 40 }
 						factor = 0
 					}
@@ -5570,6 +5760,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 41 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 41 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5592,6 +5789,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 42 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 42 }
 						factor = 0
 					}
@@ -5608,6 +5812,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 43 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 43 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5630,6 +5841,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 44 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 44 }
 						factor = 0
 					}
@@ -5646,6 +5864,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 45 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 45 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5668,6 +5893,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 46 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 46 }
 						factor = 0
 					}
@@ -5684,6 +5916,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 47 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 47 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -5706,6 +5945,13 @@ ROC_Collection_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 48 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 48 }
 						factor = 0
 					}
@@ -5722,6 +5968,13 @@ ROC_Collection_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 49 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 49 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6006,6 +6259,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 31 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 31 }
 						factor = 0
 					}
@@ -6022,6 +6282,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 32 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 32 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6044,6 +6311,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 33 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 33 }
 						factor = 0
 					}
@@ -6060,6 +6334,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 34 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 34 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6082,6 +6363,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 35 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 35 }
 						factor = 0
 					}
@@ -6098,6 +6386,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 36 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 36 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6120,6 +6415,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 38 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 38 }
 						factor = 0
 					}
@@ -6136,6 +6438,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 39 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 39 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6158,6 +6467,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 40 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 40 }
 						factor = 0
 					}
@@ -6174,6 +6490,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 41 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 41 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6196,6 +6519,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 42 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 42 }
 						factor = 0
 					}
@@ -6212,6 +6542,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 43 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 43 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6234,6 +6571,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 44 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 44 }
 						factor = 0
 					}
@@ -6250,6 +6594,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 45 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 45 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6272,6 +6623,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 46 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 46 }
 						factor = 0
 					}
@@ -6288,6 +6646,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 47 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 47 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6310,6 +6675,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 						factor = 0
 					}
 					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 48 }
+						}
+						factor = 0
+					}
+					modifier = {
 						is_in_array = { KMT_spnode_shop_goods_array = 48 }
 						factor = 0
 					}
@@ -6326,6 +6698,13 @@ ROC_Collection_sp_shop_refresh_effect = {
 				10 = {
 					modifier = {
 						is_in_array = { ROC_collection_coin_box = 49 }
+						factor = 0
+					}
+					modifier = {
+						AND = {
+							has_variable = ROC_coin_new_var
+							check_variable = { ROC_coin_new_var = 49 }
+						}
 						factor = 0
 					}
 					modifier = {
@@ -6941,3 +7320,1353 @@ ROC_army_modifier_tt = {
 	}
 }
 
+# ============================================================
+# ROC 农历（领导人 ROC_Chen 时的赤霄纪年用）
+# 与 CHI 同款：常量表 + 日推进状态机
+# ============================================================
+
+ROC_lunar_build_table = {
+	clear_array = ROC_lunar_tbl
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 115 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 119 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 118 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 116 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 14 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 19 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 117 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 115 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 20 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 18 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 10 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 11 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 16 }
+	add_to_array = { ROC_lunar_tbl = 105 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 109 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 101 }
+	add_to_array = { ROC_lunar_tbl = 2 }
+	add_to_array = { ROC_lunar_tbl = 103 }
+	add_to_array = { ROC_lunar_tbl = 4 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 106 }
+	add_to_array = { ROC_lunar_tbl = 7 }
+	add_to_array = { ROC_lunar_tbl = 108 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 112 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+	add_to_array = { ROC_lunar_tbl = 1 }
+	add_to_array = { ROC_lunar_tbl = 102 }
+	add_to_array = { ROC_lunar_tbl = 3 }
+	add_to_array = { ROC_lunar_tbl = 104 }
+	add_to_array = { ROC_lunar_tbl = 5 }
+	add_to_array = { ROC_lunar_tbl = 6 }
+	add_to_array = { ROC_lunar_tbl = 107 }
+	add_to_array = { ROC_lunar_tbl = 8 }
+	add_to_array = { ROC_lunar_tbl = 9 }
+	add_to_array = { ROC_lunar_tbl = 110 }
+	add_to_array = { ROC_lunar_tbl = 111 }
+	add_to_array = { ROC_lunar_tbl = 12 }
+	add_to_array = { ROC_lunar_tbl = 0 }
+}
+
+# 读当前槽：解出当月天数与月码（每月只跑一次）
+ROC_lunar_read_slot = {
+	set_variable = { ROC_lunar_mkey = ROC_lunar_tbl^ROC_lunar_pos }
+	set_variable = { ROC_lunar_mlen = 29 }
+	if = {
+		limit = { check_variable = { ROC_lunar_mkey > 100 } }
+		subtract_from_variable = { ROC_lunar_mkey = 100 }
+		set_variable = { ROC_lunar_mlen = 30 }
+	}
+}
+
+# 每天：日加一，跨月才进位到下一槽
+ROC_lunar_daily_effect = {
+	add_to_variable = { ROC_lunar_day = 1 }
+	if = {
+		limit = { check_variable = { ROC_lunar_day > ROC_lunar_mlen } }
+		set_variable = { ROC_lunar_day = 1 }
+		add_to_variable = { ROC_lunar_pos = 1 }
+		if = {
+			limit = { check_variable = { ROC_lunar_tbl^ROC_lunar_pos = 0 } }
+			add_to_variable = { ROC_lunar_pos = 1 }
+		}
+		ROC_lunar_read_slot = yes
+		#农历正月初一 = 农历新年
+		if = {
+			limit = { check_variable = { ROC_lunar_mkey = 1 } }
+			#赤霄纪年已开始就先 +1（农历年，正月初一换年）
+			if = {
+				limit = {
+					has_variable = ROC_chixiao_era
+					check_variable = { ROC_chixiao_era > 0 }
+				}
+				add_to_variable = { ROC_chixiao_era = 1 }
+			}
+			#统一后次年农历新年（第 1 个正月初一）：赤霄元年
+			if = {
+				limit = { has_variable = ROC_reunit_lunar_years }
+				add_to_variable = { ROC_reunit_lunar_years = 1 }
+				if = {
+					limit = { NOT = { check_variable = { ROC_reunit_lunar_years < 1 } } }
+					set_variable = { ROC_chixiao_era = 1 }
+					clear_variable = ROC_reunit_lunar_years
+					if = {
+						limit = {
+							has_country_leader = {
+								character = ROC_Chen
+								ruling_only = yes
+							}
+						}
+						set_country_flag = use_era_name_ROC
+					}
+				}
+			}
+		}
+	}
+}
+
+# ========================================================
+# 蒋巾帼右线：新生活社会改造总览
+# ========================================================
+ROC_social_reform_init_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = ROC_social_reform_init } }
+		set_country_flag = ROC_social_reform_init
+		set_variable = { ROC_sr_youth_force = 35 }
+		# 四界初始旧病灶（0~100，越低越好）
+		set_variable = { ROC_sr_rural_disease = 75 }
+		set_variable = { ROC_sr_youth_disease = 65 }
+		set_variable = { ROC_sr_business_disease = 80 }
+		set_variable = { ROC_sr_military_disease = 70 }
+		# 四界初始改造度（0~上限，越高越好）
+		set_variable = { ROC_sr_rural_reform = 15 }
+		set_variable = { ROC_sr_youth_reform = 20 }
+		set_variable = { ROC_sr_business_reform = 10 }
+		set_variable = { ROC_sr_military_reform = 15 }
+	}
+	ROC_social_reform_recalc_effect = yes
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = ROC_social_reform_modifier } }
+		}
+		add_dynamic_modifier = { modifier = ROC_social_reform_modifier }
+	}
+}
+
+ROC_social_reform_recalc_effect = {
+	# 计算各领域改造上限（未破局时受制于旧势力，完成对应破局国策后解锁至100）
+	if = {
+		limit = {
+			OR = {
+				has_completed_focus = ROC_focus_crackdown_on_despotic_landlords
+				has_country_flag = ROC_sr_rural_cap_unlocked
+			}
+		}
+		set_variable = { ROC_sr_rural_cap = 100 }
+	}
+	else = {
+		set_variable = { ROC_sr_rural_cap = 65 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_completed_focus = ROC_focus_paramilitary_youth_corps
+				has_country_flag = ROC_sr_youth_cap_unlocked
+			}
+		}
+		set_variable = { ROC_sr_youth_cap = 100 }
+	}
+	else = {
+		set_variable = { ROC_sr_youth_cap = 70 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_completed_focus = ROC_focus_swat_flies_and_strike_tigers
+				has_country_flag = ROC_sr_business_cap_unlocked
+			}
+		}
+		set_variable = { ROC_sr_business_cap = 100 }
+	}
+	else = {
+		set_variable = { ROC_sr_business_cap = 60 }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_completed_focus = ROC_focus_crackdown_on_military_factions
+				has_country_flag = ROC_sr_military_cap_unlocked
+			}
+		}
+		set_variable = { ROC_sr_military_cap = 100 }
+	}
+	else = {
+		set_variable = { ROC_sr_military_cap = 65 }
+	}
+
+	# 钳制数值范围
+	clamp_variable = { var = ROC_sr_youth_force min = 0 max = 100 }
+	clamp_variable = { var = ROC_sr_rural_disease min = 0 max = 100 }
+	clamp_variable = { var = ROC_sr_youth_disease min = 0 max = 100 }
+	clamp_variable = { var = ROC_sr_business_disease min = 0 max = 100 }
+	clamp_variable = { var = ROC_sr_military_disease min = 0 max = 100 }
+	clamp_variable = { var = ROC_sr_rural_reform min = 0 max = ROC_sr_rural_cap }
+	clamp_variable = { var = ROC_sr_youth_reform min = 0 max = ROC_sr_youth_cap }
+	clamp_variable = { var = ROC_sr_business_reform min = 0 max = ROC_sr_business_cap }
+	clamp_variable = { var = ROC_sr_military_reform min = 0 max = ROC_sr_military_cap }
+
+	# 计算全境均值
+	set_temp_variable = { tmp_disease_sum = ROC_sr_rural_disease }
+	add_to_temp_variable = { tmp_disease_sum = ROC_sr_youth_disease }
+	add_to_temp_variable = { tmp_disease_sum = ROC_sr_business_disease }
+	add_to_temp_variable = { tmp_disease_sum = ROC_sr_military_disease }
+	divide_temp_variable = { tmp_disease_sum = 4 }
+	set_variable = { ROC_sr_avg_disease = tmp_disease_sum }
+
+	set_temp_variable = { tmp_reform_sum = ROC_sr_rural_reform }
+	add_to_temp_variable = { tmp_reform_sum = ROC_sr_youth_reform }
+	add_to_temp_variable = { tmp_reform_sum = ROC_sr_business_reform }
+	add_to_temp_variable = { tmp_reform_sum = ROC_sr_military_reform }
+	divide_temp_variable = { tmp_reform_sum = 4 }
+	set_variable = { ROC_sr_avg_reform = tmp_reform_sum }
+
+	# 黄金纪元达标判定：四界改造度均 >= 80 且 旧病灶均 <= 25
+	if = {
+		limit = {
+			NOT = { check_variable = { ROC_sr_rural_reform < 80 } }
+			NOT = { check_variable = { ROC_sr_youth_reform < 80 } }
+			NOT = { check_variable = { ROC_sr_business_reform < 80 } }
+			NOT = { check_variable = { ROC_sr_military_reform < 80 } }
+			NOT = { check_variable = { ROC_sr_rural_disease > 25 } }
+			NOT = { check_variable = { ROC_sr_youth_disease > 25 } }
+			NOT = { check_variable = { ROC_sr_business_disease > 25 } }
+			NOT = { check_variable = { ROC_sr_military_disease > 25 } }
+		}
+		set_variable = { ROC_sr_golden_ready = 1 }
+		set_variable = { ROC_sr_mod_max_eff = 0.05 }
+		set_variable = { ROC_sr_mod_army_attack = 0.05 }
+		set_variable = { ROC_sr_mod_army_defence = 0.05 }
+		set_variable = { ROC_sr_mod_mobilization = 0.15 }
+		set_variable = { ROC_sr_mod_compliance = 0.10 }
+	}
+	else = {
+		set_variable = { ROC_sr_golden_ready = 0 }
+		set_variable = { ROC_sr_mod_max_eff = 0 }
+		set_variable = { ROC_sr_mod_army_attack = 0 }
+		set_variable = { ROC_sr_mod_army_defence = 0 }
+		set_variable = { ROC_sr_mod_mobilization = 0 }
+		set_variable = { ROC_sr_mod_compliance = 0 }
+	}
+
+	# 过程动态增益：随平均改造度 0%~100% 线性成长，满额各 +10%
+	set_temp_variable = { tmp_sr_scale = ROC_sr_avg_reform }
+	multiply_temp_variable = { tmp_sr_scale = 0.001 }
+	set_variable = { ROC_sr_mod_buildings_speed = tmp_sr_scale }
+	set_variable = { ROC_sr_mod_factory_output = tmp_sr_scale }
+	set_variable = { ROC_sr_mod_pp_factor = tmp_sr_scale }
+	set_variable = { ROC_sr_mod_stability = tmp_sr_scale }
+}
+
+# 1. 乡村基层：柔和妥协 / 铁腕清洗
+ROC_sr_rural_soft_effect = {
+	add_political_power = -25
+	add_stability = 0.01
+	add_to_variable = { ROC_sr_youth_force = 5 }
+	add_to_variable = { ROC_sr_rural_disease = -4 }
+	add_to_variable = { ROC_sr_rural_reform = 8 }
+	ROC_social_reform_recalc_effect = yes
+}
+ROC_sr_rural_hard_effect = {
+	add_to_variable = { ROC_sr_youth_force = -15 }
+	add_stability = -0.02
+	add_to_variable = { ROC_sr_rural_disease = -14 }
+	add_to_variable = { ROC_sr_rural_reform = 12 }
+	ROC_social_reform_recalc_effect = yes
+}
+
+# 2. 青年与文教：柔和妥协 / 铁腕清洗
+ROC_sr_youth_soft_effect = {
+	add_political_power = -25
+	add_stability = 0.01
+	add_to_variable = { ROC_sr_youth_force = 5 }
+	add_to_variable = { ROC_sr_youth_disease = -4 }
+	add_to_variable = { ROC_sr_youth_reform = 8 }
+	ROC_social_reform_recalc_effect = yes
+}
+ROC_sr_youth_hard_effect = {
+	add_to_variable = { ROC_sr_youth_force = -15 }
+	add_stability = -0.02
+	add_to_variable = { ROC_sr_youth_disease = -14 }
+	add_to_variable = { ROC_sr_youth_reform = 12 }
+	ROC_social_reform_recalc_effect = yes
+}
+
+# 3. 工商与财阀：柔和妥协 / 铁腕清洗
+ROC_sr_business_soft_effect = {
+	add_political_power = -25
+	add_stability = 0.01
+	add_to_variable = { ROC_sr_youth_force = 5 }
+	add_to_variable = { ROC_sr_business_disease = -4 }
+	add_to_variable = { ROC_sr_business_reform = 8 }
+	ROC_social_reform_recalc_effect = yes
+}
+ROC_sr_business_hard_effect = {
+	add_to_variable = { ROC_sr_youth_force = -15 }
+	add_stability = -0.02
+	add_to_variable = { ROC_sr_business_disease = -14 }
+	add_to_variable = { ROC_sr_business_reform = 12 }
+	ROC_social_reform_recalc_effect = yes
+}
+
+# 4. 军政与山头：柔和妥协 / 铁腕清洗
+ROC_sr_military_soft_effect = {
+	add_political_power = -25
+	add_stability = 0.01
+	add_to_variable = { ROC_sr_youth_force = 5 }
+	add_to_variable = { ROC_sr_military_disease = -4 }
+	add_to_variable = { ROC_sr_military_reform = 8 }
+	ROC_social_reform_recalc_effect = yes
+}
+ROC_sr_military_hard_effect = {
+	add_to_variable = { ROC_sr_youth_force = -15 }
+	add_stability = -0.02
+	add_to_variable = { ROC_sr_military_disease = -14 }
+	add_to_variable = { ROC_sr_military_reform = 12 }
+	ROC_social_reform_recalc_effect = yes
+}
+
+# ========================================================
+# 黄埔线：训政中枢办公桌（一底三面 · 副手机制联动）
+# ========================================================
+ROC_whampoa_cd_sync_effect = {
+	if = {
+		limit = { has_country_flag = ROC_wt_btn_1_cd }
+		if = {
+			limit = { NOT = { has_variable = ROC_wt_btn_1_cd_days } }
+			set_variable = { ROC_wt_btn_1_cd_days = 30 }
+		}
+		set_variable = { ROC_wt_btn_1_cd_pct = ROC_wt_btn_1_cd_days }
+		multiply_variable = { ROC_wt_btn_1_cd_pct = 100 }
+		divide_variable = { ROC_wt_btn_1_cd_pct = 60 }
+		round_variable = ROC_wt_btn_1_cd_pct
+		clamp_variable = { var = ROC_wt_btn_1_cd_pct min = 2 max = 100 }
+	}
+	else = {
+		clear_variable = ROC_wt_btn_1_cd_days
+		clear_variable = ROC_wt_btn_1_cd_pct
+	}
+	if = {
+		limit = { has_country_flag = ROC_wt_btn_2_cd }
+		if = {
+			limit = { NOT = { has_variable = ROC_wt_btn_2_cd_days } }
+			set_variable = { ROC_wt_btn_2_cd_days = 30 }
+		}
+		set_variable = { ROC_wt_btn_2_cd_pct = ROC_wt_btn_2_cd_days }
+		multiply_variable = { ROC_wt_btn_2_cd_pct = 100 }
+		divide_variable = { ROC_wt_btn_2_cd_pct = 60 }
+		round_variable = ROC_wt_btn_2_cd_pct
+		clamp_variable = { var = ROC_wt_btn_2_cd_pct min = 2 max = 100 }
+	}
+	else = {
+		clear_variable = ROC_wt_btn_2_cd_days
+		clear_variable = ROC_wt_btn_2_cd_pct
+	}
+	if = {
+		limit = { has_country_flag = ROC_wt_btn_3_cd }
+		if = {
+			limit = { NOT = { has_variable = ROC_wt_btn_3_cd_days } }
+			set_variable = { ROC_wt_btn_3_cd_days = 30 }
+		}
+		set_variable = { ROC_wt_btn_3_cd_pct = ROC_wt_btn_3_cd_days }
+		multiply_variable = { ROC_wt_btn_3_cd_pct = 100 }
+		divide_variable = { ROC_wt_btn_3_cd_pct = 60 }
+		round_variable = ROC_wt_btn_3_cd_pct
+		clamp_variable = { var = ROC_wt_btn_3_cd_pct min = 2 max = 100 }
+	}
+	else = {
+		clear_variable = ROC_wt_btn_3_cd_days
+		clear_variable = ROC_wt_btn_3_cd_pct
+	}
+}
+
+ROC_whampoa_tutelage_init_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = ROC_whampoa_init } }
+		set_country_flag = ROC_whampoa_init
+		set_variable = { ROC_wt_hu_m1 = 15 }
+		set_variable = { ROC_wt_hu_m2 = 0 }
+		set_variable = { ROC_wt_tang_m1 = 15 }
+		set_variable = { ROC_wt_tang_m2 = 0 }
+		set_variable = { ROC_wt_hos_m1 = 15 }
+		set_variable = { ROC_wt_hos_m2 = 0 }
+	}
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = ROC_whampoa_tutelage_modifier } }
+		}
+		add_dynamic_modifier = { modifier = ROC_whampoa_tutelage_modifier }
+	}
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+
+ROC_whampoa_tutelage_recalc_effect = {
+	if = {
+		limit = {
+			NOT = { has_dynamic_modifier = { modifier = ROC_whampoa_tutelage_modifier } }
+		}
+		add_dynamic_modifier = { modifier = ROC_whampoa_tutelage_modifier }
+	}
+
+	# 1. 上半区双轨上限判定：初始 50 -> 《民主必要之训政》后 75 -> 中轴解锁至 100
+	set_temp_variable = { tmp_wt_base_cap = 50 }
+	if = {
+		limit = { has_completed_focus = ROC_focus_tutelage_necessary_for_democracy }
+		set_temp_variable = { tmp_wt_base_cap = 75 }
+	}
+
+	set_variable = { ROC_wt_hu_m1_cap = tmp_wt_base_cap }
+	set_variable = { ROC_wt_hu_m2_cap = tmp_wt_base_cap }
+	if = {
+		limit = { has_completed_focus = ROC_focus_high_salaries_foster_integrity }
+		set_variable = { ROC_wt_hu_m1_cap = 100 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_true_heir_of_chiang_kai_shek }
+		set_variable = { ROC_wt_hu_m2_cap = 100 }
+	}
+
+	set_variable = { ROC_wt_tang_m1_cap = tmp_wt_base_cap }
+	set_variable = { ROC_wt_tang_m2_cap = tmp_wt_base_cap }
+	if = {
+		limit = { has_completed_focus = ROC_focus_stability_above_all }
+		set_variable = { ROC_wt_tang_m1_cap = 100 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_old_hus_testament }
+		set_variable = { ROC_wt_tang_m2_cap = 100 }
+	}
+
+	set_variable = { ROC_wt_hos_m1_cap = tmp_wt_base_cap }
+	set_variable = { ROC_wt_hos_m2_cap = tmp_wt_base_cap }
+	if = {
+		limit = { has_completed_focus = ROC_focus_purge_parasites }
+		set_variable = { ROC_wt_hos_m1_cap = 100 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_nationwide_surveillance_system }
+		set_variable = { ROC_wt_hos_m2_cap = 100 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_republic_business_as_usual }
+		set_variable = { ROC_wt_hos_m2_cap = 100 }
+		set_variable = { ROC_wt_hos_m2 = 100 }
+	}
+
+	# 钳制 6 条轨道范围
+	clamp_variable = { var = ROC_wt_hu_m1 min = 0 max = ROC_wt_hu_m1_cap }
+	clamp_variable = { var = ROC_wt_hu_m2 min = 0 max = ROC_wt_hu_m2_cap }
+	clamp_variable = { var = ROC_wt_tang_m1 min = 0 max = ROC_wt_tang_m1_cap }
+	clamp_variable = { var = ROC_wt_tang_m2 min = 0 max = ROC_wt_tang_m2_cap }
+	clamp_variable = { var = ROC_wt_hos_m1 min = 0 max = ROC_wt_hos_m1_cap }
+	clamp_variable = { var = ROC_wt_hos_m2 min = 0 max = ROC_wt_hos_m2_cap }
+
+	# 2. 下半区共用底座阶级判定（跨领袖继承、不因换人清零）
+	set_variable = { ROC_wt_ms_lv = 0 }
+	set_variable = { ROC_wt_ms_slot_1_frame = 1 }
+	set_variable = { ROC_wt_ms_slot_2_frame = 1 }
+	set_variable = { ROC_wt_ms_slot_3_frame = 1 }
+	set_variable = { ROC_wt_ms_slot_4_frame = 1 }
+	set_variable = { ROC_wt_ms_slot_5_frame = 1 }
+	if = {
+		limit = { has_completed_focus = ROC_focus_chinese_natural_economy }
+		add_to_variable = { ROC_wt_ms_lv = 1 }
+		set_variable = { ROC_wt_ms_slot_1_frame = 2 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_import_livelihood_goods }
+		add_to_variable = { ROC_wt_ms_lv = 1 }
+		set_variable = { ROC_wt_ms_slot_2_frame = 2 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_maintain_rural_security }
+		add_to_variable = { ROC_wt_ms_lv = 1 }
+		set_variable = { ROC_wt_ms_slot_3_frame = 2 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_impose_socioeconomic_tasks }
+		add_to_variable = { ROC_wt_ms_lv = 1 }
+		set_variable = { ROC_wt_ms_slot_4_frame = 2 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_walk_on_great_harmony }
+		add_to_variable = { ROC_wt_ms_lv = 1 }
+		set_variable = { ROC_wt_ms_slot_5_frame = 2 }
+	}
+
+	set_variable = { ROC_wt_ra_lv = 0 }
+	set_variable = { ROC_wt_ra_slot_1_frame = 1 }
+	set_variable = { ROC_wt_ra_slot_2_frame = 1 }
+	set_variable = { ROC_wt_ra_slot_3_frame = 1 }
+	set_variable = { ROC_wt_ra_slot_4_frame = 1 }
+	set_variable = { ROC_wt_ra_slot_5_frame = 1 }
+	if = {
+		limit = { has_completed_focus = ROC_focus_win_over_financial_magnates }
+		add_to_variable = { ROC_wt_ra_lv = 1 }
+		set_variable = { ROC_wt_ra_slot_1_frame = 3 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_develop_capital_economic_zone }
+		add_to_variable = { ROC_wt_ra_lv = 1 }
+		set_variable = { ROC_wt_ra_slot_2_frame = 3 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_safeguard_peoples_livelihood }
+		add_to_variable = { ROC_wt_ra_lv = 1 }
+		set_variable = { ROC_wt_ra_slot_3_frame = 3 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_republic_industrial_master_plan }
+		add_to_variable = { ROC_wt_ra_lv = 1 }
+		set_variable = { ROC_wt_ra_slot_4_frame = 3 }
+	}
+	if = {
+		limit = { has_completed_focus = ROC_focus_rule_with_benevolence }
+		add_to_variable = { ROC_wt_ra_lv = 1 }
+		set_variable = { ROC_wt_ra_slot_5_frame = 3 }
+	}
+
+	# 3. 归零动态修正变量
+	set_variable = { ROC_wt_mod_conscription = 0 }
+	set_variable = { ROC_wt_mod_compliance = 0 }
+	set_variable = { ROC_wt_mod_resistance = 0 }
+	set_variable = { ROC_wt_mod_core_attack = 0 }
+	set_variable = { ROC_wt_mod_core_defence = 0 }
+	set_variable = { ROC_wt_mod_supply = 0 }
+	set_variable = { ROC_wt_mod_slots = 0 }
+	set_variable = { ROC_wt_mod_build_speed = 0 }
+	set_variable = { ROC_wt_mod_arms_speed = 0 }
+	set_variable = { ROC_wt_mod_max_eff = 0 }
+	set_variable = { ROC_wt_mod_eff_gain = 0 }
+	set_variable = { ROC_wt_mod_factory_output = 0 }
+	set_variable = { ROC_wt_mod_ind_tax = 0 }
+	set_variable = { ROC_wt_mod_hcp_income = 0 }
+	set_variable = { ROC_wt_mod_consumer_goods = 0 }
+	set_variable = { ROC_wt_mod_research = 0 }
+	set_variable = { ROC_wt_mod_pp_factor = 0 }
+	set_variable = { ROC_wt_mod_stability = 0 }
+	set_variable = { ROC_wt_mod_war_support = 0 }
+	set_variable = { ROC_wt_mod_mobilization = 0 }
+	set_variable = { ROC_wt_mod_army_attack = 0 }
+	set_variable = { ROC_wt_mod_army_defence = 0 }
+	set_variable = { ROC_wt_mod_army_org = 0 }
+	set_variable = { ROC_wt_mod_max_planning = 0 }
+	set_variable = { ROC_wt_mod_breakthrough = 0 }
+	set_variable = { ROC_wt_mod_capture = 0 }
+	set_variable = { ROC_wt_mod_non_core_attack = 0 }
+	set_variable = { ROC_wt_mod_non_core_defence = 0 }
+	set_variable = { ROC_wt_mod_operative_slot = 0 }
+	set_variable = { ROC_wt_mod_decryption = 0 }
+	set_variable = { ROC_wt_mod_army_morale = 0 }
+	set_variable = { ROC_wt_mod_initiative = 0 }
+	set_variable = { ROC_wt_mod_intel_net = 0 }
+	set_variable = { ROC_wt_mod_agency_time = 0 }
+	set_variable = { ROC_wt_mod_resistance_growth = 0 }
+
+	# 4. 注入下半区左翼【民生·保甲自然经济】底座（Lv.5 满阶：适役+15%、顺从+10%、抵抗-15%、核心攻防+10%、补给-10%）
+	set_temp_variable = { tmp_ms_03 = ROC_wt_ms_lv }
+	multiply_temp_variable = { tmp_ms_03 = 0.03 }
+	set_temp_variable = { tmp_ms_02 = ROC_wt_ms_lv }
+	multiply_temp_variable = { tmp_ms_02 = 0.02 }
+	set_temp_variable = { tmp_ms_neg03 = ROC_wt_ms_lv }
+	multiply_temp_variable = { tmp_ms_neg03 = -0.03 }
+	set_temp_variable = { tmp_ms_neg02 = ROC_wt_ms_lv }
+	multiply_temp_variable = { tmp_ms_neg02 = -0.02 }
+
+	add_to_variable = { ROC_wt_mod_conscription = tmp_ms_03 }
+	add_to_variable = { ROC_wt_mod_compliance = tmp_ms_02 }
+	add_to_variable = { ROC_wt_mod_resistance = tmp_ms_neg03 }
+	add_to_variable = { ROC_wt_mod_core_attack = tmp_ms_02 }
+	add_to_variable = { ROC_wt_mod_core_defence = tmp_ms_02 }
+	add_to_variable = { ROC_wt_mod_supply = tmp_ms_neg02 }
+
+	# 展示用共享底座数值变量
+	set_variable = { ROC_wt_ms_disp_conscription = tmp_ms_03 }
+	set_variable = { ROC_wt_ms_disp_compliance = tmp_ms_02 }
+	set_variable = { ROC_wt_ms_disp_resistance = tmp_ms_neg03 }
+	set_variable = { ROC_wt_ms_disp_core = tmp_ms_02 }
+	set_variable = { ROC_wt_ms_disp_supply = tmp_ms_neg02 }
+
+	# 5. 注入下半区右翼【仁爱·首都资本兴国】底座（Lv.5 满阶：工厂格+20%、建造+15%、效率上限+10%、税+15%、HCP+15%、消费品-5%）
+	set_temp_variable = { tmp_ra_04 = ROC_wt_ra_lv }
+	multiply_temp_variable = { tmp_ra_04 = 0.04 }
+	set_temp_variable = { tmp_ra_03 = ROC_wt_ra_lv }
+	multiply_temp_variable = { tmp_ra_03 = 0.03 }
+	set_temp_variable = { tmp_ra_02 = ROC_wt_ra_lv }
+	multiply_temp_variable = { tmp_ra_02 = 0.02 }
+	set_temp_variable = { tmp_ra_neg01 = ROC_wt_ra_lv }
+	multiply_temp_variable = { tmp_ra_neg01 = -0.01 }
+
+	add_to_variable = { ROC_wt_mod_slots = tmp_ra_04 }
+	add_to_variable = { ROC_wt_mod_build_speed = tmp_ra_03 }
+	add_to_variable = { ROC_wt_mod_max_eff = tmp_ra_02 }
+	add_to_variable = { ROC_wt_mod_ind_tax = tmp_ra_03 }
+	add_to_variable = { ROC_wt_mod_hcp_income = tmp_ra_03 }
+	add_to_variable = { ROC_wt_mod_consumer_goods = tmp_ra_neg01 }
+
+	set_variable = { ROC_wt_ra_disp_slots = tmp_ra_04 }
+	set_variable = { ROC_wt_ra_disp_build = tmp_ra_03 }
+	set_variable = { ROC_wt_ra_disp_eff = tmp_ra_02 }
+	set_variable = { ROC_wt_ra_disp_tax = tmp_ra_03 }
+	set_variable = { ROC_wt_ra_disp_cg = tmp_ra_neg01 }
+
+	# 6. 注入当前执政领袖上半区轨道 & 副手协同档位
+	set_variable = { ROC_wt_deputy_tier = 0 }
+	if = {
+		limit = {
+			has_country_leader = {
+				character = ROC_Hu_Zongnan
+				ruling_only = yes
+			}
+		}
+		set_variable = { ROC_wt_active_mode = 1 }
+		set_temp_variable = { tmp_m1 = ROC_wt_hu_m1 }
+		divide_temp_variable = { tmp_m1 = 100 }
+		set_temp_variable = { tmp_m2 = ROC_wt_hu_m2 }
+		divide_temp_variable = { tmp_m2 = 100 }
+
+		# 轨道1【黄埔军风】：攻防+10%、组织+10%、计划上限+15%
+		set_temp_variable = { tmp_val = tmp_m1 }
+		multiply_temp_variable = { tmp_val = 0.10 }
+		add_to_variable = { ROC_wt_mod_army_attack = tmp_val }
+		add_to_variable = { ROC_wt_mod_army_defence = tmp_val }
+		add_to_variable = { ROC_wt_mod_army_org = tmp_val }
+		set_temp_variable = { tmp_val2 = tmp_m1 }
+		multiply_temp_variable = { tmp_val2 = 0.15 }
+		add_to_variable = { ROC_wt_mod_max_planning = tmp_val2 }
+
+		# 轨道2【训政正统】：PP+10%、稳定+10%、战支+10%、动员速度+20%
+		set_temp_variable = { tmp_val3 = tmp_m2 }
+		multiply_temp_variable = { tmp_val3 = 0.10 }
+		add_to_variable = { ROC_wt_mod_pp_factor = tmp_val3 }
+		add_to_variable = { ROC_wt_mod_stability = tmp_val3 }
+		add_to_variable = { ROC_wt_mod_war_support = tmp_val3 }
+		set_temp_variable = { tmp_val4 = tmp_m2 }
+		multiply_temp_variable = { tmp_val4 = 0.20 }
+		add_to_variable = { ROC_wt_mod_mobilization = tmp_val4 }
+
+		# 副手联动：戴季陶（文官统筹）
+		if = {
+			limit = { has_idea = ROC_Dai_Jitao_idea }
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { ROC_wt_hu_m1 < 80 } }
+						NOT = { check_variable = { ROC_wt_hu_m2 < 80 } }
+					}
+				}
+				set_variable = { ROC_wt_deputy_tier = 2 }
+				add_to_variable = { ROC_wt_mod_factory_output = 0.10 }
+				add_to_variable = { ROC_wt_mod_build_speed = 0.10 }
+				add_to_variable = { ROC_wt_mod_max_eff = 0.05 }
+				add_to_variable = { ROC_wt_mod_pp_factor = 0.05 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { ROC_wt_hu_m1 < 50 } }
+						NOT = { check_variable = { ROC_wt_hu_m2 < 50 } }
+					}
+				}
+				set_variable = { ROC_wt_deputy_tier = 1 }
+				add_to_variable = { ROC_wt_mod_factory_output = 0.05 }
+				add_to_variable = { ROC_wt_mod_build_speed = 0.05 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_leader = {
+				character = ROC_Tangtang
+				ruling_only = yes
+			}
+		}
+		set_variable = { ROC_wt_active_mode = 2 }
+		set_temp_variable = { tmp_m1 = ROC_wt_tang_m1 }
+		divide_temp_variable = { tmp_m1 = 100 }
+		set_temp_variable = { tmp_m2 = ROC_wt_tang_m2 }
+		divide_temp_variable = { tmp_m2 = 100 }
+
+		# 轨道1【江湖义气】：突破+15%、缴获+10%（含清波精神10%共20%）、非核心攻防+10%
+		set_temp_variable = { tmp_val = tmp_m1 }
+		multiply_temp_variable = { tmp_val = 0.15 }
+		add_to_variable = { ROC_wt_mod_breakthrough = tmp_val }
+		set_temp_variable = { tmp_val2 = tmp_m1 }
+		multiply_temp_variable = { tmp_val2 = 0.10 }
+		add_to_variable = { ROC_wt_mod_capture = tmp_val2 }
+		add_to_variable = { ROC_wt_mod_non_core_attack = tmp_val2 }
+		add_to_variable = { ROC_wt_mod_non_core_defence = tmp_val2 }
+
+		# 轨道2【遗嘱践行】：产出+10%、PP+10%、效率增长+15%
+		set_temp_variable = { tmp_val3 = tmp_m2 }
+		multiply_temp_variable = { tmp_val3 = 0.10 }
+		add_to_variable = { ROC_wt_mod_factory_output = tmp_val3 }
+		add_to_variable = { ROC_wt_mod_pp_factor = tmp_val3 }
+		set_temp_variable = { tmp_val4 = tmp_m2 }
+		multiply_temp_variable = { tmp_val4 = 0.15 }
+		add_to_variable = { ROC_wt_mod_eff_gain = tmp_val4 }
+
+		# 双80灵前觉醒：全军攻防+5%
+		if = {
+			limit = { has_country_flag = ROC_wt_tang_awakened }
+			add_to_variable = { ROC_wt_mod_army_attack = 0.05 }
+			add_to_variable = { ROC_wt_mod_army_defence = 0.05 }
+		}
+
+		# 副手联动：弥弗（清波账房，觉醒后永久锁定满阶红利）
+		if = {
+			limit = { has_idea = ROC_Mi_Fu_idea }
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = ROC_wt_tang_awakened
+						NOT = { check_variable = { ROC_wt_tang_m1 < 80 } }
+						NOT = { check_variable = { ROC_wt_tang_m2 < 80 } }
+					}
+				}
+				set_variable = { ROC_wt_deputy_tier = 2 }
+				add_to_variable = { ROC_wt_mod_factory_output = 0.10 }
+				add_to_variable = { ROC_wt_mod_build_speed = 0.10 }
+				add_to_variable = { ROC_wt_mod_arms_speed = 0.05 }
+				add_to_variable = { ROC_wt_mod_max_eff = 0.05 }
+				add_to_variable = { ROC_wt_mod_slots = 0.10 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { ROC_wt_tang_m1 < 50 } }
+						NOT = { check_variable = { ROC_wt_tang_m2 < 50 } }
+					}
+				}
+				set_variable = { ROC_wt_deputy_tier = 1 }
+				add_to_variable = { ROC_wt_mod_factory_output = 0.05 }
+				add_to_variable = { ROC_wt_mod_arms_speed = 0.10 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_leader = {
+				character = ROC_Herrscher_of_Sentience
+				ruling_only = yes
+			}
+		}
+		set_variable = { ROC_wt_active_mode = 3 }
+		set_temp_variable = { tmp_m1 = ROC_wt_hos_m1 }
+		divide_temp_variable = { tmp_m1 = 100 }
+		set_temp_variable = { tmp_m2 = ROC_wt_hos_m2 }
+		divide_temp_variable = { tmp_m2 = 100 }
+
+		# 轨道1【天网净化】：特工位+1/+2（无LaR转破译+30%）、抵抗-20%、组织恢复+20%、工厂产出+5%
+		if = {
+			limit = { has_dlc = "La Resistance" }
+			if = {
+				limit = { NOT = { check_variable = { ROC_wt_hos_m1 < 60 } } }
+				add_to_variable = { ROC_wt_mod_operative_slot = 2 }
+			}
+			else_if = {
+				limit = { NOT = { check_variable = { ROC_wt_hos_m1 < 30 } } }
+				add_to_variable = { ROC_wt_mod_operative_slot = 1 }
+			}
+		}
+		else = {
+			set_temp_variable = { tmp_dec = tmp_m1 }
+			multiply_temp_variable = { tmp_dec = 0.30 }
+			add_to_variable = { ROC_wt_mod_decryption = tmp_dec }
+		}
+		set_temp_variable = { tmp_val = tmp_m1 }
+		multiply_temp_variable = { tmp_val = -0.20 }
+		add_to_variable = { ROC_wt_mod_resistance = tmp_val }
+		set_temp_variable = { tmp_val2 = tmp_m1 }
+		multiply_temp_variable = { tmp_val2 = 0.20 }
+		add_to_variable = { ROC_wt_mod_army_morale = tmp_val2 }
+		set_temp_variable = { tmp_val3 = tmp_m1 }
+		multiply_temp_variable = { tmp_val3 = 0.05 }
+		add_to_variable = { ROC_wt_mod_factory_output = tmp_val3 }
+
+		# 轨道2【如常运作·伪装】：PP+15%、稳定+10%、效率增长+10%
+		set_temp_variable = { tmp_val4 = tmp_m2 }
+		multiply_temp_variable = { tmp_val4 = 0.15 }
+		add_to_variable = { ROC_wt_mod_pp_factor = tmp_val4 }
+		set_temp_variable = { tmp_val5 = tmp_m2 }
+		multiply_temp_variable = { tmp_val5 = 0.10 }
+		add_to_variable = { ROC_wt_mod_stability = tmp_val5 }
+		add_to_variable = { ROC_wt_mod_eff_gain = tmp_val5 }
+
+		# 识律中轴情报/监控国策动态联动
+		if = {
+			limit = { has_completed_focus = ROC_focus_train_agents }
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				add_to_variable = { ROC_wt_mod_intel_net = 0.25 }
+				add_to_variable = { ROC_wt_mod_agency_time = -0.25 }
+			}
+			else = {
+				add_to_variable = { ROC_wt_mod_decryption = 0.15 }
+			}
+		}
+		if = {
+			limit = { has_completed_focus = ROC_focus_offensive_operations }
+			add_to_variable = { ROC_wt_mod_decryption = 0.20 }
+		}
+		if = {
+			limit = { has_completed_focus = ROC_focus_recruit_informants }
+			add_to_variable = { ROC_wt_mod_resistance_growth = -0.25 }
+		}
+
+		# 归档觉醒：主动权+10%
+		if = {
+			limit = { has_country_flag = ROC_wt_hos_awakened }
+			add_to_variable = { ROC_wt_mod_initiative = 0.10 }
+		}
+
+		# 副手联动：孙科（体面门面）
+		if = {
+			limit = { has_idea = ROC_Sun_Ke_idea }
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { ROC_wt_hos_m1 < 80 } }
+						NOT = { check_variable = { ROC_wt_hos_m2 < 80 } }
+					}
+				}
+				set_variable = { ROC_wt_deputy_tier = 2 }
+				add_to_variable = { ROC_wt_mod_factory_output = 0.10 }
+				add_to_variable = { ROC_wt_mod_build_speed = 0.10 }
+				add_to_variable = { ROC_wt_mod_consumer_goods = -0.05 }
+				add_to_variable = { ROC_wt_mod_max_eff = 0.05 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { ROC_wt_hos_m1 < 50 } }
+						NOT = { check_variable = { ROC_wt_hos_m2 < 50 } }
+					}
+				}
+				set_variable = { ROC_wt_deputy_tier = 1 }
+				add_to_variable = { ROC_wt_mod_consumer_goods = -0.03 }
+				add_to_variable = { ROC_wt_mod_build_speed = 0.05 }
+			}
+		}
+	}
+	ROC_whampoa_cd_sync_effect = yes
+}
+
+# 每日按钮冷却计时同步（由 on_daily_ROC 调用）
+ROC_whampoa_daily_effect = {
+	if = {
+		limit = {
+			has_country_flag = ROC_wt_btn_1_cd
+			has_variable = ROC_wt_btn_1_cd_days
+			check_variable = { ROC_wt_btn_1_cd_days > 1 }
+		}
+		subtract_from_variable = { ROC_wt_btn_1_cd_days = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = ROC_wt_btn_2_cd
+			has_variable = ROC_wt_btn_2_cd_days
+			check_variable = { ROC_wt_btn_2_cd_days > 1 }
+		}
+		subtract_from_variable = { ROC_wt_btn_2_cd_days = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = ROC_wt_btn_3_cd
+			has_variable = ROC_wt_btn_3_cd_days
+			check_variable = { ROC_wt_btn_3_cd_days > 1 }
+		}
+		subtract_from_variable = { ROC_wt_btn_3_cd_days = 1 }
+	}
+	ROC_whampoa_cd_sync_effect = yes
+}
+
+# 月度副手巡航脉冲（由 ROC_monthly_check_effect 调用）
+ROC_whampoa_monthly_effect = {
+	ROC_whampoa_tutelage_recalc_effect = yes
+	if = {
+		limit = {
+			has_country_leader = {
+				character = ROC_Hu_Zongnan
+				ruling_only = yes
+			}
+			has_idea = ROC_Dai_Jitao_idea
+		}
+		add_to_variable = { ROC_wt_hu_m2 = 2 }
+		add_to_variable = { ROC_wt_hu_m2 = ROC_wt_ra_lv }
+	}
+	else_if = {
+		limit = {
+			has_country_leader = {
+				character = ROC_Tangtang
+				ruling_only = yes
+			}
+			has_idea = ROC_Mi_Fu_idea
+		}
+		add_to_variable = { ROC_wt_tang_m1 = 2 }
+		add_to_variable = { ROC_wt_tang_m2 = 1 }
+	}
+	else_if = {
+		limit = {
+			has_country_leader = {
+				character = ROC_Herrscher_of_Sentience
+				ruling_only = yes
+			}
+			has_idea = ROC_Sun_Ke_idea
+		}
+		add_to_variable = { ROC_wt_hos_m2 = 3 }
+	}
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+
+# 桌面交互按钮：模式 A · 胡宗南
+ROC_wt_btn_hu_1_effect = {
+	add_political_power = -25
+	add_to_variable = { ROC_wt_hu_m1 = 12 }
+	random_army_leader = {
+		add_logistics = 1
+	}
+	set_country_flag = { flag = ROC_wt_btn_1_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_1_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+ROC_wt_btn_hu_2_effect = {
+	add_command_power = -20
+	add_to_variable = { ROC_wt_hu_m1 = 10 }
+	army_experience = 10
+	set_country_flag = { flag = ROC_wt_btn_2_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_2_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+ROC_wt_btn_hu_3_effect = {
+	add_political_power = -30
+	add_to_variable = { ROC_wt_hu_m2 = 12 }
+	add_stability = 0.03
+	add_popularity = { ideology = neutrality popularity = 0.05 }
+	set_country_flag = { flag = ROC_wt_btn_3_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_3_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+
+# 桌面交互按钮：模式 B · 汤汤
+ROC_wt_btn_tang_1_effect = {
+	add_political_power = -20
+	add_to_variable = { ROC_wt_tang_m1 = 12 }
+	army_experience = 10
+	set_country_flag = { flag = ROC_wt_btn_1_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_1_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+ROC_wt_btn_tang_2_effect = {
+	add_political_power = -25
+	add_to_variable = { ROC_wt_tang_m2 = 12 }
+	add_stability = 0.02
+	set_country_flag = { flag = ROC_wt_btn_2_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_2_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+ROC_wt_btn_tang_3_effect = {
+	set_country_flag = ROC_wt_tang_awakened
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+
+# 桌面交互按钮：模式 C · 识之律者
+ROC_wt_btn_hos_1_effect = {
+	add_political_power = -15
+	add_to_variable = { ROC_wt_hos_m2 = 14 }
+	add_stability = 0.03
+	set_country_flag = { flag = ROC_wt_btn_1_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_1_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+ROC_wt_btn_hos_2_effect = {
+	add_stability = -0.03
+	add_to_variable = { ROC_wt_hos_m1 = 12 }
+	add_to_variable = {
+		var = ubs_save
+		value = 30
+		tooltip = ubs_save_tt
+	}
+	set_country_flag = { flag = ROC_wt_btn_2_cd value = 1 days = 60 }
+	set_variable = { ROC_wt_btn_2_cd_days = 60 }
+	ROC_whampoa_tutelage_recalc_effect = yes
+}
+ROC_wt_btn_hos_3_effect = {
+	add_command_power = -25
+	add_to_variable = { ROC_wt_hos_m1 = 10 }
+	set_country_flag = ROC_wt_hos_awakened
+	ROC_whampoa_tutelage_recalc_effect = yes
+}

@@ -8,6 +8,8 @@ state = {
 		coal = 6
 	}
 	history = {
+		set_state_flag = Soviet_union_state_area
+		set_state_flag = is_RUS_state_area
 		owner = SOV
 		add_core_of = SOV
 		set_state_flag = EAMZDQ
@@ -24,7 +26,7 @@ state = {
 		victory_points = {
 			12559
 			1
-		}  ##尼古拉耶夫斯克
+		}  ##阿穆尔河畔尼古拉耶夫斯克
 	}
 	provinces = {
 		1724 1842 3664 4290 4844 7748 7871 9659 10571 10577 12559 12569 12638 19751 19485 19748 15502 14875
